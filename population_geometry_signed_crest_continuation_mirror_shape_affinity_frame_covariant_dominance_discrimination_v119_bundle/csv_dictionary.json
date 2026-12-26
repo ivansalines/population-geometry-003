@@ -1,0 +1,459 @@
+{
+  "crests.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "model",
+      "mode",
+      "n",
+      "frame"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "model": {
+        "unit": "label",
+        "meaning": "archived reconstruction or toy"
+      },
+      "mode": {
+        "unit": "label",
+        "meaning": "time or normalized arc"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "frame": {
+        "unit": "fraction",
+        "meaning": "EF weight in center curve"
+      },
+      "neg_count": {
+        "unit": "count",
+        "meaning": "candidate extrema of this sign"
+      },
+      "neg": {
+        "unit": "diagnostic p",
+        "meaning": "signed interpolated extremum"
+      },
+      "neg_at": {
+        "unit": "fraction",
+        "meaning": "selected extremum location"
+      },
+      "neg_rank": {
+        "unit": "count",
+        "meaning": "amplitude rank of selected extremum, 1 largest"
+      },
+      "pos_count": {
+        "unit": "count",
+        "meaning": "candidate extrema of this sign"
+      },
+      "pos": {
+        "unit": "diagnostic p",
+        "meaning": "signed interpolated extremum"
+      },
+      "pos_at": {
+        "unit": "fraction",
+        "meaning": "selected extremum location"
+      },
+      "pos_rank": {
+        "unit": "count",
+        "meaning": "amplitude rank of selected extremum, 1 largest"
+      },
+      "balance": {
+        "unit": "dimensionless",
+        "meaning": "positive magnitude minus negative magnitude over sum"
+      },
+      "flag": {
+        "unit": "label",
+        "meaning": "tracking or sampling warning, ok otherwise"
+      },
+      "rotation_error": {
+        "unit": "diagnostic p",
+        "meaning": "maximum absolute rotation identity error"
+      },
+      "max_angle": {
+        "unit": "radian",
+        "meaning": "largest absolute departure from midpoint tangent"
+      }
+    },
+    "filter": "original models and resolutions",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  },
+  "affinity.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "model",
+      "mode",
+      "n",
+      "frame",
+      "width"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "model": {
+        "unit": "label",
+        "meaning": "archived reconstruction or toy"
+      },
+      "mode": {
+        "unit": "label",
+        "meaning": "time or normalized arc"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "frame": {
+        "unit": "fraction",
+        "meaning": "EF weight in center curve"
+      },
+      "width": {
+        "unit": "fraction",
+        "meaning": "requested half-width"
+      },
+      "used": {
+        "unit": "fraction",
+        "meaning": "actual common half-width"
+      },
+      "clipped": {
+        "unit": "binary",
+        "meaning": "requested width reduced"
+      },
+      "direct": {
+        "unit": "dimensionless",
+        "meaning": "normalized positive trace in shapes, direct RMS in affinity"
+      },
+      "mirror": {
+        "unit": "dimensionless",
+        "meaning": "reflected normalized positive trace in shapes, reflected RMS in affinity"
+      },
+      "flat": {
+        "unit": "dimensionless",
+        "meaning": "negative profile RMS against unit level"
+      },
+      "beats_both": {
+        "unit": "binary",
+        "meaning": "reflected RMS below direct and flat"
+      },
+      "flag": {
+        "unit": "label",
+        "meaning": "tracking or sampling warning, ok otherwise"
+      }
+    },
+    "filter": "three anchor frames with both signs and at least four steps per side",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  },
+  "envelope.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "model",
+      "mode",
+      "n"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "model": {
+        "unit": "label",
+        "meaning": "archived reconstruction or toy"
+      },
+      "mode": {
+        "unit": "label",
+        "meaning": "time or normalized arc"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "lower": {
+        "unit": "dimensionless",
+        "meaning": "minimum sampled balance"
+      },
+      "upper": {
+        "unit": "dimensionless",
+        "meaning": "maximum sampled balance"
+      },
+      "flags": {
+        "unit": "count",
+        "meaning": "frames with warnings"
+      },
+      "verdict": {
+        "unit": "label",
+        "meaning": "positive, negative, sensitive or review across sampled frames"
+      }
+    },
+    "filter": "all original profiles",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  },
+  "shapes.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "model",
+      "mode",
+      "n",
+      "frame",
+      "width",
+      "offset"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "model": {
+        "unit": "label",
+        "meaning": "archived reconstruction or toy"
+      },
+      "mode": {
+        "unit": "label",
+        "meaning": "time or normalized arc"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "frame": {
+        "unit": "fraction",
+        "meaning": "EF weight in center curve"
+      },
+      "width": {
+        "unit": "fraction",
+        "meaning": "requested half-width"
+      },
+      "offset": {
+        "unit": "fraction",
+        "meaning": "local signed offset"
+      },
+      "first": {
+        "unit": "dimensionless",
+        "meaning": "negative normalized trace"
+      },
+      "direct": {
+        "unit": "dimensionless",
+        "meaning": "normalized positive trace in shapes, direct RMS in affinity"
+      },
+      "mirror": {
+        "unit": "dimensionless",
+        "meaning": "reflected normalized positive trace in shapes, reflected RMS in affinity"
+      }
+    },
+    "filter": "finest midpoint comparison",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  },
+  "profiles.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "model",
+      "mode",
+      "n",
+      "frame",
+      "position"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "model": {
+        "unit": "label",
+        "meaning": "archived reconstruction or toy"
+      },
+      "mode": {
+        "unit": "label",
+        "meaning": "time or normalized arc"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "frame": {
+        "unit": "fraction",
+        "meaning": "EF weight in center curve"
+      },
+      "position": {
+        "unit": "fraction",
+        "meaning": "progress or arc fraction"
+      },
+      "normal": {
+        "unit": "diagnostic p",
+        "meaning": "signed normal displacement"
+      }
+    },
+    "filter": "finest midpoint projection",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  },
+  "mix.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "mix",
+      "n",
+      "frame"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "frame": {
+        "unit": "fraction",
+        "meaning": "EF weight in center curve"
+      },
+      "mix": {
+        "unit": "fraction",
+        "meaning": "coefficient interpolation parameter"
+      },
+      "neg_count": {
+        "unit": "count",
+        "meaning": "candidate extrema of this sign"
+      },
+      "neg": {
+        "unit": "diagnostic p",
+        "meaning": "signed interpolated extremum"
+      },
+      "neg_at": {
+        "unit": "fraction",
+        "meaning": "selected extremum location"
+      },
+      "neg_rank": {
+        "unit": "count",
+        "meaning": "amplitude rank of selected extremum, 1 largest"
+      },
+      "pos_count": {
+        "unit": "count",
+        "meaning": "candidate extrema of this sign"
+      },
+      "pos": {
+        "unit": "diagnostic p",
+        "meaning": "signed interpolated extremum"
+      },
+      "pos_at": {
+        "unit": "fraction",
+        "meaning": "selected extremum location"
+      },
+      "pos_rank": {
+        "unit": "count",
+        "meaning": "amplitude rank of selected extremum, 1 largest"
+      },
+      "balance": {
+        "unit": "dimensionless",
+        "meaning": "positive magnitude minus negative magnitude over sum"
+      },
+      "flag": {
+        "unit": "label",
+        "meaning": "tracking or sampling warning, ok otherwise"
+      },
+      "rotation_error": {
+        "unit": "diagnostic p",
+        "meaning": "maximum absolute rotation identity error"
+      },
+      "max_angle": {
+        "unit": "radian",
+        "meaning": "largest absolute departure from midpoint tangent"
+      }
+    },
+    "filter": "supplemental arc experiment",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  },
+  "handover.csv": {
+    "primary_key": [
+      "x",
+      "y",
+      "n",
+      "frame",
+      "index"
+    ],
+    "columns": {
+      "x": {
+        "unit": "mask",
+        "meaning": "source support"
+      },
+      "y": {
+        "unit": "mask",
+        "meaning": "destination support"
+      },
+      "n": {
+        "unit": "count",
+        "meaning": "intervals per profile"
+      },
+      "frame": {
+        "unit": "fraction",
+        "meaning": "EF weight in center curve"
+      },
+      "index": {
+        "unit": "count",
+        "meaning": "bracket number per frame and grid"
+      },
+      "found": {
+        "unit": "binary",
+        "meaning": "bracket observed"
+      },
+      "left": {
+        "unit": "fraction",
+        "meaning": "lower mix value"
+      },
+      "right": {
+        "unit": "fraction",
+        "meaning": "upper mix value"
+      },
+      "breaks": {
+        "unit": "count",
+        "meaning": "adjacent interpolation intervals excluded"
+      }
+    },
+    "filter": "detected brackets or missing row",
+    "source": "v118 profiles with v110 terms and events or synthetic fixture",
+    "generator": "scripts/inspect_population_geometry_v119.py",
+    "missing": "Blank for unavailable measurements. See flag, found and breaks. Signed quantities may be negative."
+  }
+}

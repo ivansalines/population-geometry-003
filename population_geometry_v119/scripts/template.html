@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Geometry 119 · Signed crests</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#112f48;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1300px,96%);padding:22px 2%;margin:auto}header{background:#102944;color:white;border-bottom:4px solid #70d7cf}
+h1,h2{font-family:Georgia,serif;font-weight:400;line-height:1.13;margin:6px 0 10px}h1{font-size:clamp(28px,4vw,47px);max-width:1070px}h2{font-size:24px}
+p{margin:7px 0;color:#465e6a}header p{color:#d2e3f2}small{font:600 12px/1.6 monospace;color:#007771;text-transform:uppercase;letter-spacing:1.2px}header small{color:#92e5de}
+.row,.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:16px}.stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+article,section,.controls{background:#fff;border:1px solid #d5e0e0;border-radius:12px;padding:17px}
+article b{display:block;font:32px Georgia;margin:5px 0}article span,section p{font-size:14px;color:#516875}
+.controls{margin:0 0 16px;display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+select,button{padding:7px 10px;border-radius:6px;border:1px solid #a2b9bc;background:white;color:#133546;font:inherit;cursor:pointer}
+input{accent-color:#007769;width:min(280px,70%);vertical-align:middle}.chart{height:330px}
+.note{padding:10px 12px;border-radius:6px;background:#e8f4f4;color:#09564f;font:14px/1.5 monospace}
+@media(max-width:850px){.row,.stats{grid-template-columns:1fr}section,article,.controls{padding:12px}.stats{gap:6px}main{padding:13px 1.5%}}
+</style>
+<header><small>POPULATION GEOMETRY &nbsp; / &nbsp; 119</small><h1>Following the signed crests</h1><p>__MODE__</p></header>
+<main><div class="controls"><label>Bridge <select id="link"></select></label><label>Model <select id="model"></select></label><label>Alignment <select id="mode"></select></label><label>Half-width <select id="width"></select></label></div>
+<div class="row"><section><h2>01 · Full signed profile</h2><p id="balance"></p><div class="chart" id="curve"></div></section>
+<section><h2>02 · Local shape</h2><p id="score"></p><div class="chart" id="shape"></div></section></div>
+<div class="row"><section><h2>03 · Frame sensitivity</h2><p id="frameNote"></p><div class="chart" id="frames"></div></section>
+<section><h2>04 · Dominance handover</h2><p id="exp"></p><div class="chart" id="handover"></div></section></div>
+<section>Panels 1 and 2 use the midpoint tangent. Positive balance favors the positive crest. The normal points left along each oriented curve. Each local trace is divided by its own signed peak. Panel 4 uses a separate reference-to-back coefficient path at equal arc fraction.</section></main>
+<script>__PLOT__</script>
+<script>
+const data=__DATA__, el=k=>document.getElementById(k)
+function opts(k,a){el(k).innerHTML=a.map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('');el(k).value=String(a[0][0])}
+function plot(k,traces,x,y,extra={}){
+ Plotly.react(k,traces,{margin:{l:78,t:32,r:20,b:62},font:{family:'system-ui',color:'#17384b'},colorway:['#00766d','#dc7147','#395a98'],xaxis:{title:x},yaxis:{title:y},legend:{orientation:'h',y:1.16},...extra},{responsive:true,displaylogo:false})}
+const trace=(a,x,y,name)=>({x:a.map(r=>r[x]),y:a.map(r=>r[y]),name,mode:'lines'})
+function draw(){
+ const match=r=>r.x===+el('link').value&&r.model===el('model').value&&r.mode===el('mode').value
+ const a=data.profiles.filter(match),f=data.crests.filter(match),c=f.find(r=>r.frame===.5),same=r=>match(r)&&r.frame===.5&&r.width===+el('width').value,b=data.shapes.filter(same),z=data.affinity.find(same)
+ el('balance').textContent='Negative at '+c.neg_at?.toFixed(5)+' · positive at '+c.pos_at?.toFixed(5)+' · '+c.flag
+ plot('curve',[trace(a,'position','normal','Normal'),{x:[c.neg_at,c.pos_at],y:[c.neg,c.pos],mode:'markers',name:'Signed peaks',marker:{size:9}}],c.mode==='arc'?'Arc fraction':'Progress','Signed normal')
+ el('score').textContent=z?'Width ±'+z.used.toFixed(5)+(z.clipped?' (clipped)':'')+' · RMS direct '+z.direct.toPrecision(3)+' / mirror '+z.mirror.toPrecision(3)+' / flat '+z.flat.toPrecision(3):'No comparable neighborhood'
+ plot('shape',b.length?['first','direct','mirror'].map(k=>trace(b,'offset',k,k)):[],'Offset','Relative amplitude')
+ el('frameNote').textContent='CF → EF · '+data.envelope.find(match).verdict
+ plot('frames',[{...trace(f,'frame','balance','Balance'),mode:'lines+markers',text:f.map(r=>r.flag)}],'Frame weight','Balance')
+}
+opts('link',data.envelope.filter(r=>r.mode==='arc'&&r.model===data.crests[0].model).map(r=>[r.x,r.x+' → '+r.y]))
+for(let k of ['model','mode','width'])opts(k,[...new Set((k==='width'?data.shapes:data.crests).map(r=>r[k]))].sort().map(v=>[v,v]))
+const u=data.mix[0];el('exp').textContent=u.x+' → '+u.y+' · reference to back · arc alignment'
+plot('handover',[0,.5,1].map((k,i)=>trace(data.mix.filter(r=>r.frame===k).map(r=>({...r,balance:r.flag==='ok'?r.balance:null})),'mix','balance',['CF','mid','EF'][i])),'Coefficient interpolation','Balance')
+for(let k of ['link','mode','model','width'])el(k).onchange=draw
+draw()
+</script></html>

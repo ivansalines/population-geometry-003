@@ -1,0 +1,16 @@
+{
+  "synthetic": false,
+  "python": "3.13.18",
+  "design": "9556e2fc03e1a87b3156d40df71f4741ae58ce4a045097bdc898b0c6f053a97c",
+  "parent": "5a55cd82dd5491137ac3039100fd113f1c6e5f00e01c337622b47ba872767a24",
+  "workers": 4,
+  "rows": {
+    "crests": 918,
+    "affinity": 486,
+    "envelope": 54,
+    "shapes": 5454,
+    "profiles": 73746,
+    "mix": 2295,
+    "handover": 51
+  }
+}

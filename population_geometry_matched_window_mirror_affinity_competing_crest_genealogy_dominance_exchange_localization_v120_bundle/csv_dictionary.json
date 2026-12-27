@@ -1,0 +1,115 @@
+{
+  "tables": {
+    "branches": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "mode",
+        "frame",
+        "branch"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "coefficient reconstruction",
+        "n": "grid intervals",
+        "mode": "time or normalized arc",
+        "frame": "EF weight 0..1, right sample for events",
+        "branch": "local serial ID starting at 1",
+        "rank": "descending height rank",
+        "position": "normalized coordinate",
+        "height": "positive normal projection in root coordinates",
+        "start": "1 if no reciprocal predecessor"
+      }
+    },
+    "leaders": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "mode",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "coefficient reconstruction",
+        "n": "grid intervals",
+        "mode": "time or normalized arc",
+        "frame": "EF weight 0..1, right sample for events",
+        "leader": "winning ID",
+        "count": "positive peak count",
+        "position": "normalized coordinate",
+        "height": "positive normal projection in root coordinates",
+        "gap": "1 minus runner-up height over leader height",
+        "cells": "top pair separation in intervals",
+        "depth": "1 minus sampled valley minimum over lower peak, floored at zero",
+        "legacy_rank": "v119 tracked positive rank",
+        "legacy_branch": "ID at legacy rank"
+      }
+    },
+    "exchanges": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "mode",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "coefficient reconstruction",
+        "n": "grid intervals",
+        "mode": "time or normalized arc",
+        "frame": "EF weight 0..1, right sample for events",
+        "former": "outgoing ID",
+        "successor": "incoming ID",
+        "left": "lower frame bound",
+        "right": "upper frame bound",
+        "before": "absolute coordinate distance at previous sample",
+        "after": "absolute coordinate distance at right sample",
+        "separation": "distance at refined left bound",
+        "depth": "1 minus sampled valley minimum over lower peak, floored at zero",
+        "status": "bracket or unresolved",
+        "peer_count": "number of nearby grid levels including own for brackets",
+        "grid_spread": "range of bracket midpoints across unique three-grid neighbors"
+      }
+    },
+    "windows": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "mode",
+        "frame",
+        "requested"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "coefficient reconstruction",
+        "n": "grid intervals",
+        "mode": "time or normalized arc",
+        "frame": "EF weight 0..1, right sample for events",
+        "requested": "nominal normalized half-width",
+        "used": "shared normalized half-width",
+        "full": "1 if uncut",
+        "eligible": "1 if at least four intervals per side",
+        "direct": "normalized direct RMS",
+        "mirror": "normalized reflected RMS",
+        "flat": "negative shape RMS from constant one",
+        "win": "1 if mirror RMS strictly below both controls"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v120.py from v110, v118 and v119 or synthetic controls",
+  "units": "Dimensionless except heights and interval counts. IDs local to bridge, model, grid and mode.",
+  "missing": "Empty if absent competitor, not a legacy frame, unresolved refinement, nonunique grid match or ineligible window.",
+  "filters": "Use full=eligible=1 for fixed-width counts. Group clipped repeats by used."
+}

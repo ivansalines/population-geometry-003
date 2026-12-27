@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Population Geometry · 120</title>
+<style>body{background:#edf5fa;color:#163550;font:16px system-ui;margin:auto;max-width:1220px;padding:3%}small{color:#176d79;letter-spacing:2px;font-weight:bold}h1{font:normal 40px Georgia;margin:.4em 0}select{padding:9px;border:1px solid #a9c5d6;border-radius:6px;color:inherit;margin:5px;background:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(450px,100%),1fr));gap:14px}main div.panel{height:365px;background:white;border-radius:14px;overflow:hidden}p{line-height:1.55}#info{font-weight:bold}</style>
+<script>@PLOT@</script>
+<small>POPULATION GEOMETRY　/　120　·　@LABEL@</small><h1>When crests exchange the lead</h1>
+<p>Choose a bridge and follow each positive maximum from CF to EF. The two lower plots compare the same normalized window around the strongest signed peaks.</p>
+Bridge <select id="x"></select> Model <select id="model"></select> Grid <select id="n"></select> Alignment <select id="mode"></select> Half-width <select id="requested"></select>
+<p id="info"></p><main><div class="panel" id="a"></div><div class="panel" id="b"></div><div class="panel" id="c"></div><div class="panel" id="d"></div></main>
+<p>Upper left shows local maxima by branch ID. Black diamonds mark a change of leader at the first new sample. Upper right shows the fractional height gap and valley depth for the two highest peaks. A positive margin below means reflection beats both direct and flat controls. The dashed line marks the requested width.</p>
+<script>
+const data=@DATA@, el=k=>document.getElementById(k), colors=['#107e86','#ca5843','#4a55a1'];
+for(let k of ['x','model','n','mode','requested']){
+ let vals=[...new Set(data.windows.map(r=>r[k]))],e=el(k);
+ e.innerHTML=vals.map(v=>'<option>'+v+'</option>').join('');
+ e.value=String(k==='mode'?'arc':k==='n'?Math.max(...vals):k==='requested'?.02:vals[0]);e.onchange=draw
+}
+function draw(){
+ const match=(r,ks)=>ks.every(k=>String(r[k])===el(k).value),base=['x','model','n'],get=k=>data[k].filter(r=>match(r,[...base,'mode']));
+ const peaks=get('branches'),lead=get('leaders'),events=get('exchanges'),W=data.windows.filter(r=>match(r,[...base,'requested']));
+ const tr=(rows,key,name,j)=>({x:rows.map(r=>r.frame),y:rows.map(r=>r[key]),name,mode:'lines+markers',marker:{size:4},line:{color:colors[j]}});
+ const plot=(id,title,lines)=>Plotly.react(id,lines,{title:{text:title,font:{size:16}},margin:{l:70,r:25,b:75,t:55},xaxis:{title:{text:'Frame weight · CF → EF'},range:[-.01,1.01]},yaxis:{automargin:true},legend:{orientation:'h',y:-.26},font:{color:'#163550'},hovermode:'closest'},{responsive:true,displaylogo:false});
+ let marks=lead.filter(r=>events.some(q=>q.frame===r.frame));
+ plot('a','Crest position · selected alignment',[{x:peaks.map(r=>r.frame),y:peaks.map(r=>r.position),text:peaks.map(r=>'ID '+r.branch+' · rank '+r.rank),mode:'markers',name:'Branch',marker:{color:peaks.map(r=>r.branch),colorscale:'Viridis',size:6}}, {...tr(marks,'position','New leader',1),mode:'markers',marker:{symbol:'diamond',size:9,color:'#152131'}}]);
+ plot('b','Top pair · relative differences',[tr(lead,'gap','Height gap',0),tr(lead,'depth','Valley depth',1)]);
+ plot('c','Mirror advantage · RMS margin',['time','arc'].map((m,i)=>tr(W.filter(r=>r.mode===m).map(r=>({...r,margin:r.eligible?Math.min(r.flat,r.direct)-r.mirror:null})),'margin',m,i)));
+ let w=W.filter(r=>r.mode==='arc');plot('d','Shared half-width',[tr(w,'used','Used',0),{...tr(w,'requested','Requested',1),line:{dash:'dash',color:colors[1]}}]);
+ el('info').textContent=events.length+' leader changes · '+events.filter(r=>r.status==='bracket').length+' refined · '+w.filter(r=>r.full).length+'/17 full windows'
+}draw()
+</script></html>

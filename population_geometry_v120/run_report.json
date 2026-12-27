@@ -1,0 +1,11 @@
+{
+  "synthetic": false,
+  "python": "3.13.18",
+  "rows": {
+    "branches": 18459,
+    "leaders": 6966,
+    "windows": 3672,
+    "exchanges": 70
+  },
+  "parent": "1f871594b8219d4ee22e72333a7eb3608375a32ecec3f4b1b454f39e0087e71a"
+}

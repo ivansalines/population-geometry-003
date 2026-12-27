@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Population Geometry 121 • Shifted grids</title>
+<style>body{background:#edf5fa;color:#163550;font:16px system-ui;margin:auto;max-width:1220px;padding:3%}small{color:#176d79;letter-spacing:2px;font-weight:bold}h1{font:normal 40px Georgia;margin:.4em 0}select{padding:9px;border:1px solid #a9c5d6;border-radius:6px;color:inherit;margin:5px;background:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:14px}main div.panel{height:375px;background:white;border-radius:14px;overflow:hidden}p{line-height:1.55}#info{font-weight:bold;background:#d8eaf3;padding:12px;border-radius:9px}</style>
+<script>@PLOT@</script>
+<small>POPULATION GEOMETRY　/　121　·　@LABEL@</small><h1>What moves with the mesh?</h1>
+<p>Compare shifts of the source and arc observation grids. Each tick shows the two offsets in cells. Choose a smoothing radius to follow the broader crest.</p>
+Bridge <select id="x"></select> Model <select id="model"></select> Reconstruction <select id="method"></select> Radius <select id="radius"></select>
+<p id="info"></p><main><div class="panel" id="a"></div><div class="panel" id="b"></div><div class="panel" id="c"></div><div class="panel" id="d"></div></main>
+<p>Position and curvature ranges are the maximum minus minimum across ten mesh settings. Lower values indicate less phase sensitivity. Mirror wins use a fixed 2% arc half-width. CF is frame 0, EF is frame 1. Counts reuse underlying trajectories. See the CSV tables for individual events and unmatched peaks.</p>
+<script>
+const data=@DATA@, el=k=>document.getElementById(k), colors=['#107e86','#ca5843','#4a55a1'];
+for(let k of ['x','model','method','radius']){
+ let vals=[...new Set(data.runs.map(r=>r[k]))],e=el(k);
+ e.innerHTML=vals.map(v=>'<option>'+v+'</option>').join('');
+ e.value=String(k==='x'&&vals.includes(14979)?14979:vals[0]);e.onchange=draw
+}
+function draw(){
+ const match=r=>['x','model','method','radius'].every(k=>String(r[k])===el(k).value)
+ const runs=data.runs.filter(match),s=data.stability.filter(match),p=data.persistence.filter(match),grids=[...new Set(runs.map(r=>r.n))];
+ function plot(id,title,rows,key){
+ let a=grids.map((n,j)=>{let b=rows.filter(q=>q.n===n);return {name:String(n),x:b.map(r=>id==='a'?r.source+' / '+r.observer:r.frame),y:b.map(r=>key==='wins'?(r.valid?100*r.wins/r.valid:null):r[key]),mode:'lines+markers',marker:{size:5},line:{color:colors[j]}}});
+ Plotly.react(id,a,{title:{text:title,font:{size:16}},margin:{l:75,r:25,b:95,t:55},xaxis:{title:{text:id==='a'?'Source / observer':'Frame weight · CF → EF'},tickangle:id==='a'?-35:0},yaxis:{automargin:true,rangemode:'tozero'},legend:{orientation:'h',y:id==='a'?-.43:-.28},font:{color:'#163550'},hovermode:'x unified'},{responsive:true,displaylogo:false})}
+ plot('a','Leader changes by mesh setting',runs,'changes');plot('b','Phase range · crest position',s,'position_range');plot('c','Phase range · peak curvature',s,'curvature_range');plot('d','Mirror wins · % of eligible settings',s,'wins');
+ el('info').textContent=p.length+' refined zero-shift events · '+p.filter(r=>r.other_grids===2&&r.source_hits+r.observer_hits+r.joint_hits===9).length+' matched across all shifts and both other unshifted grids · '+runs.reduce((a,r)=>a+r.unresolved,0)+' unresolved changes across all runs'
+}draw()
+</script></html>

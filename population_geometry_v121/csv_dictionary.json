@@ -1,0 +1,162 @@
+{
+  "tables": {
+    "runs": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "method",
+        "radius",
+        "source",
+        "observer"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "interval count",
+        "method": "tangent and interpolation choice",
+        "radius": "per-pass half-width in normalized arc",
+        "source": "source shift in cells",
+        "observer": "arc evaluation shift in cells",
+        "changes": "leader ID changes",
+        "unresolved": "changes without a refined pair"
+      }
+    },
+    "events": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "method",
+        "radius",
+        "source",
+        "observer",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "interval count",
+        "method": "tangent and interpolation choice",
+        "radius": "per-pass half-width in normalized arc",
+        "source": "source shift in cells",
+        "observer": "arc evaluation shift in cells",
+        "frame": "EF weight, first new sample for event rows",
+        "left": "lower frame bound",
+        "right": "upper frame bound",
+        "center": "mean arc position of exchanging peaks at left bound",
+        "separation": "absolute arc distance at left bound",
+        "cells": "distance times n",
+        "depth": "1 minus sampled valley minimum divided by smaller peak, floored at zero",
+        "direction": "sign of incoming minus outgoing position"
+      }
+    },
+    "persistence": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "method",
+        "radius",
+        "source",
+        "observer",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "interval count",
+        "method": "tangent and interpolation choice",
+        "radius": "per-pass half-width in normalized arc",
+        "source": "source shift in cells",
+        "observer": "arc evaluation shift in cells",
+        "frame": "EF weight, first new sample for event rows",
+        "left": "lower frame bound",
+        "right": "upper frame bound",
+        "center": "mean arc position of exchanging peaks at left bound",
+        "separation": "absolute arc distance at left bound",
+        "cells": "distance times n",
+        "depth": "1 minus sampled valley minimum divided by smaller peak, floored at zero",
+        "direction": "sign of incoming minus outgoing position",
+        "source_hits": "reciprocal matches for source shift out of three",
+        "observer_hits": "reciprocal matches for observer shift out of three",
+        "joint_hits": "reciprocal matches for joint shift out of three",
+        "other_grids": "reciprocal matches among other zero-phase grids"
+      }
+    },
+    "envelope": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "method",
+        "radius",
+        "source",
+        "observer",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "interval count",
+        "method": "tangent and interpolation choice",
+        "radius": "per-pass half-width in normalized arc",
+        "source": "source shift in cells",
+        "observer": "arc evaluation shift in cells",
+        "frame": "EF weight, first new sample for event rows",
+        "position": "positive leader arc coordinate",
+        "height": "positive leader normal displacement in root units",
+        "curvature": "negative quadratic second derivative at positive peak in root units per normalized arc squared",
+        "peaks": "number of positive local maxima",
+        "negative_at": "strongest negative arc coordinate",
+        "direct": "normalized direct RMS",
+        "mirror": "normalized reflected RMS",
+        "flat": "negative shape RMS from 1",
+        "margin": "min(direct,flat) minus mirror, positive favors reflection"
+      }
+    },
+    "stability": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "method",
+        "radius",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "interval count",
+        "method": "tangent and interpolation choice",
+        "radius": "per-pass half-width in normalized arc",
+        "frame": "EF weight, first new sample for event rows",
+        "position": "positive leader arc coordinate",
+        "height": "positive leader normal displacement in root units",
+        "curvature": "negative quadratic second derivative at positive peak in root units per normalized arc squared",
+        "position_range": "phase max minus min of position",
+        "height_range": "phase max minus min of height",
+        "curvature_range": "phase max minus min of curvature",
+        "position_delta": "absolute change in median position vs next coarser grid",
+        "height_delta": "absolute change in median height vs next coarser grid",
+        "curvature_delta": "absolute change in median curvature vs next coarser grid",
+        "valid": "eligible phases",
+        "wins": "positive margins"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v121.py, v110 shape4 or demo",
+  "units": "Dimensionless except as indicated. Stability uses medians over ten phases.",
+  "filters": "Persistence uses only refined zero-phase anchors. Envelope and stability use 17 common frames.",
+  "missing": "Empty for no finer localization, ineligible mirror windows or unavailable coarser grid."
+}

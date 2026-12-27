@@ -1,0 +1,28 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Population Geometry 122 · Continuous curvature</title>
+<style>body{background:#edf5fa;color:#163550;font:16px system-ui;margin:auto;max-width:1220px;padding:3%}small{color:#176d79;letter-spacing:2px;font-weight:bold}h1{font:normal 40px Georgia;margin:.4em 0}select{padding:9px;border:1px solid #a9c5d6;border-radius:6px;color:inherit;margin:5px;background:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:14px}main div.panel{height:365px;background:white;border-radius:14px;overflow:hidden}p{line-height:1.55}#info{font-weight:bold;background:#d8eaf3;padding:12px;border-radius:9px}</style>
+<script>@PLOT@</script>
+<small>POPULATION GEOMETRY　/　122　·　@LABEL@</small><h1>Curvature of the moving normal profile</h1>
+<p>Choose a bridge and a reconstruction. The frame selector moves the lower panels along the CF to EF reference family.</p>
+Bridge <select id="x"></select> Model <select id="model"></select> EF weight <select id="frame"></select>
+<p id="info"></p><main><div class="panel" id="a"></div><div class="panel" id="b"></div><div class="panel" id="c"></div><div class="panel" id="d"></div></main>
+<p>Top left compares the finest analytic result to the raw Hermite range over ten phases. Top right shows the mirror advantage over both controls. Bottom left uses the finest normalized arc profiles. Bottom right compares five-point estimates at three spacings with the analytic result. The demo uses explicit smooth trajectories.</p>
+<script>
+const data=@DATA@, el=k=>document.getElementById(k), colors=['#107e86','#ca5843','#4a55a1'];
+for(let k of ['x','model','frame']){
+ let vals=[...new Set(data.crests.map(r=>r[k]))],e=el(k);
+ e.innerHTML=vals.map(v=>'<option>'+v+'</option>').join('');
+ e.value=String(k==='x'&&vals.includes(14979)?14979:k==='frame'?.5:vals[0]);e.onchange=draw
+}
+function draw(){
+ const rows=k=>data[k].filter(r=>['x','model'].every(t=>String(r[t])===el(t).value)),sel=r=>String(r.frame)===el('frame').value
+ const a=rows('crests'),grids=[...new Set(a.map(r=>r.n))],n=Math.max(...grids),fine=a.filter(r=>r.n===n),q=fine.find(sel),b=rows('comparison').filter(r=>r.n===n),c=rows('shapes').filter(sel),d=rows('checks').filter(sel);
+ function tr(r,k,v,name,j){return {name,x:r.map(t=>t[k]),y:r.map(t=>t[v]),mode:'lines+markers',marker:{size:4},line:{color:colors[j]}}}
+ function plot(id,title,x,lines){Plotly.react(id,lines,{title:{text:title,font:{size:16}},margin:{l:78,r:25,b:84,t:55},xaxis:{title:{text:x}},yaxis:{automargin:true},legend:{orientation:'h',y:-.28},font:{color:'#163550'},hovermode:'x unified'},{responsive:true,displaylogo:false})}
+ const bounds=fine.map(r=>{let h=b.filter(t=>t.frame===r.frame).map(t=>t.hermite);return {frame:r.frame,lo:Math.min(...h),hi:Math.max(...h)}})
+ plot('a','Positive peak · −N″','EF weight',[tr(bounds,'frame','lo','Hermite min',1),{...tr(bounds,'frame','hi','Hermite max',1),fill:'tonexty'},tr(fine,'frame','curvature','Analytic',0)])
+ plot('b','Mirror advantage · RMS margin','EF weight',grids.map((n,j)=>tr(a.filter(r=>r.n===n),'frame','margin',String(n),j)))
+ plot('c','Signed peaks · normalized','Arc offset',['negative','direct','mirror'].map((k,j)=>tr(c,'offset',k,k,j)))
+ plot('d','Stencil discrepancy · relative','Arc spacing',grids.map((n,j)=>tr(d.filter(r=>r.n===n),'step','relative_error',String(n),j)))
+ el('info').textContent='Arc position '+q.position.toFixed(7)+'　·　Curvature '+q.curvature.toPrecision(7)+'　·　Mirror margin '+q.margin.toExponential(3)
+}draw()
+</script></html>

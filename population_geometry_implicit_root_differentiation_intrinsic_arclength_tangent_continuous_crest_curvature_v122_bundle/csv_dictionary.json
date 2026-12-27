@@ -1,0 +1,127 @@
+{
+  "tables": {
+    "arcs": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "partner"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "Simpson panels per trajectory",
+        "partner": "CF or EF",
+        "length": "ordered-root path length",
+        "min_speed": "min sampled speed per time unit",
+        "inverse_error": "max normalized inverse residual for approximate map",
+        "min_slope_ratio": "cumulative min absolute Fp divided by sum of absolute slope terms",
+        "max_residual": "cumulative max absolute F divided by sum of absolute terms"
+      }
+    },
+    "crests": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight",
+        "position": "positive leader normalized arc",
+        "height": "positive leader normal displacement",
+        "curvature": "minus N second derivative at positive crest",
+        "negative_at": "strongest negative normalized arc",
+        "negative_height": "signed negative displacement",
+        "negative_curvature": "N second derivative at negative trough",
+        "positive_count": "detected positive maxima",
+        "negative_count": "detected negative minima",
+        "stationarity": "larger absolute first derivative at selected extrema",
+        "position_delta": "absolute difference from preceding grid",
+        "curvature_delta": "absolute curvature difference from preceding grid",
+        "direct": "normalized direct RMS or positive profile in shapes",
+        "mirror": "normalized mirror RMS or reflected positive profile in shapes",
+        "flat": "negative shape RMS from 1",
+        "margin": "min(direct,flat) minus mirror"
+      }
+    },
+    "comparison": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame",
+        "source",
+        "observer"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight",
+        "source": "v121 source shift in cells",
+        "observer": "v121 observation shift in cells",
+        "hermite": "v121 raw Hermite curvature",
+        "relative_bias": "Hermite over implicit curvature minus one",
+        "position_bias": "Hermite minus implicit position",
+        "height_bias": "Hermite minus implicit height",
+        "hermite_margin": "raw Hermite mirror margin",
+        "same_verdict": "1 if strict mirror-win indicators agree"
+      }
+    },
+    "checks": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight",
+        "step": "five-point normalized arc spacing",
+        "estimate": "negative five-point second derivative",
+        "relative_error": "absolute stencil discrepancy over analytic curvature"
+      }
+    },
+    "shapes": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame",
+        "offset"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "destination mask",
+        "model": "v110 coefficient reconstruction",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight",
+        "offset": "signed normalized arc relative to crest",
+        "negative": "negative profile divided by negative peak",
+        "direct": "normalized direct RMS or positive profile in shapes",
+        "mirror": "normalized mirror RMS or reflected positive profile in shapes"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v122.py and v121 unfiltered Hermite envelope or synthetic fixture",
+  "units": "Dimensionless. Displacements in ordered-root units. Derivatives per normalized arc power.",
+  "filters": "Shapes only at finest grid. Comparison uses all ten Hermite phases.",
+  "missing": "Empty deltas on coarsest grid. No implicit diagnostics on explicit synthetic curves."
+}

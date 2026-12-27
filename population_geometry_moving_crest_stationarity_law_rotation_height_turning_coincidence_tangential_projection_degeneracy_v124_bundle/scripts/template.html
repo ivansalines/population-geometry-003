@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Population Geometry 124 · Moving crest</title>
+<style>body{background:#edf5fa;color:#163550;font:16px system-ui;margin:auto;max-width:1220px;padding:3%}small{color:#176d79;letter-spacing:2px;font-weight:bold}h1{font:normal 40px Georgia;margin:.4em 0}select{padding:9px;border:1px solid #a9c5d6;border-radius:6px;color:inherit;margin:5px;background:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:14px}main div.panel{height:365px;background:white;border-radius:14px;overflow:hidden}p{line-height:1.55}#info{font-weight:bold;background:#d8eaf3;padding:12px;border-radius:9px}</style>
+<script>@PLOT@</script>
+<small>POPULATION GEOMETRY　/　124　·　@LABEL@</small><h1>Where the moving crest turns</h1>
+<p>Choose a signed extremum. The upper panels compare its measured height and the derivative predicted from rotation. The horizontal axis is the EF weight, from CF to EF.</p>
+Bridge <select id="x"></select> Model <select id="model"></select> Panels <select id="n"></select> Crest <select id="sign"><option value="1">Positive</option><option value="-1">Negative</option></select>
+<p id="info"></p><main><div class="panel" id="a"></div><div class="panel" id="b"></div><div class="panel" id="c"></div><div class="panel" id="d"></div></main>
+<p>Height change is measured in billionths of a root unit relative to EF. A dashed vertical line marks an arc rotation zero. The height-only estimate uses sampled heights. In the lower left, the projection uses the right axis. The lower right separates curvature at fixed arc from the contribution of the moving extremum. External predictions are not observed events.</p>
+<script>
+const data=@DATA@, el=k=>document.getElementById(k), colors=['#107e86','#ca5843','#4a55a1','#7e553d'];
+for(let k of ['x','model','n','sign']){
+ let vals=[...new Set(data.law.map(r=>r[k]))],e=el(k);
+ if(k!=='sign')e.innerHTML=vals.map(v=>'<option>'+v+'</option>').join('');
+ e.value=String(k==='x'&&vals.includes(16001)?16001:k==='n'?Math.max(...vals):vals[0]);e.onchange=draw
+}
+function draw(){
+ const all=k=>data[k].filter(r=>['x','model','n','sign'].every(t=>String(r[t])===el(t).value))
+ const q=all('law'),z=all('events').filter(r=>r.factor==='omega'),a=all('alignment'),d=all('differences'),t=all('turns');
+ function tr(r,k,name,j,right=false){return {name,x:r.map(t=>t.frame),y:r.map(t=>t[k]),mode:'lines+markers',marker:{size:3},line:{color:colors[j]},yaxis:right?'y2':'y'}}
+ function plot(id,title,lines,dual=false){let opt={title:{text:title,font:{size:16}},margin:{l:78,r:dual?78:25,b:84,t:55},xaxis:{range:[0,1],title:{text:'EF weight'}},yaxis:{automargin:true,zerolinecolor:'#132e47'},legend:{orientation:'h',y:-.28},font:{color:'#163550'},hovermode:'x unified',shapes:z.map(r=>({type:'line',xref:'x',yref:'paper',x0:r.frame,x1:r.frame,y0:0,y1:1,line:{dash:'dash',color:'#ca5843'}}))}
+ if(dual)opt.yaxis2={overlaying:'y',side:'right',showgrid:false,automargin:true,zeroline:false}
+ Plotly.react(id,lines,opt,{responsive:true,displaylogo:false})}
+ plot('a','Signed height change × 10⁹',[tr(q.map(r=>({...r,change:(r.height-q[q.length-1].height)*1e9})),'change','H − H(EF)',0)])
+ plot('b','Height derivative',[tr(q,'predicted','Law',0),{...tr(q,'direct','Direct',1),line:{dash:'dash',color:colors[1]}},{...tr(d,'first','Height only',2),mode:'markers'}])
+ plot('c','Rotation and projection',[tr(q,'omega','Turn rate · left',0),tr(q,'projection','Projection · right',1,true)])
+ plot('d','Second derivative of height',[tr(q,'fixed_second','Fixed arc',0),tr(q,'motion_second','Motion',1),tr(q,'Hff','Total',2)])
+ el('info').textContent=['Rotation zero '+(z.length?z.map(r=>r.frame.toFixed(8)).join(', '):'not detected'),'Height fit '+(t.length?t[t.length-1].frame.toFixed(8):'not detected'),'Alignment '+(a.filter(r=>r.frame!==null).map(r=>r.frame.toFixed(8)+(r.inside?'':' (external)')).join(', ')||'unresolved')].join('　·　')
+}draw()
+</script></html>

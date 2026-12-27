@@ -1,0 +1,29 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Population Geometry 123 · Mixed orientation</title>
+<style>body{background:#edf5fa;color:#163550;font:16px system-ui;margin:auto;max-width:1220px;padding:3%}small{color:#176d79;letter-spacing:2px;font-weight:bold}h1{font:normal 40px Georgia;margin:.4em 0}select{padding:9px;border:1px solid #a9c5d6;border-radius:6px;color:inherit;margin:5px;background:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:14px}main div.panel{height:365px;background:white;border-radius:14px;overflow:hidden}p{line-height:1.55}#info{font-weight:bold;background:#d8eaf3;padding:12px;border-radius:9px}</style>
+<script>@PLOT@</script>
+<small>POPULATION GEOMETRY　/　123　·　@LABEL@</small><h1>Where the mixed contribution turns</h1>
+<p>Follow the positive crest and negative trough as the reference moves from CF to EF. Select a sign to inspect its curvature budget and both factors. The horizontal axis is EF weight.</p>
+Bridge <select id="x"></select> Model <select id="model"></select> Panels <select id="n"></select> Crest <select id="sign"><option value="1">Positive</option><option value="-1">Negative</option></select>
+<p id="info"></p><main><div class="panel" id="a"></div><div class="panel" id="b"></div><div class="panel" id="c"></div><div class="panel" id="d"></div></main>
+<p>Mixed = 2 × sign × turn rate × tangential slip. Each crest uses its own arc location. The last panel uses the 17 common frames and the 2% mirror test. A positive margin favors reflection over both controls. A sign reversal alone does not establish a causal link to shape similarity.</p>
+<script>
+const data=@DATA@, el=k=>document.getElementById(k), colors=['#107e86','#ca5843','#4a55a1','#7e553d'];
+for(let k of ['x','model','n','sign']){
+ let vals=[...new Set(data.components.map(r=>r[k]))],e=el(k);
+ if(k!=='sign')e.innerHTML=vals.map(v=>'<option>'+v+'</option>').join('');
+ e.value=String(k==='x'&&vals.includes(16001)?16001:k==='n'?Math.max(...vals):vals[0]);e.onchange=draw
+}
+function draw(){
+ const all=k=>data[k].filter(r=>['x','model','n'].every(t=>String(r[t])===el(t).value)),sel=r=>String(r.sign)===el('sign').value
+ const a=all('components'),q=a.filter(sel),z=all('zeros').filter(sel),d=all('affinity')
+ function tr(r,k,name,j,right=false){return {name,x:r.map(t=>t.frame),y:r.map(t=>t[k]),mode:'lines+markers',marker:{size:3},line:{color:colors[j]},yaxis:right?'y2':'y'}}
+ function plot(id,title,lines,dual=false){let opt={title:{text:title,font:{size:16}},margin:{l:74,r:dual?78:25,b:84,t:55},xaxis:{range:[0,1],title:{text:'EF weight'}},yaxis:{automargin:true,zerolinecolor:'#132e47'},legend:{orientation:'h',y:-.28},font:{color:'#163550'},hovermode:'x unified'}
+ if(dual)opt.yaxis2={overlaying:'y',side:'right',showgrid:false,automargin:true,zeroline:false}
+ Plotly.react(id,lines,opt,{responsive:true,displaylogo:false})}
+ plot('a','Curvature contributions',[tr(q,'relative','Relative',0),tr(q,'curvature','Total',2),tr(q,'rotation','Rotation',1),tr(q,'mixed','Mixed',3)])
+ plot('b','Mixed share of crest curvature · %',[tr(a.filter(r=>r.sign===1),'mixed_pct','Positive crest',0),tr(a.filter(r=>r.sign===-1),'mixed_pct','Negative trough',1)])
+ plot('c','Factors · separate scales',[tr(q,'omega','Turn rate · left',0),tr(q,'slip','Slip · right',1,true)],true)
+ plot('d','Mirror advantage · RMS margin',[tr(d,'margin','Mirror margin',2)])
+ el('info').textContent=z.length?z.map(r=>r.factor+' at '+r.frame.toFixed(7)+(r.crossing?' · sign change':' · candidate')).join('   /   '):'No factor bracket detected for this crest'
+}draw()
+</script></html>

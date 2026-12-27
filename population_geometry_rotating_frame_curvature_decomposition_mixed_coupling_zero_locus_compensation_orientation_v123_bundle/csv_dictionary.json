@@ -1,0 +1,140 @@
+{
+  "tables": {
+    "components": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient model",
+        "n": "Simpson panels",
+        "sign": "1 positive maximum or -1 negative minimum",
+        "frame": "EF weight, bracket midpoint in zeros",
+        "position": "normalized arc",
+        "height": "signed displacement N",
+        "curvature": "-sign times Nss",
+        "count": "detected extrema of selected sign",
+        "rotation": "-sign det(Uss,D)",
+        "mixed": "-2 sign det(Us,Ds)",
+        "relative": "-sign det(U,Dss)",
+        "omega": "det(U,Us)",
+        "slip": "dot(U,Ds)",
+        "mixed_pct": "100 mixed / curvature",
+        "offset_ratio": "-mixed / rotation",
+        "orientation": "relative signs of mixed and rotation",
+        "closure": "absolute sum residual",
+        "factor_error": "absolute mixed factorization residual",
+        "slip_error": "absolute slip identity residual",
+        "stationarity": "absolute Ns"
+      }
+    },
+    "affinity": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient model",
+        "n": "Simpson panels",
+        "frame": "EF weight, bracket midpoint in zeros",
+        "margin": "min(direct,flat) minus mirror RMS",
+        "positive_pct": "positive mixed percentage",
+        "negative_pct": "negative mixed percentage",
+        "opposite": "1 if mixed contributions have opposite signs",
+        "replay_error": "maximum absolute v122 replay difference"
+      }
+    },
+    "frontier": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient model",
+        "n": "Simpson panels",
+        "sign": "1 positive maximum or -1 negative minimum",
+        "cf": "mixed at CF",
+        "mid": "mixed at midpoint",
+        "ef": "mixed at EF",
+        "nearest_frame": "sampled frame minimizing abs mixed",
+        "nearest_mixed": "signed value at nearest frame",
+        "factor_roots": "factor brackets including unconfirmed candidates",
+        "opposing": "sample count with different signs",
+        "reinforcing": "sample count with equal signs",
+        "max_count": "maximum detected extrema for sign"
+      }
+    },
+    "zeros": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "factor",
+        "left"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient model",
+        "n": "Simpson panels",
+        "sign": "1 positive maximum or -1 negative minimum",
+        "factor": "omega or slip",
+        "left": "lower frame bound",
+        "right": "upper frame bound",
+        "frame": "EF weight, bracket midpoint in zeros",
+        "position": "normalized arc",
+        "omega": "det(U,Us)",
+        "slip": "dot(U,Ds)",
+        "mixed": "-2 sign det(Us,Ds)",
+        "slope": "secant slope of mixed along selected crest",
+        "crossing": "opposite adjacent signs both above 1e-12 in magnitude",
+        "mixed_left": "mixed at frame minus 1e-5 clipped to domain",
+        "mixed_right": "mixed at frame plus 1e-5 clipped to domain",
+        "grid_delta": "absolute frame change vs previous grid"
+      }
+    },
+    "warnings": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "factor",
+        "left"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient model",
+        "n": "Simpson panels",
+        "sign": "1 positive maximum or -1 negative minimum",
+        "factor": "omega or slip",
+        "left": "lower frame bound",
+        "right": "upper frame bound"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v123.py plus v122 crests or fixture",
+  "units": "Dimensionless root coordinates. Derivatives per normalized arc power. Frame is a weight.",
+  "filters": "Affinity on 17 common frames. Use crossing=1 and check grid_delta.",
+  "missing": "Empty grid_delta for no unique coarser counterpart. Ratio missing if abs rotation <=1e-12. Demo has no replay error."
+}

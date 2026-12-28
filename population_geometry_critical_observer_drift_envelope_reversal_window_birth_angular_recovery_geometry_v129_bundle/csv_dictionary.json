@@ -1,0 +1,178 @@
+{
+  "tables": {
+    "profile.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight f",
+        "vp": "signed peak slope",
+        "vm": "signed trough slope",
+        "det": "vp km minus vm kp",
+        "G1": "arc gap derivative",
+        "E": "negative product of slopes divided by angular numerator det"
+      }
+    },
+    "jets.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "step": "finite difference spacing in f",
+        "critical_f": "interior fold f",
+        "critical": "signed negative threshold",
+        "slope": "dE/df at fit",
+        "curvature": "d\u00b2E/df\u00b2 at fit"
+      }
+    },
+    "critical.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "critical_f": "interior fold f",
+        "critical": "signed negative threshold",
+        "sampled": "negative critical drift on original mesh",
+        "right": "positive threshold at f=4",
+        "left": "positive threshold at f=\u22120.75",
+        "curvature": "d\u00b2E/df\u00b2 at fit",
+        "width_C": "predicted square root coefficient",
+        "loss_C": "predicted 3/2 loss coefficient in degrees",
+        "edge_C": "predicted linear edge width coefficient",
+        "golden_f": "local golden-section minimizer",
+        "golden_gap": "absolute f difference from golden minimum",
+        "golden_level": "absolute drift difference from golden minimum",
+        "grid_f": "absolute fold position shift vs coarser panels",
+        "grid_level": "absolute threshold shift vs coarser panels"
+      }
+    },
+    "birth.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "delta"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "delta": "positive drift excess",
+        "drift": "signed observer drift",
+        "entry": "lower f of reversal interval clipped to domain",
+        "exit": "upper f of reversal interval clipped to domain",
+        "width": "exit minus entry",
+        "midshift": "window midpoint minus fold f",
+        "scaled_width": "width / sqrt(delta)",
+        "scaled_loss": "loss / delta^1.5",
+        "edge_width": "width at right threshold plus delta",
+        "scaled_edge": "edge_width / delta",
+        "max_residual": "maximum absolute 1 \u2212 drift E at interior roots",
+        "loss": "positive clockwise excursion in degrees by Simpson integration",
+        "area_diff": "absolute Simpson 16 vs 32 difference in degrees",
+        "angle_diff": "absolute loss discrepancy from endpoint angle difference in degrees",
+        "recover": "first post-exit f regaining entry angle",
+        "lag_ratio": "(recover \u2212 exit) / width"
+      }
+    },
+    "fits.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "lower",
+        "upper"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "lower": "lowest included delta",
+        "upper": "highest included delta",
+        "count": "number of log points",
+        "width_power": "log width slope",
+        "loss_power": "log angular loss slope",
+        "edge_power": "log right edge width slope"
+      }
+    },
+    "stress.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "drift",
+        "kind"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "drift": "signed observer drift",
+        "kind": "interior, left or right clipped, or none",
+        "entry": "lower f of reversal interval clipped to domain",
+        "exit": "upper f of reversal interval clipped to domain",
+        "negative": "negative samples for this entire drift across intervals, repeated per kind",
+        "loss": "positive clockwise excursion in degrees by Simpson integration",
+        "area_diff": "absolute Simpson 16 vs 32 difference in degrees",
+        "angle_diff": "absolute loss discrepancy from endpoint angle difference in degrees",
+        "recover": "first post-exit f regaining entry angle",
+        "lag_ratio": "(recover \u2212 exit) / width"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "rows": "replayed v128 pairs",
+        "max_replay": "maximum absolute replay discrepancy",
+        "blend_min": "sampled minimum speed after minimization over f",
+        "max_prediction": "max absolute predictor error in arc",
+        "max_stationarity": "max abs Ns",
+        "min_speed": "min stationary-branch speed",
+        "min_curvature": "min absolute Nss",
+        "max_law": "max v124 absolute law residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v129.py using v110 and v128 or analytic fixture",
+  "units": "Dimensionless normalized arc and root heights. EF weight f. Slopes per f. Drift per f. Angles in degrees.",
+  "filters": "Complete uniform profiles. Fits use inclusive delta ranges. Recovery metrics for interior windows only.",
+  "missing": "Empty if unavailable coarser grid, clipped or absent window, or no resolved return before boundary. No guard rows in synthetic runs."
+}

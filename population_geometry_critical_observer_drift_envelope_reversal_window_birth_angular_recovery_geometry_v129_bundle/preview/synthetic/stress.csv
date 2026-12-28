@@ -1,0 +1,7 @@
+x,y,model,n,drift,kind,entry,exit,negative,loss,area_diff,angle_diff,recover,lag_ratio
+1,2,analytic,32,-2,none,,,0,,,,,
+1,2,analytic,32,2,right,1.3908712114636006,4.0,167,,,,,
+1,2,analytic,64,-2,none,,,0,,,,,
+1,2,analytic,64,2,right,1.3908712114636006,4.0,167,,,,,
+1,2,analytic,128,-2,none,,,0,,,,,
+1,2,analytic,128,2,right,1.3908712114636006,4.0,167,,,,,

@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Population Geometry v129 · Reversal windows</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw 40px;max-width:1300px;background:#eff5f8;color:#142f46;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.bar,.kpis,section,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(25px,3vw,39px);line-height:1.12;letter-spacing:-.04em;margin:8px 0}
+small,.tag{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#486779}
+.tag{color:#006d71;background:#d7eeed;padding:6px 10px;border-radius:6px}
+p{margin:4px 0 10px;color:#496479}select,button,input{font:inherit;accent-color:#057c79;cursor:pointer}
+select,button{padding:8px 11px;border:1px solid #c8d7e1;border-radius:8px;background:white;color:inherit}button:hover{background:#e2f2f4}button:disabled{opacity:.5}
+#play{background:#0e5262;color:white;width:92px;border:0}
+.bar,article,.kpis{background:white;border:1px solid #d5e2e8;border-radius:14px;padding:14px 18px;margin-top:12px}
+#slider{min-width:145px;flex:1}#f{font:600 16px monospace;min-width:135px}#state{font-size:14px;font-weight:600;color:#05695e}
+.kpis{background:#14354e;justify-content:space-between;color:#fff}.kpis small{display:block;color:#a8c9da}.kpis b{font:500 19px/1.65 monospace}
+section{align-items:stretch}article{flex:1 1 415px;min-width:0}h2{font-size:17px;margin:0 0 2px}svg{display:block;width:100%;overflow:visible}
+article p,footer{font-size:13px}article p{margin:0;color:#526b80}.num{font-family:monospace;font-size:13px}
+footer{padding:18px 0;color:#526b80}#drift{flex:1;min-width:145px}#state{min-height:22px;margin-top:12px}
+#return{color:#05746c}#bands{margin-top:5px}.warn{color:#ab4221}
+@media(max-width:600px){body{padding:12px}article{padding:10px}.kpis div{width:44%}.kpis b{font-size:16px}select{max-width:100%}#slider,#drift{flex-basis:100%}}
+</style>
+<header><div><small>Population Geometry &nbsp; / &nbsp; 129</small><h1>Reversal windows</h1></div><div class="tag">@LABEL@</div></header>
+<p>When does the observed direction turn back? Change the drift, then follow the arrow through the shaded interval.</p>
+<div class="bar"><select id="case" aria-label="Case"></select><button id="minus">λ = −2</button><button id="plus">λ = +2</button><button id="near">Just past onset</button><button id="edge">Right edge</button></div>
+<div class="bar"><label for="drift">Scale drift λ</label><input id="drift" type="range" min="-4" max="6" step="0.00001" value="-2"><output id="lambda"></output><button id="play">▶ Play</button><input id="slider" type="range" min="0" step="1" aria-label="EF weight sample"><output id="f"></output></div>
+<div class="kpis" id="stats"></div>
+<div id="state"></div><p id="bands"></p>
+<section>
+<article><h2>Direction in the slope plane</h2><p>Blue shows the original angle. Teal includes the moving scale.</p>
+<svg viewBox="0 0 520 230" role="img" aria-label="Original and transformed slope directions">
+<circle cx="186" cy="115" r="95" stroke="#d7ecef" stroke-width="10" fill="none"/>
+<path d="M75 115 H295 M186 9 V222 M114 43 L258 187 M114 187 L258 43" stroke="#8ca7b6" stroke-dasharray="4 4"/>
+<g fill="#23495d" font-size="14"><text x="298" y="120">0°</text><text x="263" y="40">45°</text><text x="199" y="14">90°</text><text x="74" y="40">135°</text><text x="30" y="120">180°</text></g>
+<g id="base"><path d="M186 115 H281" stroke="#285b9d" stroke-width="5"/><circle cx="281" cy="115" r="9" stroke="#285b9d" stroke-width="3" fill="white"/></g>
+<g id="arm"><path d="M186 115 H266" stroke="#087870" stroke-width="3"/><path d="M280 115 L264 109 V121 Z" fill="#087870"/></g>
+<circle cx="186" cy="115" r="5" fill="#14354e"/>
+<text id="a0" x="346" y="105" fill="#285b9d" font-size="20"></text><text id="a1" x="346" y="139" fill="#087870" font-size="20"></text></svg>
+</article>
+<article><h2>Direction margin · 1 − λE</h2><p>Negative values mean clockwise rotation. Horizontal axis is f.</p><div id="margin"></div></article>
+</section>
+<section>
+<article><h2>Angle through the reversal</h2><p id="zoom"></p><div id="local"></div></article>
+<article><h2>Angular rate · degrees per f</h2><p>The observed rate changes sign at the window boundaries.</p><div id="rate"></div></article>
+</section>
+<article><h2>Reversal and return</h2><p id="return"></p><p id="fit"></p></article>
+<footer>E = −H₊′H₋′ / D. The scale on the second slope is exp[λ(f − 1.625)]. All charts follow the uniform samples in f. The playback rate has no physical time calibration. The orange intervals span negative samples. A return marker uses the first sample back at the entry angle. Root estimates in the VM tables use off-grid refinement.</footer>
+<script>
+const cases=@DATA@;
+const el=id=>document.getElementById(id), select=el('case'), slider=el('slider'), drift=el('drift'), NS='http://www.w3.org/2000/svg';
+const blue='#285b9d',mint='#007876',red='#c04e30',ink='#15374e';
+let c,P,views=[],timer=null,first=0,L,bands=[];
+function put(svg,node,attr,txt){let e=document.createElementNS(NS,node);for(let k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e}
+function chart(id,y,color,l=0,r=P.length-1,ref=null,rec=null){
+ const a=el(id);a.replaceChildren();let g=put(a,'svg',{viewBox:'0 0 520 220',role:'img','aria-label':a.parentNode.querySelector('h2').textContent});
+ const Q=P.slice(l,r+1),values=Q.map(p=>p[y]);let low=Math.min(...values),hi=Math.max(...values),h=(hi-low)*.08||1e-8;
+ let X=i=>86+(i-l)*402/(r-l),Y=v=>178-(v-low+h)*164/(hi-low+2*h);
+ function line(x1,y1,x2,y2,stroke,dash=''){return put(g,'line',{x1,y1,x2,y2,stroke,'stroke-dasharray':dash})}
+ function lab(x,y,t,align){put(g,'text',{x,y,fill:'#425f74','font-size':12,'text-anchor':align},t)}
+ for(let [b,e] of bands){if(e<l||b>r)continue;let x=X(Math.max(b,l));put(g,'rect',{x,y:14,width:Math.max(1,X(Math.min(e,r))-x),height:164,fill:'#ffe5d4'})}
+ for(let i=0;i<5;i++){
+ let v=low+i*(hi-low)/4;line(86,Y(v),488,Y(v),'#d7e4ea');lab(78,Y(v)+4,Number(v.toPrecision(7)),'end');
+ let j=Math.round(l+(r-l)*i/4);lab(X(j),201,P[j].f.toFixed(3),'middle')}
+ if(low<0&&hi>0)line(86,Y(0),488,Y(0),red);
+ if(ref!==null)line(86,Y(ref),488,Y(ref),'#99642b','4 3');
+ if(rec!==null)line(X(rec),14,X(rec),178,mint,'3 3');
+ put(g,'polyline',{points:Q.map((p,i)=>X(l+i)+','+Y(p[y])).join(' '),fill:'none',stroke:color,'stroke-width':2.5,'stroke-linejoin':'round'});
+ let cursor=line(0,14,0,178,ink,'2 4'),m=put(g,'circle',{r:5,fill:color,stroke:'white','stroke-width':1.7});
+ g.style.cursor='crosshair';g.onclick=e=>{stop();let pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(g.getScreenCTM().inverse());draw(Math.max(l,Math.min(r,Math.round(l+(pt.x-86)/402*(r-l)))))} 
+ return i=>{for(let obj of [cursor,m])obj.setAttribute('visibility',i<l||i>r?'hidden':'visible');for(let k of ['x1','x2'])cursor.setAttribute(k,X(i));m.setAttribute('cx',X(i));m.setAttribute('cy',Y(P[i][y]))}
+}
+function draw(i){
+ slider.value=i;let q=P[i];views.forEach(fn=>fn(i));el('f').textContent='f = '+q.f.toFixed(5);
+ for(let [id,u] of [['arm',q.angle],['base',q.orig]])el(id).setAttribute('transform','rotate('+(-u)+' 186 115)');
+ el('a0').textContent=q.orig.toFixed(4)+'°';el('a1').textContent=q.angle.toFixed(4)+'°';
+ el('state').textContent='Observed motion · '+(q.rate<0?'clockwise':q.rate>0?'counterclockwise':'stationary')+'   /   '+q.rate.toPrecision(5)+' ° per f';
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ Play'}
+function init(jump=true){
+ stop();c=cases[+select.value];L=+drift.value;el('lambda').textContent=L.toFixed(5);
+ P=c.points.map(([f,a,b,d,e])=>{let z=Math.exp(L*(f-1.625)),margin=1-L*e;return {f,margin,orig:Math.atan2(-b,-a)*180/Math.PI,angle:Math.atan2(-z*b,-a)*180/Math.PI,rate:180/Math.PI*z*d*margin/(a*a+z*z*b*b)}});
+ slider.max=P.length-1;bands=[];let inside=false;
+ P.forEach((q,i)=>{if(q.margin<0){if(!inside)bands.push([i,i]);bands[bands.length-1][1]=i}inside=q.margin<0});
+ el('stats').innerHTML=[['Fold f',c.critical_f],['Negative λ',c.critical],['Right λ',c.right],['Left λ',c.left]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v.toFixed(6)+'</b></div>').join('');
+ el('bands').textContent=bands.length?'Clockwise samples in f · '+bands.map(([a,b])=>'['+P[a].f.toFixed(5)+', '+P[b].f.toFixed(5)+']').join(' and '):'No clockwise sample at this drift.';
+ let l=0,r=P.length-1,ref=null,rec=null;
+ let inner=bands.find(([b,e])=>b>0&&e<r);
+ first=0;el('zoom').textContent='Observed angle in degrees across the full domain.';
+ el('return').textContent='A two-sided interior window is required for a return measurement.';
+ if(inner){
+  let [b,e]=inner;let span=Math.max(6,e-b);l=Math.max(0,b-Math.ceil(.3*span));first=l;
+  ref=P[b].angle;let j=P.findIndex((q,i)=>i>e&&q.angle>=ref);if(j>=0)rec=j;
+  r=Math.min(r,Math.max(e+span,(rec||e)+Math.ceil(.2*span)));
+  el('zoom').textContent='Local angle in degrees · dashed gold at entry, teal at sampled return.';
+  el('return').textContent='Sampled loss '+(ref-P[e].angle).toPrecision(5)+'° · '+(rec===null?'no resolved return':'entry angle regained near f = '+P[rec].f.toFixed(6));
+ }
+ el('fit').textContent=c.fit?'Near-threshold powers · width '+c.fit.width_power.toFixed(5)+' · loss '+c.fit.loss_power.toFixed(5)+' · edge '+c.fit.edge_power.toFixed(5):'Preview based on v128 samples. The thresholds are sampled estimates. Refined windows and fitted powers await the v129 run.';
+ views=[chart('margin','margin',blue),chart('rate','rate',mint),chart('local','angle',mint,l,r,ref,rec)];
+ draw(jump?first:Math.min(P.length-1,+slider.value))
+}
+cases.forEach((a,i)=>select.add(new Option(a.x+' → '+a.y+' / '+a.model+' / '+a.n,i)));
+select.value=Math.max(0,cases.findIndex(a=>a.x===14977&&a.model==='reference'&&a.n===4096));
+function setDrift(x){drift.value=x.toFixed(5);init()}
+select.onchange=()=>init();drift.oninput=()=>init(false);
+el('minus').onclick=()=>setDrift(-2);el('plus').onclick=()=>setDrift(2);
+el('near').onclick=()=>setDrift(c.critical-.02);el('edge').onclick=()=>setDrift(c.right+.02);
+slider.oninput=()=>{stop();draw(+slider.value)};
+el('play').onclick=()=>{if(timer)return stop();if(+slider.value===P.length-1)draw(first);el('play').textContent='Pause';timer=setInterval(()=>{let i=+slider.value+1;if(i<P.length)draw(i);if(i>=P.length-1)stop()},Math.max(16,19000/P.length))};
+init();if(c.model==='analytic')setDrift(c.critical-.02)
+</script></html>

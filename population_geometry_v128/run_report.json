@@ -1,0 +1,14 @@
+{
+  "synthetic": false,
+  "python": "3.13.18 (main, Oct 26 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]",
+  "rows": {
+    "path.csv": 65691,
+    "transport.csv": 405,
+    "checks.csv": 81,
+    "events.csv": 162,
+    "zeros.csv": 162,
+    "summary.csv": 27,
+    "mesh.csv": 1053,
+    "guards.csv": 27
+  }
+}

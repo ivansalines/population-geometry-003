@@ -1,0 +1,223 @@
+{
+  "tables": {
+    "path.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight f",
+        "sp": "positive crest arc coordinate",
+        "sm": "negative trough arc coordinate",
+        "hp": "positive height",
+        "hm": "negative signed height",
+        "up": "dsp/df",
+        "um": "dsm/df",
+        "vp": "dhp/df",
+        "vm": "dhm/df",
+        "kp": "second f derivative hp",
+        "km": "second f derivative hm",
+        "G": "arc gap sp minus sm",
+        "W": "signed height span hp minus hm",
+        "G1": "arc gap derivative",
+        "W1": "span derivative",
+        "W2": "span second derivative",
+        "Cs": "mean arc coordinate",
+        "Ch": "mean signed height",
+        "Cs1": "dCs/df",
+        "Ch1": "dCh/df",
+        "fixed": "difference of fixed-arc second partials",
+        "motion": "difference of motion contributions",
+        "plane_slope": "dW/dG",
+        "speed": "norm of signed height slope pair",
+        "det": "vp km minus vm kp",
+        "angle": "atan2(-vm,-vp), degrees",
+        "rate": "angular rate in degrees per f",
+        "signed_k": "signed curvature of the plane curve (hp,hm), det / speed cubed",
+        "Ch2": "d\u00b2Ch/df\u00b2",
+        "unwrapped": "cumulative angle in degrees starting at principal angle"
+      }
+    },
+    "transport.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "ratio",
+        "clock"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "ratio": "fixed vertical axis scale r",
+        "clock": "k in dt/df = exp(k(f\u22121.625))",
+        "min_rate": "minimum degrees per f or per t in transport",
+        "max_rate": "maximum degrees per f or per t in transport",
+        "max_identity": "maximum absolute transformed rate identity error",
+        "disagreements": "sample count with different strict positivity status",
+        "kp_changes": "sampled sign changes of kp in clock t on original heights, ignoring exact zeros",
+        "km_changes": "sampled sign changes of km in clock t on original heights, ignoring exact zeros",
+        "W2_changes": "sampled sign changes of W2 in clock t on original heights, ignoring exact zeros",
+        "Ch2_changes": "sampled sign changes of Ch2 in clock t on original heights, ignoring exact zeros"
+      }
+    },
+    "checks.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "step": "FD frame spacing",
+        "count": "interior stencils",
+        "min_height_rate": "minimum rate from finite differences of both signed heights",
+        "nonpositive": "count of angular rates <= 0 in corresponding test",
+        "max_height_error": "max angular rate error from height differences",
+        "max_angle_error": "max angular rate error from unwrapped angle differences",
+        "max_speed_error": "max Euclidean error in slope vector"
+      }
+    },
+    "events.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "field",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "field": "zero field on original path",
+        "frame": "EF weight f",
+        "left": "lower frame bracket",
+        "right": "upper frame bracket",
+        "direction": "crossing from negative to positive +1, opposite \u22121, unresolved 0",
+        "residual": "absolute zero field",
+        "angle": "atan2(-vm,-vp), degrees",
+        "rate": "angular rate in degrees per f",
+        "speed": "norm of signed height slope pair",
+        "G1": "arc gap derivative",
+        "parent_delta": "signed refined f minus matched v127 event",
+        "grid_delta": "absolute difference from matched coarser f"
+      }
+    },
+    "zeros.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "field",
+        "frame",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "field": "zero field on original path",
+        "frame": "EF weight f",
+        "step": "FD frame spacing",
+        "slope_fd": "first difference derivative of slope at curvature event",
+        "height_fd": "second difference derivative of height at curvature event",
+        "local_slope": "FD derivative of second derivative field",
+        "offset": "local f correction from height_fd divided by negative local_slope"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "samples": "uniform samples",
+        "min_speed": "min height slope norm in summary, min blended speed at extrema in guards",
+        "min_det": "smallest determinant",
+        "min_rate": "minimum degrees per f or per t in transport",
+        "max_rate": "maximum degrees per f or per t in transport",
+        "min_increment": "smallest adjacent directed increment in degrees",
+        "nonpositive": "count of angular rates <= 0 in corresponding test",
+        "back_steps": "nonpositive adjacent increments",
+        "turn": "sum of oriented increments, degrees",
+        "min_gap": "minimum G",
+        "max_gap_rate": "max G1",
+        "moving_minus": "nonpositive rates for drifting scale exponent \u22122",
+        "moving_plus": "nonpositive rates for drifting scale exponent +2"
+      }
+    },
+    "mesh.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight f",
+        "positive": "positive maxima detected",
+        "negative": "negative minima detected",
+        "arc_error": "max absolute arc discrepancy vs mesh bisection"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "rows": "v127 anchor pairs replayed",
+        "max_replay": "max absolute replay discrepancy",
+        "blend_min": "sampled minimum speed over arc after analytic minimization over f",
+        "blend_frame": "f at speed minimum",
+        "blend_s": "arc at speed minimum",
+        "max_prediction": "max predictor offset in arc",
+        "max_stationarity": "max abs Ns",
+        "min_speed": "min height slope norm in summary, min blended speed at extrema in guards",
+        "min_curvature": "min absolute Nss",
+        "max_law": "max v124 absolute law residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v128.py using v110, v127 and analytic controls",
+  "units": "Dimensionless root heights, s and f. Angular quantities in degrees. Rates per f except transport per t.",
+  "filters": "Uniform-grid summaries. Sign brackets for event fields. Centered five-point checks with complete stencils. Mesh every 1/8.",
+  "missing": "Empty for no unique coarser match, no parent comparison or small denominator. Demo has no mesh or guard records."
+}

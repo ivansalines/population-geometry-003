@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Population Geometry v128 · Velocity-plane rotation</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw 40px;max-width:1300px;background:#eff5f8;color:#142f46;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.bar,.kpis,section,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(25px,3vw,39px);line-height:1.12;letter-spacing:-.04em;margin:8px 0}
+small,.tag{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#486779}
+.tag{color:#006d71;background:#d7eeed;padding:6px 10px;border-radius:6px}
+p{margin:4px 0 10px;color:#496479}select,button,input{font:inherit;accent-color:#057c79;cursor:pointer}
+select,button{padding:8px 11px;border:1px solid #c8d7e1;border-radius:8px;background:white;color:inherit}button:hover{background:#e2f2f4}button:disabled{opacity:.5}
+#play{background:#0e5262;color:white;width:92px;border:0}
+.bar,article,.kpis{background:white;border:1px solid #d5e2e8;border-radius:14px;padding:14px 18px;margin-top:12px}
+#slider{min-width:145px;flex:1}#f{font:600 16px monospace;min-width:135px}#state{font-size:14px;font-weight:600;color:#05695e}
+.kpis{background:#14354e;justify-content:space-between;color:#fff}.kpis small{display:block;color:#a8c9da}.kpis b{font:500 19px/1.65 monospace}
+section{align-items:stretch}article{flex:1 1 415px;min-width:0}h2{font-size:17px;margin:0 0 2px}svg{display:block;width:100%;overflow:visible}
+article p,footer{font-size:13px}article p{margin:0;color:#526b80}.num{font-family:monospace;font-size:13px}
+footer{padding:15px 3px;color:#425b72}.pos{color:#007876}.neg{color:#b94a2b}
+#readout{margin:12px 0 0}.row{justify-content:space-between}
+#jumps{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0}
+#jumps button{flex:1;min-width:125px;text-align:left;border-top:3px solid #93b3ca;padding:9px 13px;font-size:14px}
+#jumps button.active{border-color:#087870;background:#def6f1}#jumps b{display:block;font:600 16px/1.6 monospace}
+#window{text-align:right;font-size:13px;color:#516884}
+#stats div{min-width:100px}
+@media(max-width:620px){body{padding:14px 10px}article{padding:12px}section{gap:0}.kpis b{font-size:16px}.bar{gap:7px}.kpis div{width:45%}#slider{order:6;flex-basis:100%}select{max-width:100%}}
+</style>
+<header><div><small>Population Geometry &nbsp; / &nbsp; 128</small><h1>Velocity-plane rotation</h1></div><div class="tag">@LABEL@</div></header>
+<p>Follow the direction of (−H₊′, −H₋′). Compare the original frame in blue with the selected frame in teal.</p>
+<div class="bar"><select id="case" aria-label="Case"></select>
+<label>Axis ratio <select id="ratio"><option>0.25</option><option>0.5</option><option selected>1</option><option>2</option><option>4</option></select></label>
+<label>Clock k <select id="clock"><option>-0.5</option><option selected>0</option><option>0.5</option></select></label>
+<label>Scale drift λ <select id="drift"><option>-2</option><option selected>0</option><option>2</option></select></label><button id="clear">Original</button></div>
+<div class="bar"><button id="play">▶ Play</button><button id="reset">Start</button><input id="slider" type="range" min="0" step="1" aria-label="Reference sample"><output id="f"></output></div>
+<div class="row" id="readout"><span id="state"></span><span id="event" class="num"></span></div>
+<div class="kpis" id="stats"></div>
+<section>
+<article><h2>Unit directions</h2><p>0° points right. The original direction ends in a blue ring.</p>
+<svg viewBox="0 0 520 230" role="img" aria-label="Two rotating unit vectors">
+<circle cx="210" cy="114" r="95" stroke="#d7ecef" stroke-width="10" fill="none"/>
+<path d="M102 114 H318 M210 8 V220 M138 42 L282 186 M138 186 L282 42" stroke="#8ca7b6" stroke-dasharray="4 4"/>
+<g fill="#23495d" font-size="14"><text x="322" y="119">0°</text><text x="284" y="40">45°</text><text x="221" y="14">90°</text><text x="100" y="40">135°</text><text x="60" y="119">180°</text></g>
+<g id="base"><path d="M210 114 H305" stroke="#285b9d" stroke-width="5"/><circle cx="305" cy="114" r="9" stroke="#285b9d" stroke-width="3" fill="white"/></g>
+<g id="arm"><path d="M210 114 H290" stroke="#087870" stroke-width="3"/><path d="M304 114 L288 108 V120 Z" fill="#087870"/></g>
+<circle cx="210" cy="114" r="5" fill="#14354e"/>
+<text id="a0" x="365" y="105" fill="#285b9d" font-size="20"></text><text id="a1" x="365" y="139" fill="#087870" font-size="20"></text></svg>
+</article>
+<article><h2>Angular rate</h2><p>Degrees per f in blue and per selected clock t in teal</p><div id="omega"></div></article>
+</section>
+<article><h2>Events in the original frame</h2><p>Jump to the closest sample. Buttons show the refined weight f.</p><div id="jumps"></div><p id="detail"></p></article>
+<section>
+<article><h2>Accumulated angle</h2><p>Degrees with a continuous choice of angle</p><div id="angles"></div></article>
+<article><h2>Angular numerator</h2><p>Original D and D + λ H₊′ H₋′ before positive scaling</p><div id="orient"></div></article>
+</section>
+<section>
+<article><h2>Peak and trough · second derivatives</h2><p>Peak in blue and trough in teal, both per t²</p><div id="curves"></div></article>
+<article><h2>Aperture and center · second derivatives</h2><p>Width in blue and mean height in teal, both per t²</p><div id="mean"></div></article>
+</section>
+<article><h2>Scan diagnostics</h2><p id="summary"></p></article>
+<footer>Horizontal axis · EF weight f. Blue marks [0,1] and sand marks the v127 extension beyond 1.75. Gold marks the original center minimum. Clock dt/df = exp(k(f−1.625)). Only the direction display and angular diagnostics use the extra vertical scale r exp(λ(f−1.625)). The height plots use the selected clock on unscaled heights. Playback follows ordered samples. The reference weight is geometric.</footer>
+<script>
+const cases=@DATA@;
+const el=id=>document.getElementById(id), select=el('case'), slider=el('slider'), NS='http://www.w3.org/2000/svg';
+const blue='#285b9d',mint='#007876',red='#c04e30',violet='#7555ae',ink='#15374e';
+let c,P,T,views=[],timer=null;
+function put(svg,node,attr,txt){let e=document.createElementNS(NS,node);for(let k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e}
+function chart(id,x,ys,colors){
+ const a=el(id);a.replaceChildren();let g=put(a,'svg',{viewBox:'0 0 520 210',role:'img','aria-label':a.parentNode.querySelector('h2').textContent});
+ const range=v=>{let l=Math.min(...v),r=Math.max(...v),h=(r-l)*.06||1e-10;return [l-h,r+h]};
+ let [x0,x1]=range(P.map(p=>p[x])),[y0,y1]=range(P.flatMap(p=>ys.map(y=>p[y])));
+ let X=v=>85+(v-x0)*410/(x1-x0),Y=v=>174-(v-y0)*159/(y1-y0);
+ function line(x1,y1,x2,y2,stroke,dash=''){return put(g,'line',{x1,y1,x2,y2,stroke,'stroke-dasharray':dash})}
+ function lab(x,y,t,align){put(g,'text',{x,y,fill:'#425f74','font-size':12,'text-anchor':align},t)}
+ function tick(v,d){return Math.abs(v)<1e-12?'0':Math.abs(v)<.001?v.toExponential(3):v.toFixed(Math.min(9,Math.max(2,2-Math.floor(Math.log10(d)))))}
+ if(x==='frame')put(g,'rect',{x:X(0),y:15,width:X(1)-X(0),height:159,fill:'#eaf4fb'});
+ put(g,"rect",{x:X(1.75),y:15,width:X(4)-X(1.75),height:159,fill:"#fbf1de"});
+ for(let i=0;i<5;i++){
+ let v=y0+i*(y1-y0)/4;line(85,Y(v),495,Y(v),'#d7e4ea');lab(77,Y(v)+4,tick(v,y1-y0),'end');
+ let u=x==='frame'?[-.75,0,1,1.75,4][i]:x0+(x1-x0)*(.06+i*.22);lab(X(u),196,x==='frame'?u:tick(u,x1-x0),'middle')}
+ if(y0<0&&y1>0)line(85,Y(0),495,Y(0),'#92a3ae');
+ if(T&&x==='frame')line(X(T.frame),15,X(T.frame),174,'#a27927','4 3');
+ let markers=ys.map((y,i)=>{
+ put(g,'polyline',{points:P.map(p=>X(p[x])+','+Y(p[y])).join(' '),fill:'none',stroke:colors[i],'stroke-width':2.6,'stroke-linejoin':'round'});
+ if(T)put(g,'circle',{cx:X(T[x]),cy:Y(T[y]),r:8,fill:'none',stroke:'#ac7920','stroke-width':1.6});
+ return put(g,'circle',{r:5.7,fill:colors[i],stroke:'white','stroke-width':1.7})});
+ let cursor=x==='frame'?line(0,15,0,174,ink,'2 4'):null;
+ if(cursor){g.style.cursor='crosshair';g.onclick=e=>{stop();let v=g.getScreenCTM().inverse(),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(v);draw(P.reduce((b,p,i)=>Math.abs(X(p.frame)-pt.x)<Math.abs(X(P[b].frame)-pt.x)?i:b,0))}}
+ return p=>{if(cursor)for(let k of ['x1','x2'])cursor.setAttribute(k,X(p[x]));markers.forEach((m,i)=>{m.setAttribute('cx',X(p[x]));m.setAttribute('cy',Y(p[ys[i]]))})}
+}
+const exp=v=>v.toExponential(4),fix=v=>v.toFixed(8);
+const names={vm:'Trough',vp:'Peak',Ch1:'Center',W1:'Aperture',kp:'H₊″ zero',km:'H₋″ zero',Ch2:'Cₕ″ zero',W2:'W″ zero',G1:'Gap turn',det:'Rotation zero'};
+function draw(i){
+ slider.value=i;let q=P[i];views.forEach(fn=>fn(q));el('f').textContent='f = '+fix(q.frame);
+ for(let [id,u] of [['arm',q.theta],['base',q.unwrapped]])el(id).setAttribute('transform','rotate('+(-u)+' 210 114)');
+ el('a0').textContent=q.unwrapped.toFixed(2)+'°';el('a1').textContent=q.theta.toFixed(2)+'°';
+ el('state').textContent=q.obs<0?'Clockwise':q.obs>0?'Counterclockwise':'Stationary direction';
+ el('event').textContent='Vertical scale × '+q.r.toPrecision(5);
+ el('stats').innerHTML=[['Original °/f',q.rate],['Selected °/t',q.obs],['D',q.det],['Adjusted D',q.mix],['G′',q.G1]].map(([k,v])=>'<div><small>'+k+'</small><b>'+exp(v)+'</b></div>').join('');
+ el('detail').textContent='';
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ Play'}
+function init(reset=false){
+ stop();c=cases[+select.value];P=c.points;slider.max=P.length-1;
+ const k=+el('clock').value,l=+el('drift').value,scale=+el('ratio').value;
+ let last;
+ for(let q of P){
+ let z=q.frame-1.625,g=Math.exp(k*z),r=scale*Math.exp(l*z),a=q.vp,b=q.vm;
+ q.r=r;q.mix=q.det+l*a*b;q.obs=180/Math.PI*r*q.mix/(g*(a*a+r*r*b*b));
+ q.theta=Math.atan2(-r*b,-a)*180/Math.PI;
+ if(last!==undefined)q.theta+=360*Math.round((last-q.theta)/360);last=q.theta;
+ q.p=(q.kp-k*a)/(g*g);q.m=(q.km-k*b)/(g*g);q.w=q.p-q.m;q.ch=(q.p+q.m)/2}
+ el('jumps').replaceChildren();T=null;
+ for(let t of c.events){
+ let i=Math.round((t.frame+.75)*(P.length-1)/4.75);
+ if(t.field==='Ch1'&&t.direction===1)T=P[i];
+ let b=document.createElement('button');el('jumps').appendChild(b);b.innerHTML=names[t.field]+'<b>'+t.frame.toFixed(6)+'</b>';
+ b.onclick=()=>{stop();draw(i);el('detail').textContent=names[t.field]+' · refined f = '+fix(t.frame)+' · original rate '+exp(t.rate)+' °/f · sample offset '+exp(P[i].frame-t.frame)}}
+ el('summary').textContent=P.length+' samples · original rate ≤ 0 at '+c.nonpositive+' samples · selected rate ≤ 0 at '+P.filter(q=>q.obs<=0).length+' samples · smallest original rate '+exp(c.min_rate)+' °/f';
+ views=[['omega','rate','obs'],['angles','unwrapped','theta'],['orient','det','mix'],['curves','p','m'],['mean','w','ch']].map(([id,a,b])=>chart(id,'frame',[a,b],[blue,mint]));
+ draw(reset?(T?P.indexOf(T):0):+slider.value)
+}
+cases.forEach((a,i)=>select.add(new Option(a.x+' → '+a.y+' / '+a.model+' / '+a.n,i)));
+select.value=Math.max(0,cases.findIndex(a=>a.x===14979&&a.model==='reference'&&a.n===4096));select.onchange=()=>init(true);
+for(let id of ['ratio','clock','drift'])el(id).onchange=()=>init();
+el('clear').onclick=()=>{el('ratio').value='1';el('clock').value=el('drift').value='0';init()};
+slider.oninput=()=>{stop();draw(+slider.value)};el('reset').onclick=()=>{stop();draw(0)};
+el('play').onclick=()=>{if(timer)return stop();if(+slider.value===P.length-1)draw(0);el('play').textContent='Pause';timer=setInterval(()=>{let i=+slider.value+1;if(i<P.length)draw(i);if(i>=P.length-1)stop()},Math.max(16,19000/P.length))};init(true);
+</script></html>

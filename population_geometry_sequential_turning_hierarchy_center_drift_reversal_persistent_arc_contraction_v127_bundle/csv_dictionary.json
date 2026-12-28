@@ -1,0 +1,224 @@
+{
+  "tables": {
+    "path.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight f",
+        "sp": "positive crest arc coordinate",
+        "sm": "negative trough arc coordinate",
+        "hp": "positive height",
+        "hm": "negative signed height",
+        "up": "dsp/df",
+        "um": "dsm/df",
+        "vp": "dhp/df",
+        "vm": "dhm/df",
+        "kp": "second f derivative hp",
+        "km": "second f derivative hm",
+        "G": "arc gap sp minus sm",
+        "W": "signed height span hp minus hm",
+        "G1": "arc gap derivative",
+        "W1": "span derivative",
+        "W2": "span second derivative",
+        "Cs": "mean arc coordinate",
+        "Ch": "mean signed height",
+        "Cs1": "dCs/df",
+        "Ch1": "dCh/df",
+        "fixed": "difference of fixed-arc second partials",
+        "motion": "difference of motion contributions",
+        "plane_slope": "dW/dG",
+        "Ch2": "d\u00b2Ch/df\u00b2"
+      }
+    },
+    "events.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "event",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "event": "trough, aperture, peak, center or gap",
+        "frame": "EF weight f",
+        "sp": "positive crest arc coordinate",
+        "sm": "negative trough arc coordinate",
+        "hp": "positive height",
+        "hm": "negative signed height",
+        "up": "dsp/df",
+        "um": "dsm/df",
+        "vp": "dhp/df",
+        "vm": "dhm/df",
+        "kp": "second f derivative hp",
+        "km": "second f derivative hm",
+        "G": "arc gap sp minus sm",
+        "W": "signed height span hp minus hm",
+        "G1": "arc gap derivative",
+        "W1": "span derivative",
+        "W2": "span second derivative",
+        "Cs": "mean arc coordinate",
+        "Ch": "mean signed height",
+        "Cs1": "dCs/df",
+        "Ch1": "dCh/df",
+        "fixed": "difference of fixed-arc second partials",
+        "motion": "difference of motion contributions",
+        "plane_slope": "dW/dG",
+        "Ch2": "d\u00b2Ch/df\u00b2",
+        "left": "lower frame bracket",
+        "right": "upper frame bracket",
+        "direction": "derivative crossing +1 rising, \u22121 falling, 0 unresolved",
+        "residual": "absolute analytic slope",
+        "curvature": "analytic second derivative of observable",
+        "parent_delta": "signed refined f minus parent event",
+        "grid_delta": "absolute difference from matched coarser f",
+        "value_delta": "signed refined f minus finest value fit"
+      }
+    },
+    "fits.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "event",
+        "seed",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "event": "trough, aperture, peak, center or gap",
+        "seed": "frame of sampled extremum",
+        "step": "FD frame spacing",
+        "estimate": "value-only Newton estimate",
+        "curvature_fd": "five-point second derivative"
+      }
+    },
+    "checks.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "event",
+        "frame",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "event": "trough, aperture, peak, center or gap",
+        "frame": "EF weight f",
+        "step": "FD frame spacing",
+        "slope_fd": "five-point first derivative",
+        "curvature_fd": "five-point second derivative",
+        "slope_error": "absolute first derivative discrepancy",
+        "curvature_error": "absolute second derivative discrepancy",
+        "gap_error": "absolute G1 discrepancy"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "samples": "uniform samples",
+        "trough": "unique signed trough maximum f",
+        "aperture": "unique width minimum f",
+        "peak": "unique peak minimum f",
+        "center": "unique mean height minimum f",
+        "center_count": "center derivative brackets",
+        "ordered": "1 iff all four unique, oriented and strictly ordered",
+        "peak_delay": "peak minus aperture f",
+        "center_delay": "center minus peak f",
+        "edge_forecast": "1.75 minus Ch1/Ch2 at 1.75",
+        "both_down": "samples with W1 > 0 and vp, vm < 0",
+        "min_Ch2": "min sampled Ch2",
+        "min_W2": "min sampled W2",
+        "min_G": "smallest arc gap",
+        "max_G1": "largest sampled gap derivative",
+        "gap_events": "G1 sign brackets",
+        "first_nonnegative": "first sample with G1 >= 0",
+        "noncontracting": "G1 >= 0 count",
+        "nondecreasing": "adjacent G increases or ties",
+        "after_center": "samples strictly after unique center minimum",
+        "post_max_G1": "max G1 strictly after center minimum",
+        "post_delta_G": "G(4) minus G at center minimum",
+        "outer_min_Ch1": "min Ch1 beyond 1.75",
+        "final_Ch1": "Ch1 at 4"
+      }
+    },
+    "mesh.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "frame": "EF weight f",
+        "positive": "positive maxima detected",
+        "negative": "negative minima detected",
+        "arc_error": "max absolute arc discrepancy vs mesh bisection"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "rows": "v126 pairs replayed",
+        "max_replay": "max absolute replay discrepancy",
+        "blend_min": "sampled minimum speed over arc after analytic minimization over f",
+        "blend_frame": "f at speed minimum",
+        "blend_s": "arc at speed minimum",
+        "max_prediction": "max predictor offset in arc",
+        "max_stationarity": "max abs Ns",
+        "min_speed": "min stationary-branch speed",
+        "min_curvature": "min absolute Nss",
+        "max_law": "max v124 absolute law residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v127.py, v110 coefficients, v126 tables or analytic controls",
+  "units": "Dimensionless root coordinates, normalized arc fractions s and EF weight f. Derivatives per EF weight unless noted.",
+  "filters": "Uniform samples for summary coverage. Signed brackets for events. Full centered stencils for checks. Every 1/8 for mesh.",
+  "missing": "Empty if near-zero denominator, unobserved, ambiguous or unmatched. No analytic gap curvature. Demo has no parent, mesh or guard records."
+}

@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Population Geometry v130 · Half recovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw 40px;max-width:1300px;background:#eff5f8;color:#142f46;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.bar,.kpis,section,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(25px,3vw,39px);line-height:1.12;letter-spacing:-.04em;margin:8px 0}
+small,.tag{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#486779}
+.tag{color:#006d71;background:#d7eeed;padding:6px 10px;border-radius:6px}
+p{margin:4px 0 10px;color:#496479}select,button,input{font:inherit;accent-color:#057c79;cursor:pointer}
+select,button{padding:8px 11px;border:1px solid #c8d7e1;border-radius:8px;background:white;color:inherit}button:hover{background:#e2f2f4}button:disabled{opacity:.5}
+#play{background:#0e5262;color:white;width:92px;border:0}
+.bar,article,.kpis{background:white;border:1px solid #d5e2e8;border-radius:14px;padding:14px 18px;margin-top:12px}
+#slider{min-width:145px;flex:1}#f{font:600 16px monospace;min-width:135px}#state{font-size:14px;font-weight:600;color:#05695e}
+.kpis{background:#14354e;justify-content:space-between;color:#fff}.kpis small{display:block;color:#a8c9da}.kpis b{font:500 19px/1.65 monospace}
+section{align-items:stretch}article{flex:1 1 415px;min-width:0}h2{font-size:17px;margin:0 0 2px}svg{display:block;width:100%;overflow:visible}
+article p,footer{font-size:13px}article p{margin:0;color:#526b80}.num{font-family:monospace;font-size:13px}
+footer{padding:18px 0;color:#526b80;font-size:13px}#slider{min-width:120px}#stage{font-size:14px;color:#006e69;font-weight:650}#diag{margin:12px auto;color:#526b80}
+#big{flex:1;min-width:235px}#fine{accent-color:#057c79}#track{width:100%;margin:12px 0 0;background:#fff;border-radius:12px}
+@media(max-width:600px){body{padding:13px}article{padding:10px}.kpis div{width:45%}.kpis b{font-size:16px}select{max-width:100%}#slider{flex-basis:100%}}
+</style>
+<header><div><small>Population Geometry &nbsp; / &nbsp; 130</small><h1>Half recovery</h1></div><div class="tag">@LABEL@</div></header>
+<p id="intro"></p>
+<div class="bar"><select id="case" aria-label="Case"></select><button id="play">▶ Play</button><label for="slider">Toward onset</label><input id="slider" type="range" min="0" max="12" value="6" step="1"><output id="f"></output></div>
+<div class="kpis" id="stats"></div>
+<article><div class="row"><h2>One window, two distances</h2><span id="stage"></span></div>
+<p>Orange spans entry to exit. Teal spans exit to the return of the entry angle. The dashed marker is half a width after exit.</p>
+<svg id="track" viewBox="0 0 900 106" role="img" aria-label="Reversal interval and recovery delay"></svg>
+<p id="diag"></p></article>
+<section>
+<article><div class="row"><h2>Recovery delay / width</h2><label><input type="checkbox" id="fine" checked> Zoom near ½</label></div><p id="legend"></p><div id="ratio"></div></article>
+<article><h2>Angular loss versus width</h2><p>Log₁₀ scales. Teal shows the data. Gold is the predicted cubic law.</p><div id="law"></div></article>
+</section>
+<section>
+<article><h2>First asymmetric correction</h2><p id="corr"></p><div id="asym"></div></article>
+<article><h2 id="shapeTitle"></h2><p id="desc"></p><div id="shape"></div></article>
+</section>
+<article><h2>Unconstrained fits · 10⁻⁶ ≤ δ ≤ 10⁻⁴</h2><p id="fits"></p></article>
+<footer>δ measures excess drift beyond the negative threshold. The slider follows 13 different windows, each with its own drift. The weight f is geometric. Gold guides are predictions. The fit includes all rows in the selected band, even if a diagnostic calls for review.</footer>
+<script>
+const cases=@DATA@;
+const el=id=>document.getElementById(id),select=el('case'),slider=el('slider'),NS='http://www.w3.org/2000/svg';
+const mint='#00786e',orange='#c35427',gold='#af7825',blue='#285a9e',ink='#14354e';
+let timer=null;
+function put(svg,node,attr,txt){let e=document.createElementNS(NS,node);for(let k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e}
+function line(g,x1,y1,x2,y2,stroke,w=1,dash=''){put(g,'line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash})}
+function lab(g,x,y,text,anchor='middle',fill=ink,size=12){put(g,'text',{x,y,fill,'font-size':size,'text-anchor':anchor},text)}
+const fmt=x=>Number(x.toPrecision(5)),exp=x=>x.toExponential(3);
+function plot(id,X,series,index,range=null){
+ const a=el(id);a.replaceChildren();let g=put(a,'svg',{viewBox:'0 0 510 230',role:'img','aria-label':id});
+ const span=v=>{let l=Math.min(...v),r=Math.max(...v),d=Math.max((r-l)*.09,1e-10);return [l-d,r+d]};
+ let [x0,x1]=span(X),[y0,y1]=range||span(series.flatMap(s=>s[0]).filter(Number.isFinite));
+ let x=i=>86+(X[i]-x0)*395/(x1-x0),y=u=>188-(u-y0)*165/(y1-y0);
+ for(let i=0;i<5;i++){let v=y0+i*(y1-y0)/4;line(g,86,y(v),481,y(v),'#dbe6eb');lab(g,79,y(v)+4,fmt(v),'end');let j=Math.round(i*(X.length-1)/4);lab(g,x(j),209,fmt(X[j]))}
+ if(index!==null)line(g,x(index),16,x(index),189,'#869ba9',1,'3 4');
+ for(const [values,color,guide] of series){
+ let last=null;
+ values.forEach((v,i)=>{if(!Number.isFinite(v)||v<y0||v>y1){last=null;return}
+ if(last!==null)line(g,x(last),y(values[last]),x(i),y(v),color,guide?1.7:2.2,guide?'5 3':'');
+ if(!guide&&X.length<30)put(g,'circle',{cx:x(i),cy:y(v),r:i===index?5.7:3.2,fill:color,stroke:'white'});
+ last=i})}
+}
+function draw(){
+ const c=cases[+select.value],p=c.rows,i=+slider.value,q=p[i],preview=!q.curve;
+ const xs=p.map(r=>Math.log10(r.delta)),ws=p.map(r=>Math.log10(r.width)),asym=p.map(r=>(r.ratio-.5)/r.width);
+ el('intro').textContent=preview?'The ratios below come from the v129 interpolated integral check. Widths and losses are v129 VM values.':'The negative area sets the target. Positive area after exit determines the return. Select a case and move toward threshold.';
+ el('f').textContent='δ = '+exp(q.delta);
+ el('stats').innerHTML=[['Width',exp(q.width)],['Loss · degrees',exp(q.loss)],['Delay / width',q.ratio.toFixed(7)],['Loss / width³',fmt(q.cubic)],['R − ½',exp(q.ratio-.5)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ const g=el('track');g.replaceChildren();let a=50,b=515,r=b+(b-a)*q.ratio;
+ line(g,a,51,b,51,orange,13);line(g,b,51,r,51,mint,13);line(g,(b-a)*.5+b,23,(b-a)*.5+b,78,ink,1.4,'4 3');
+ for(let [x,s,n] of [[a,'Entry',q.entry],[b,'Exit',q.exit],[r,'Return',q.exit+q.ratio*q.width]]){lab(g,x,19,s,'middle',ink,15);lab(g,x,98,n.toFixed(7),x===a?'start':'middle',ink,15)}
+ el('stage').textContent='λ = '+q.drift.toFixed(8);
+ el('diag').textContent=preview?'v129 endpoint subtraction · '+(q.old_ratio===null?'unresolved':q.old_ratio.toFixed(8))+'   /   interpolated area · '+q.ratio.toFixed(8):'Order '+q.order+' · last ratio change '+exp(q.last_gap)+' · relative area imbalance '+exp(q.residual)+(q.review?' · REVIEW':'');
+ el('legend').textContent='Horizontal axis log₁₀ δ. Teal · '+(preview?'interpolated':'direct integral')+' / orange · v129 endpoint ratio. Zoom hides points outside 0.495–0.505.';
+ plot('ratio',xs,[[p.map(r=>.5),gold,1],[p.map(r=>r.old_ratio),orange],[p.map(r=>r.ratio),mint]],i,el('fine').checked?[.495,.505]:null);
+ plot('law',ws,[[p.map(r=>Math.log10(r.cubic_prediction*r.width**3)),gold,1],[p.map(r=>Math.log10(r.loss)),mint]],i);
+ el('corr').textContent='(R − ½) / width versus log₁₀ δ'+(preview?'':' · gold is the local prediction.');
+ plot('asym',xs,preview?[[asym,mint]]:[[p.map(r=>r.asym_prediction),gold,1],[asym,mint]],i);
+ el('shapeTitle').textContent=preview?'Normalized cubic coefficient':'Rate near the window';
+ el('desc').textContent=preview?'Loss / width³ versus log₁₀ δ. Gold uses v129 local coefficients.':'Unit rate versus relative position z. Entry at −1, exit at 0. Gold gives 6z(z+1).';
+ if(preview)plot('shape',xs,[[p.map(r=>r.cubic_prediction),gold,1],[p.map(r=>r.cubic),blue]],i);
+ else plot('shape',q.curve.map(t=>t[0]),[[q.curve.map(([z])=>6*z*(z+1)),gold,1],[q.curve.map(t=>t[1]),blue]],null);
+ el('fits').textContent='Loss exponent '+c.exponent.toFixed(7)+'   ·   extrapolated R '+c.intercept.toFixed(7)+'   ·   first coefficient '+c.slope.toPrecision(5)+(preview?'':'   ·   flagged '+c.review+' / '+c.count);
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ Play'}
+cases.forEach((a,i)=>select.add(new Option(a.n?a.x+' → '+a.y+' / '+a.model+' / '+a.n:a.model+' control',i)));
+select.value=Math.max(0,cases.findIndex(a=>a.x===16001&&a.model==='reference'&&a.n===1024));
+select.onchange=slider.oninput=el('fine').onchange=()=>{stop();draw()};
+el('play').onclick=()=>{if(timer)return stop();slider.value=0;draw();el('play').textContent='Pause';timer=setInterval(()=>{slider.value=+slider.value+1;draw();if(+slider.value>=12)stop()},850)};
+draw();
+</script></html>

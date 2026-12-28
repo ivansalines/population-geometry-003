@@ -1,0 +1,161 @@
+{
+  "tables": {
+    "local.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory, 0 for controls",
+        "step": "base spacing for Richardson estimates",
+        "A": "one half of second f derivative of angular rate at critical drift",
+        "B": "one sixth of third f derivative of angular rate at critical drift",
+        "cubic_prediction": "predicted coefficient A/6",
+        "asym_prediction": "predicted linear correction \u22123B/(16A)"
+      }
+    },
+    "quadrature.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "delta",
+        "order"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory, 0 for controls",
+        "delta": "positive drift excess",
+        "order": "Gauss order",
+        "cubic": "loss / width\u00b3",
+        "ratio": "return delay in units of width",
+        "residual": "absolute area imbalance relative to loss",
+        "iterations": "balance solver iterations"
+      }
+    },
+    "recovery.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "delta"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory, 0 for controls",
+        "delta": "positive drift excess",
+        "drift": "signed observer drift",
+        "entry": "v129 onset f",
+        "exit": "v129 exit f",
+        "width": "exit minus entry",
+        "return_f": "reconstructed return f",
+        "loss": "positive clockwise deficit in degrees",
+        "cubic": "loss / width\u00b3",
+        "cubic_prediction": "predicted coefficient A/6",
+        "cubic_rel": "cubic / cubic_prediction minus one",
+        "ratio": "return delay in units of width",
+        "half_error": "ratio minus 0.5",
+        "linear": "half_error / width",
+        "asym_prediction": "predicted linear correction \u22123B/(16A)",
+        "linear_residual": "half_error minus asym_prediction times width",
+        "old_ratio": "v129 direct angle ratio",
+        "interpolated": "v129 interpolated area ratio",
+        "old_gap": "ratio minus old_ratio",
+        "interp_gap": "ratio minus interpolated",
+        "loss_rel": "loss / v129 loss minus one",
+        "gap_12_24": "absolute ratio change from order 12 to 24",
+        "gap_24_36": "absolute ratio change from order 24 to 36",
+        "order": "Gauss order",
+        "last_gap": "absolute ratio change between last two orders",
+        "cubic_gap": "absolute coefficient change divided by final coefficient",
+        "residual": "absolute area imbalance relative to loss",
+        "endpoint": "largest absolute endpoint rate divided by width\u00b2 and cubic",
+        "sign_errors": "wrong or zero sign count over 31 interior and 48 post-exit probes",
+        "grid_ratio": "absolute ratio change vs preceding arc grid at same excess",
+        "review": "1 if consistency flag triggered, see README"
+      }
+    },
+    "shape.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "delta",
+        "z"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory, 0 for controls",
+        "delta": "positive drift excess",
+        "z": "position in width units relative to exit",
+        "scaled_rate": "angular rate / width\u00b2",
+        "unit_rate": "scaled_rate / cubic"
+      }
+    },
+    "fits.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "lower",
+        "upper"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory, 0 for controls",
+        "lower": "inclusive lower excess",
+        "upper": "inclusive upper excess",
+        "count": "cases in fit",
+        "review": "number of flagged windows included",
+        "exponent": "unconstrained log(loss) vs log(width) slope",
+        "intercept": "unconstrained R vs width intercept",
+        "slope": "R vs width linear fit slope",
+        "asym_prediction": "predicted linear correction \u22123B/(16A)",
+        "slope_gap": "slope minus asym_prediction",
+        "max_cubic_rel": "largest absolute relative coefficient discrepancy"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory, 0 for controls",
+        "solves": "distinct paired stationary solves",
+        "max_prediction": "max absolute predictor offset",
+        "max_stationarity": "max abs spatial derivative",
+        "min_speed": "min stationary-branch tangent speed",
+        "min_curvature": "min absolute spatial second derivative",
+        "max_law": "max v124 absolute law residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v130.py using v110, v128 branch anchors, v129 thresholds and brackets, or analytic controls",
+  "units": "Dimensionless normalized arc and root heights. EF weight f. Slopes per f. Drift per f. Angles in degrees.",
+  "filters": "All windows retained, including flagged rows. Fits use inclusive delta ranges. Highest order reported in recovery.",
+  "missing": "Empty if no coarser grid, missing v129 direct estimate, or no parent for control. No guard rows in synthetic runs."
+}

@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Geometry 132 · Odd and even recovery</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#152f43;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:28px 30px 50px}
+label,small,.tag{font:bold 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:1.45px;color:#516c7c}.tag{color:#056958;background:#dcf2ea;padding:6px 12px;border-radius:22px}
+header,.row,.key,#controls,.cards{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(29px,4.2vw,47px);letter-spacing:-.05em;line-height:1.13;margin:14px 0 7px}h2{font-size:18px;margin:0;letter-spacing:-.02em}p{margin:4px 0 8px;color:#4e687a}
+article,#controls{margin-top:15px;border-radius:16px;background:white;padding:18px 22px;border:1px solid #dbe5e8}
+#controls{background:#173853;color:white;justify-content:start}#controls label{color:#b4d7e8}
+select,button{background:#fff;font:inherit;color:#153a51;border-radius:7px;border:0;padding:9px 13px;cursor:pointer;max-width:100%}button{background:#b4f1dc;color:#104938;width:83px}
+input{flex:1;min-width:110px;accent-color:#6fd9bb}output{font:15px monospace}
+.cards{margin:15px 0;gap:1px;background:#dce7eb;border-radius:14px;overflow:hidden;border:1px solid #dce7eb}
+.cards div{background:white;flex:1 1 152px;padding:13px 15px}.cards b{font:500 20px/1.5 monospace;display:block}
+.key{justify-content:start;font-size:13px;gap:20px;margin-top:10px}svg{display:block;width:100%;overflow:visible}
+#note,#read,#formula,footer{font-size:13px}#read{background:#eef6f8;border-radius:7px;padding:9px 12px;color:#1b5267}footer{margin-top:18px;color:#536c7d}
+@media(max-width:650px){main{padding:16px 10px}article,#controls{padding:14px 10px}#controls select{width:100%}.cards div{flex-basis:40%}.cards b{font-size:16px}label,small{font-size:10px}#controls label{display:none}.key{gap:10px}svg{min-width:585px}.plot{overflow:auto}}
+</style>
+<main><header><small>Population Geometry &nbsp; / &nbsp; 132</small><span class="tag">@MODE@</span></header>
+<h1>Odd and even recovery</h1><p id="subtitle"></p>
+<div id="controls"><label for="case">Trajectory</label><select id="case" aria-label="Trajectory"></select><button id="play">Play</button><input id="pos" aria-label="Sample index" type="range" min="0" step="1"><output id="sample"></output></div>
+<div class="cards" id="cards"></div>
+<article><div class="row"><h2>One window, two orientations</h2><small>Millionths of a width</small></div>
+<p id="source"></p><div class="key"><b style="color:#087a70">Odd part</b><b style="color:#b85228">Even part</b><b style="color:#234e92">Forward offset from ½</b></div>
+<div class="plot"><svg id="chart" viewBox="0 0 960 305" role="img" aria-label="Odd and even components versus width"></svg></div>
+<p id="read"></p><p id="note"></p></article>
+<article><div class="row"><h2>Where the ratio error comes from</h2><small>Millionths of ρ</small></div>
+<p id="lead"></p><div class="plot"><svg id="errors" role="img" aria-label="Contribution of peak and crossing width errors to the ratio error"></svg></div>
+<p id="formula"></p></article>
+<footer>Forward recovery extends beyond the right edge. Backward recovery extends before the left edge at the same drift. Their half-difference gives the odd part. Their mean minus ½ gives the even part. The frame weight f is geometric.</footer></main>
+<script>
+const data=@DATA@,mode='@MODE@',old=mode.includes('preview'),$=id=>document.getElementById(id);
+const teal='#087a70',blue='#234e92',rust='#b85228',ink='#294961',ns='http://www.w3.org/2000/svg';
+let timer=null,sel=$('case'),pos=$('pos');
+const fixed=(t,n=6)=>t==null?'—':t.toFixed(n),sci=t=>t.toExponential(3);
+function el(g,kind,attrs,msg){
+ let a=document.createElementNS(ns,kind);for(let z in attrs)a.setAttribute(z,attrs[z]);if(msg!=null)a.textContent=msg;g.appendChild(a);return a}
+function line(g,x1,y1,x2,y2,stroke,w=1,dash=''){el(g,'line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash})}
+function lab(g,x,y,t,align='middle',fill=ink){el(g,'text',{x,y,fill,'font-size':13,'text-anchor':align},t)}
+function parts(c,q){
+ let w=q.width,a=old?w*(c.K+c.U*w*w):q.odd,b=old?w*w*(c.Q+c.V*w*w):q.even;
+ return [a*1e6,b*1e6,1e6*(q.forward-.5)]
+}
+function curve(c,i){
+ let g=$('chart');g.replaceChildren();let v=c.rows.map(q=>parts(c,q)),m=Math.max(...v.flat().map(Math.abs),1)*1.1;
+ let x=j=>92+j*827/(v.length-1),y=t=>138-115*t/m;
+ for(let j=-2;j<=2;j++){
+ let t=j*m/2;line(g,92,y(t),919,y(t),j?'#dce7eb':ink);lab(g,83,y(t)+4,Number(t.toPrecision(4)),'end')}
+ for(let a=0;a<=6;a++){let j=Math.round(a*(v.length-1)/6);lab(g,x(j),278,fixed(c.rows[j].width,3))}
+ lab(g,502,299,'Window width w');line(g,x(i),15,x(i),258,ink,1,'4 4');
+ [teal,rust,blue].forEach((col,k)=>{
+ el(g,'polyline',{points:v.map((d,j)=>x(j)+','+y(d[k])).join(' '),fill:'none',stroke:col,'stroke-width':2.4,'stroke-dasharray':old&&k<2?'6 4':''});
+ if(k===2)v.forEach((d,j)=>{let pt=el(g,'circle',{cx:x(j),cy:y(d[k]),r:j===i?6:3.7,fill:col,stroke:'white',style:'cursor:pointer'});
+ el(pt,'title',{},'w '+fixed(c.rows[j].width,3)+' · R '+fixed(c.rows[j].forward,9));pt.onclick=()=>{stop();pos.value=j;draw()}})
+ });
+ let a=v[i];$('read').textContent='Odd '+fixed(a[0],3)+'   ·   even '+fixed(a[1],3)+'   ·   sum '+fixed(a[0]+a[1],3)+'   ·   measured forward offset '+fixed(a[2],3);
+}
+function attribution(c){
+ let g=$('errors');g.replaceChildren();let a=c.errors;
+ g.setAttribute('viewBox','0 0 960 '+(a.length?225:10));
+ $('lead').textContent=a.length?'Each row splits measured ρ minus predicted ρ into a peak term and a crossing term. Bars share one scale.':'No matched peak and crossing in the sampled band.';
+ $('formula').textContent=a.length?'Teal · peak term. Orange · crossing term. Blue dot · their sum. Opposite signs allow cancellation.':'';
+ if(!a.length)return;
+ let m=Math.max(...a.flatMap(t=>[t.peak_term,t.cross_term,t.rho_error]).map(Math.abs),1e-10);
+ let x=u=>491+300*u/m;
+ for(let j=-2;j<=2;j++){let t=j*m/2;line(g,x(t),30,x(t),218,j?'#d9e3eb':ink);lab(g,x(t),19,Number((t*1e6).toPrecision(4)))}
+ a.forEach((p,j)=>{let y=60+64*j;lab(g,12,y+4,['Quadratic','Cubic','Quartic'][p.degree-2],'start');
+ for(let [t,col,b] of [[p.peak_term,teal,-8],[p.cross_term,rust,8]]){
+ line(g,x(0),y+b,x(t),y+b,col,9);lab(g,810,y+b+4,fixed(1e6*t,2),'start',col)}
+ el(g,'circle',{cx:x(p.rho_error),cy:y,r:5,fill:blue,stroke:'white'});lab(g,951,y+4,fixed(1e6*p.rho_error,2),'end',blue)})
+}
+function draw(){
+ let c=data[+sel.value],i=+pos.value,r=c.rows[i],w=r.width;
+ $('sample').textContent='w '+fixed(w,3);
+ $('subtitle').textContent=old?'Historical v131 forward samples and local predictions. The single v132 check is labelled below.':'Paired area integrals at matched drift. Select a bridge or play the width sweep.';
+ let marks=old?['K','Q','U','V'].map(k=>c[k]>0?'+':'−'):c.signs.map(q=>q.minimum>0?'+':q.maximum<0?'−':'?');
+ let info=[[old?'Prior K Q U V':'Fitted K Q U V',marks.join(' ')],['Forward R',fixed(r.forward,8)],[old?'v131 width ratio ρ':'Width ratio ρ',fixed(c.rho,8)]];
+ if(!old)info.splice(2,0,['Backward R',fixed(r.backward,8)]);
+ $('cards').innerHTML=info.map(([k,a])=>'<div><small>'+k+'</small><b>'+a+'</b></div>').join('');
+ $('source').textContent=old?'Dashed lines are v131 polynomial predictions. Blue points are v131 measurements.':'Order 32 measurements. Signs above span the fitted bands and both quadrature orders. A question mark means zero lies in the range.';
+ $('note').textContent=(old?(c.check?'v132 check at w = 0.050 only · forward '+fixed(c.check.forward,9)+' · backward '+fixed(c.check.backward,9)+' · odd '+fixed(c.check.odd*1e6,3)+' · even '+fixed(c.check.even*1e6,3)+' millionths.':'No paired measurements in this preview for this case.'):('Signs agreeing with prior · '+c.agreement+' of 4. '+(c.slope_min==null?'':'Midpoint slope range '+sci(c.slope_min)+' to '+sci(c.slope_max)+'. ')))+(c.prior_review?'   v131 REVIEW':'')+(c.review?'   v132 REVIEW':'');
+ curve(c,i);attribution(c)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function init(){stop();let a=data[+sel.value].rows;pos.max=a.length-1;pos.value=a.reduce((j,r,i)=>Math.abs(r.width-.05)<Math.abs(a[j].width-.05)?i:j,0);draw()}
+data.forEach((c,j)=>sel.add(new Option(c.n?c.x+' → '+c.y+'   /   '+c.model+'   /   '+c.n:c.model+' control',j)));
+sel.value=Math.max(0,data.findIndex(c=>c.x===14979&&c.model==='reference'&&c.n===(old?1024:4096)));sel.onchange=init;pos.oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(timer)return stop();pos.value=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{pos.value=+pos.value+1;draw();if(+pos.value>=+pos.max)stop()},590)};
+init()
+</script></html>

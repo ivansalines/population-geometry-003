@@ -1,0 +1,55 @@
+V132 PAIRED SCAN 14977 back 1024
+V132 PAIRED SCAN 14977 reference 1024
+V132 PAIRED SCAN 14977 half_slope 1024
+V132 PAIRED SCAN 14979 reference 1024
+V132 DONE 14977 half_slope 1024 signs 3 /4 rho None review 0
+V132 DONE 14977 back 1024 signs 3 /4 rho None review 0
+V132 DONE 14977 reference 1024 signs 3 /4 rho None review 0
+V132 PAIRED SCAN 14977 half_slope 2048
+V132 PAIRED SCAN 14977 back 2048
+V132 PAIRED SCAN 14977 reference 2048
+V132 DONE 14979 reference 1024 signs 4 /4 rho 0.5003874065759065 review 0
+V132 PAIRED SCAN 14979 reference 2048
+V132 DONE 14977 half_slope 2048 signs 3 /4 rho None review 0
+V132 DONE 14977 back 2048 signs 4 /4 rho None review 0
+V132 DONE 14977 reference 2048 signs 3 /4 rho None review 0
+V132 PAIRED SCAN 14977 half_slope 4096
+V132 PAIRED SCAN 14977 back 4096
+V132 PAIRED SCAN 14977 reference 4096
+V132 DONE 14977 half_slope 4096 signs 3 /4 rho None review 0
+V132 PAIRED SCAN 14979 half_slope 1024
+V132 DONE 14977 back 4096 signs 3 /4 rho None review 0
+V132 PAIRED SCAN 14979 back 1024
+V132 DONE 14977 reference 4096 signs 3 /4 rho None review 0
+V132 PAIRED SCAN 16001 reference 1024
+V132 DONE 14979 reference 2048 signs 3 /4 rho 0.5003907024447978 review 0
+V132 PAIRED SCAN 14979 reference 4096
+V132 DONE 16001 reference 1024 signs 4 /4 rho None review 0
+V132 PAIRED SCAN 16001 reference 2048
+V132 DONE 14979 half_slope 1024 signs 4 /4 rho 0.5004076015587454 review 0
+V132 PAIRED SCAN 14979 half_slope 2048
+V132 DONE 14979 back 1024 signs 4 /4 rho 0.5001908195213128 review 0
+V132 PAIRED SCAN 14979 back 2048
+V132 DONE 16001 reference 2048 signs 4 /4 rho None review 0
+V132 PAIRED SCAN 16001 reference 4096
+V132 DONE 14979 reference 4096 signs 4 /4 rho 0.5004182081298847 review 0
+V132 PAIRED SCAN 16001 half_slope 1024
+V132 DONE 16001 reference 4096 signs 4 /4 rho None review 0
+V132 PAIRED SCAN 16001 back 1024
+V132 DONE 16001 half_slope 1024 signs 4 /4 rho None review 0
+V132 PAIRED SCAN 16001 half_slope 2048
+V132 DONE 14979 half_slope 2048 signs 4 /4 rho 0.5003845002175794 review 0
+V132 PAIRED SCAN 14979 half_slope 4096
+V132 DONE 14979 back 2048 signs 4 /4 rho 0.5001651876913589 review 0
+V132 PAIRED SCAN 14979 back 4096
+V132 DONE 16001 back 1024 signs 4 /4 rho None review 0
+V132 PAIRED SCAN 16001 back 2048
+V132 DONE 16001 half_slope 2048 signs 4 /4 rho None review 0
+V132 PAIRED SCAN 16001 half_slope 4096
+V132 DONE 16001 back 2048 signs 3 /4 rho None review 0
+V132 PAIRED SCAN 16001 back 4096
+V132 DONE 14979 half_slope 4096 signs 4 /4 rho 0.5003958030192323 review 0
+V132 DONE 14979 back 4096 signs 4 /4 rho 0.500233836519345 review 0
+V132 DONE 16001 half_slope 4096 signs 4 /4 rho None review 0
+V132 DONE 16001 back 4096 signs 4 /4 rho None review 0
+V132 COMPLETE population_geometry_v132

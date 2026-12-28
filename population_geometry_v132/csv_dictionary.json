@@ -1,0 +1,211 @@
+{
+  "tables": {
+    "paired.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "width",
+        "order"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "width": "full window width",
+        "order": "Gauss order",
+        "entry": "left root",
+        "exit": "right root",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "forward": "post-exit delay divided by w",
+        "backward": "pre-entry recovery distance divided by w",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "odd_scaled": "odd / w",
+        "even_scaled": "even / w\u00b2",
+        "odd_res": "odd minus K w + U w\u00b3 prediction",
+        "even_res": "even minus Q w\u00b2 + V w\u2074 prediction",
+        "f_error": "absolute forward imbalance / deficit",
+        "b_error": "absolute backward imbalance / deficit",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window"
+      }
+    },
+    "fits.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "lower",
+        "upper",
+        "degree"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "lower": "inclusive lower fit width",
+        "upper": "inclusive upper fit width",
+        "degree": "fit degree in squared width",
+        "count": "paired samples used",
+        "K": "linear coefficient",
+        "Q": "quadratic coefficient",
+        "U": "cubic coefficient",
+        "V": "quartic coefficient",
+        "odd_max": "maximum absolute residual of scaled odd fit",
+        "even_max": "maximum absolute residual of scaled even fit"
+      }
+    },
+    "signs.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "term"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "term": "K, Q, U or V",
+        "prior": "local-law prediction",
+        "minimum": "smallest fitted coefficient",
+        "maximum": "largest fitted coefficient",
+        "status": "agree, opposite or mixed with zero included"
+      }
+    },
+    "events.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "step": "five-point spacing",
+        "peak": "maximum width",
+        "cross": "half crossing width",
+        "lower": "crossing bracket lower end",
+        "upper": "crossing bracket upper end",
+        "rho": "peak / cross",
+        "shift": "rho minus 0.5",
+        "displacement": "peak minus cross/2",
+        "half_slope": "forward ratio derivative at cross/2",
+        "half_curvature": "second derivative at cross/2",
+        "curvature": "quartic vertex curvature",
+        "peak_R": "forward ratio at estimated peak",
+        "cross_gap": "forward ratio at crossing minus half",
+        "rho_newton": "single Newton prediction of rho from the midpoint slope",
+        "cross_slope": "derivative at crossing",
+        "cubic_shift": "leading shift \u2212U K/(8 Q\u00b2)"
+      }
+    },
+    "compensation.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "step",
+        "degree"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "step": "five-point spacing",
+        "degree": "truncation order in w",
+        "pred_peak": "predicted peak width",
+        "pred_cross": "predicted crossing width",
+        "pred_rho": "predicted peak / crossing",
+        "peak_error": "measured peak minus predicted",
+        "cross_error": "measured crossing minus predicted",
+        "rho_error": "measured rho minus predicted",
+        "peak_term": "peak_error / measured crossing",
+        "cross_term": "\u2212pred_rho \u00d7 cross_error / measured crossing",
+        "cancel": "fraction of opposing contributions cancelled in absolute terms"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "K": "v131 prior or control linear coefficient",
+        "Q": "v131 prior or control quadratic coefficient",
+        "U": "v131 prior or control cubic coefficient",
+        "V": "v131 prior or control quartic coefficient",
+        "peaks": "sampled maxima at highest order",
+        "crossings": "sampled crossings at highest order",
+        "peak": "maximum width",
+        "cross": "half crossing width",
+        "rho": "peak / cross",
+        "rho_min": "minimum across peak estimates and matching upper bracket ends",
+        "rho_max": "maximum across peak estimates and matching lower bracket ends",
+        "slope_min": "minimum half slope estimate",
+        "slope_max": "maximum half slope estimate",
+        "peak_span": "peak width range",
+        "cross_span": "crossing midpoint range",
+        "rho_diff": "primary rho minus v131 primary rho",
+        "agreement": "number of terms whose fitted signs all agree with prior",
+        "order_gap": "largest absolute direction ratio change over grid between orders",
+        "max_error": "maximum normalized imbalance",
+        "max_edge": "maximum normalized endpoint rate",
+        "bad_signs": "total sign errors over orientation and order evaluations",
+        "evaluations": "distinct width/order/side calls",
+        "prior_review": "flag inherited from v131",
+        "review": "v132 numerical review flag"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "solves": "paired stationary solves",
+        "max_prediction": "largest predictor deviation",
+        "max_stationarity": "largest absolute stationary residual",
+        "min_speed": "smallest arc speed",
+        "min_curvature": "smallest absolute crest curvature",
+        "max_law": "largest absolute v124 identity residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v132.py using verified v110\u2013v131 lineage or analytic controls",
+  "units": "Geometric EF frame weight f. Normalized widths and ratios. Drift per f. Slope per width, curvature per squared width.",
+  "filters": "All cases retained. Summary uses Gauss order 32 and peak step 0.003. Events require a unique sampled pair per order. Compensation rows require an in-band pair in the prediction.",
+  "missing": "Empty means unavailable, including unmatched events, undefined cancellation fractions, absent historical comparisons and zero denominators. No guard rows in controls."
+}

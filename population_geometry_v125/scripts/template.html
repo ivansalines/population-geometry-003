@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Population Geometry 125 · External continuation</title>
+<style>body{background:#edf5fa;color:#163550;font:16px system-ui;margin:auto;max-width:1220px;padding:3%}small{color:#176d79;letter-spacing:2px;font-weight:bold}h1{font:normal 40px Georgia;margin:.4em 0}select{padding:9px;border:1px solid #a9c5d6;border-radius:6px;color:inherit;margin:5px;background:white}main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(445px,100%),1fr));gap:14px}main div.panel{height:365px;background:white;border-radius:14px;overflow:hidden}p{line-height:1.55}#info{font-weight:bold;background:#d8eaf3;padding:12px;border-radius:9px}</style>
+<script>@PLOT@</script>
+<small>POPULATION GEOMETRY　/　125　·　@LABEL@</small><h1>Following the crest beyond CF and EF</h1>
+<p>Blue shading marks the original interval. Orange dashes mark the parallel-tangent prediction. Teal dots mark refined rotation zeros on the continued branch.</p>
+Bridge <select id="x"></select> Model <select id="model"></select> Panels <select id="n"></select> Crest <select id="sign"><option value="1">Positive</option><option value="-1">Negative</option></select>
+View <select id="view"><option value="all">Full interval</option><option value="focus">Near prediction</option></select>
+<p id="info"></p><main><div class="panel" id="a"></div><div class="panel" id="b"></div><div class="panel" id="c"></div><div class="panel" id="d"></div></main>
+<p>Height is signed. A negative trough can reach a maximum of its signed height. The last panel compares the full second derivative with its motion term, which is predicted to coincide at a regular parallel turn. Zoom in to separate close traces. Read the report for any stops or ambiguity.</p>
+<script>
+const data=@DATA@, el=k=>document.getElementById(k), colors=['#107e86','#ca5843','#4a55a1'];
+for(let k of ['x','model','n','sign']){
+ let vals=k==='sign'?[1,-1]:[...new Set(data.guards.map(r=>r[k]))],e=el(k);
+ if(k!=='sign')e.innerHTML=vals.map(v=>'<option>'+v+'</option>').join('');
+ e.value=String(k==='x'&&vals.includes(14979)?14979:k==='n'?Math.max(...vals):vals[0]);e.onchange=draw
+}
+el('view').onchange=draw
+function draw(){
+ const all=k=>data[k].filter(r=>['x','model','n','sign'].every(t=>String(r[t])===el(t).value))
+ const full=all('path'),z=all('events'),p=all('predictions'),mid=p.length?p[0].predicted:.5,focus=el('view').value==='focus'&&mid>=-.75&&mid<=1.75,range=focus?[Math.max(-.75,mid-.08),Math.min(1.75,mid+.08)]:[-.75,1.75]
+ const near=r=>r.frame>=range[0]&&r.frame<=range[1],q=full.filter(near)
+ function tr(rows,k,name,j){return {name,x:rows.map(r=>r.frame),y:rows.map(r=>r[k]),mode:'lines+markers',marker:{size:3},line:{color:colors[j]}}}
+ function plot(id,title,key,name,j,extra=[]){
+ const lines=[tr(q,key,name,j),...extra,{...tr(z.filter(near),key,'Turn',0),mode:'markers',marker:{color:colors[0],size:10,symbol:'diamond'}}];
+ let shapes=[{type:'rect',x0:0,x1:1,y0:0,y1:1,xref:'x',yref:'paper',fillcolor:'#d8eaf3',opacity:.48,line:{width:0},layer:'below'},...p.map(r=>({type:'line',xref:'x',yref:'paper',x0:r.predicted,x1:r.predicted,y0:0,y1:1,line:{dash:'dash',color:colors[1]}}))];
+ Plotly.react(id,lines,{title:{text:title,font:{size:16}},margin:{l:86,r:24,b:82,t:52},xaxis:{range,title:{text:'EF weight'}},yaxis:{automargin:true,zerolinecolor:'#132e47'},legend:{orientation:'h',y:-.28},font:{color:'#163550'},hovermode:'x unified',shapes},{responsive:true,displaylogo:false})}
+ plot('a','Crest height · signed','height','Height',2)
+ plot('b','Normalized arc position','position','Position',2)
+ plot('c','Rotation along the arc','omega','Turn rate',2)
+ plot('d','Height curvature · moving crest','Hff','Total',2,[{...tr(q,'motion','Motion',1),line:{color:colors[1],dash:'dash'}}])
+ el('info').textContent=(p.length?p.map(r=>'Predicted '+r.predicted.toFixed(8)+'　·　'+r.status+(r.observed!==null?' at '+r.observed.toFixed(8):'')).join(' / '):'No prediction')+'　·　'+full.length+' samples　·　'+(z.map(r=>r.kind).join(', ')||'No refined turn')
+}draw()
+</script></html>

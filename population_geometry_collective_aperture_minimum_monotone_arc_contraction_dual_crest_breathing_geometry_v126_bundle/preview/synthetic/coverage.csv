@@ -1,0 +1,4 @@
+x,y,model,n,samples,max_G1,min_G,min_W2,min_W,noncontracting,nonconvex,nondecreasing_steps,reversals,reopening_while_contracting,stationary_height_center
+1,2,demo,32,161,-0.016099999999999996,0.5684125,0.00138,0.0392852668125,0,0,0,1,84,0
+1,2,demo,64,161,-0.016099999999999996,0.5684125,0.00138,0.0392852668125,0,0,0,1,84,0
+1,2,demo,128,161,-0.016099999999999996,0.5684125,0.00138,0.0392852668125,0,0,0,1,84,0

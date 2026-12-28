@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Population Geometry v126 · Dual-crest breathing</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:24px 3vw 40px;max-width:1300px;background:#eff5f8;color:#142f46;font:15px/1.45 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header,.bar,.kpis,section,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header{justify-content:space-between}h1{font-size:clamp(25px,3vw,39px);line-height:1.12;letter-spacing:-.04em;margin:8px 0}
+small,.tag{font-size:11px;letter-spacing:.11em;text-transform:uppercase;font-weight:700;color:#486779}
+.tag{color:#006d71;background:#d7eeed;padding:6px 10px;border-radius:6px}
+p{margin:4px 0 10px;color:#496479}select,button,input{font:inherit;accent-color:#057c79;cursor:pointer}
+select,button{padding:8px 11px;border:1px solid #c8d7e1;border-radius:8px;background:white;color:inherit}button:hover{background:#e2f2f4}button:disabled{opacity:.5}
+#play{background:#0e5262;color:white;width:92px;border:0}
+.bar,article,.kpis{background:white;border:1px solid #d5e2e8;border-radius:14px;padding:14px 18px;margin-top:12px}
+#slider{min-width:145px;flex:1}#f{font:600 16px monospace;min-width:135px}#state{font-size:14px;font-weight:600;color:#05695e}
+.kpis{background:#14354e;justify-content:space-between;color:#fff}.kpis small{display:block;color:#a8c9da}.kpis b{font:500 19px/1.65 monospace}
+section{align-items:stretch}article{flex:1 1 415px;min-width:0}h2{font-size:17px;margin:0 0 2px}svg{display:block;width:100%;overflow:visible}
+article p,footer{font-size:13px}article p{margin:0;color:#526b80}.num{font-family:monospace;font-size:13px}
+footer{padding:15px 3px;color:#425b72}.pos{color:#007876}.neg{color:#b94a2b}
+#readout{margin:12px 0 0}.row{justify-content:space-between}
+@media(max-width:620px){body{padding:14px 10px}article{padding:12px}section{gap:0}.kpis b{font-size:16px}.bar{gap:7px}.kpis div{width:45%}#slider{order:6;flex-basis:100%}select{max-width:100%}}
+</style>
+<header><div><small>Population Geometry &nbsp; / &nbsp; 126</small><h1>Dual-crest breathing</h1></div><div class="tag">@LABEL@</div></header>
+<p>At the aperture minimum the two height slopes agree. Follow the center and the arc gap through that instant.</p>
+<div class="bar"><select id="case" aria-label="Bridge, model and panels"></select><button id="play">▶ Play</button><button id="reset">Start</button><button id="jump">Minimum</button><input id="slider" type="range" min="0" step="1" aria-label="EF weight sample"><output id="f"></output></div>
+<div class="row" id="readout"><span id="state"></span><span id="event" class="num"></span></div>
+<div class="kpis" id="stats"></div>
+<section>
+<article><h2>Aperture W &nbsp;·&nbsp; signed height span</h2><p>Peak minus trough, plotted against EF weight f</p><div id="width"></div></article>
+<article><h2>Arc gap G &nbsp;·&nbsp; normalized separation</h2><p>Peak position minus trough position along the shared arc coordinate</p><div id="gap"></div></article>
+</section>
+<section>
+<article><h2>Height slopes &nbsp;·&nbsp; <span class="pos">peak</span> and <span class="neg">trough</span></h2><p>The difference is W′. Their average is the vertical center velocity.</p><div id="slopes"></div></article>
+<article><h2>Breathing path &nbsp;·&nbsp; W versus G</h2><p>Contraction travels left. The open ring marks the aperture minimum.</p><div id="phase"></div></article>
+</section>
+<section>
+<article><h2 class="pos">Positive crest &nbsp;·&nbsp; H₊ versus s₊</h2><p id="ps" class="num"></p><div id="peak"></div></article>
+<article><h2 class="neg">Negative crest &nbsp;·&nbsp; H₋ versus s₋</h2><p id="ms" class="num"></p><div id="trough"></div></article>
+</section>
+<article><h2>Across the uniform scan</h2><p id="summary"></p></article>
+<footer>Each chart has its own scale. The blue strip marks 0 ≤ f ≤ 1 on the weight charts. Outer weights extrapolate the reference direction. Playback follows ordered samples, including refined events. It represents a geometric sweep, without a physical time scale. Synthetic controls repeat the same analytic example at each panel label.</footer>
+<script>
+const cases=@DATA@;
+const el=id=>document.getElementById(id), select=el('case'), slider=el('slider'), NS='http://www.w3.org/2000/svg';
+const blue='#285b9d',mint='#007876',red='#c04e30',violet='#7555ae',ink='#15374e';
+let c,P,T,views=[],timer=null;
+function put(svg,node,attr,txt){let e=document.createElementNS(NS,node);for(let k in attr)e.setAttribute(k,attr[k]);if(txt!==undefined)e.textContent=txt;svg.appendChild(e);return e}
+function chart(id,x,ys,colors){
+ const a=el(id);a.replaceChildren();let g=put(a,'svg',{viewBox:'0 0 520 210',role:'img','aria-label':a.parentNode.querySelector('h2').textContent});
+ const range=v=>{let l=Math.min(...v),r=Math.max(...v),h=(r-l)*.06||1e-10;return [l-h,r+h]};
+ let [x0,x1]=range(P.map(p=>p[x])),[y0,y1]=range(P.flatMap(p=>ys.map(y=>p[y])));
+ let X=v=>85+(v-x0)*410/(x1-x0),Y=v=>174-(v-y0)*159/(y1-y0);
+ function line(x1,y1,x2,y2,stroke,dash=''){return put(g,'line',{x1,y1,x2,y2,stroke,'stroke-dasharray':dash})}
+ function lab(x,y,t,align){put(g,'text',{x,y,fill:'#425f74','font-size':12,'text-anchor':align},t)}
+ function tick(v,d){return Math.abs(v)<1e-12?'0':Math.abs(v)<.001?v.toExponential(3):v.toFixed(Math.min(9,Math.max(2,2-Math.floor(Math.log10(d)))))}
+ if(x==='frame')put(g,'rect',{x:X(0),y:15,width:X(1)-X(0),height:159,fill:'#eaf4fb'});
+ for(let i=0;i<5;i++){
+ let v=y0+i*(y1-y0)/4;line(85,Y(v),495,Y(v),'#d7e4ea');lab(77,Y(v)+4,tick(v,y1-y0),'end');
+ let u=x==='frame'?[-.75,0,.5,1,1.75][i]:x0+(x1-x0)*(.06+i*.22);lab(X(u),196,x==='frame'?u:tick(u,x1-x0),'middle')}
+ if(y0<0&&y1>0)line(85,Y(0),495,Y(0),'#92a3ae');
+ if(T&&x==='frame')line(X(T.frame),15,X(T.frame),174,'#a27927','4 3');
+ let markers=ys.map((y,i)=>{
+ put(g,'polyline',{points:P.map(p=>X(p[x])+','+Y(p[y])).join(' '),fill:'none',stroke:colors[i],'stroke-width':2.6,'stroke-linejoin':'round'});
+ if(T)put(g,'circle',{cx:X(T[x]),cy:Y(T[y]),r:8,fill:'none',stroke:'#ac7920','stroke-width':1.6});
+ return put(g,'circle',{r:5.7,fill:colors[i],stroke:'white','stroke-width':1.7})});
+ let cursor=x==='frame'?line(0,15,0,174,ink,'2 4'):null;
+ if(cursor){g.style.cursor='crosshair';g.onclick=e=>{stop();let v=g.getScreenCTM().inverse(),pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(v);draw(P.reduce((b,p,i)=>Math.abs(X(p.frame)-pt.x)<Math.abs(X(P[b].frame)-pt.x)?i:b,0))}}
+ return p=>{if(cursor)for(let k of ['x1','x2'])cursor.setAttribute(k,X(p[x]));markers.forEach((m,i)=>{m.setAttribute('cx',X(p[x]));m.setAttribute('cy',Y(p[ys[i]]))})}
+}
+const exp=v=>v.toExponential(4),fix=v=>v.toFixed(8);
+function draw(i){
+ slider.value=i;let q=P[i];views.forEach(fn=>fn(q));el('f').textContent='f = '+fix(q.frame);
+ el('state').textContent=(q===T?'Minimum aperture':q.W1>0?'Opening':q.W1<0?'Closing':'Stationary aperture')+'  ·  '+(q.G1<0?'arc contracting':q.G1>0?'arc expanding':'arc stationary');
+ el('stats').innerHTML=[['W',fix(q.W)],['G',fix(q.G)],['W′',exp(q.W1)],['G′',exp(q.G1)],['Center H',fix(q.Ch)],['Center H′',exp(q.Ch1)],['Center s',fix(q.Cs)],['Center s′',exp(q.Cs1)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ for(let [id,s,h,v] of [['ps',q.sp,q.hp,q.vp],['ms',q.sm,q.hm,q.vm]])el(id).textContent='s '+fix(s)+'   H '+fix(h)+'   H′ '+exp(v)
+}
+function stop(){clearInterval(timer);timer=null;el('play').textContent='▶ Play'}
+function init(){
+ stop();c=cases[+select.value];P=c.points;let t=c.turns.filter(u=>u.kind==='minimum').sort((a,b)=>a.W-b.W)[0];
+ T=t?P.find(u=>u.frame===t.frame):null;slider.max=P.length-1;el('jump').disabled=!T;
+ el('event').textContent=t?'f₋ '+fix(t.negative_turn)+'   ·   f* '+fix(t.frame)+'   ·   f₊ '+fix(t.positive_turn):'No interior minimum detected';
+ el('summary').textContent=c.samples+' samples   ·   '+c.reversals+' W′ brackets   ·   '+c.noncontracting+' samples with G′ ≥ 0   ·   '+c.nondecreasing_steps+' steps with ΔG ≥ 0   ·   '+c.reopening_while_contracting+' samples opening while contracting   ·   min W″ '+exp(c.min_W2);
+ views=[chart('width','frame',['W'],[blue]),chart('gap','frame',['G'],[violet]),chart('slopes','frame',['vp','vm'],[mint,red]),chart('phase','G',['W'],[blue]),chart('peak','sp',['hp'],[mint]),chart('trough','sm',['hm'],[red])];draw(T?P.indexOf(T):0)
+}
+cases.forEach((a,i)=>select.add(new Option(a.x+' → '+a.y+'  /  '+a.model+'  /  '+a.n,i)));
+select.value=Math.max(0,cases.findIndex(a=>a.x===14979&&a.model==='reference'&&a.n===4096));select.onchange=init;
+slider.oninput=()=>{stop();draw(+slider.value)};el('jump').onclick=()=>{stop();draw(P.indexOf(T))};el('reset').onclick=()=>{stop();draw(0)};
+el('play').onclick=()=>{if(timer)return stop();if(+slider.value===P.length-1)draw(0);el('play').textContent='Pause';timer=setInterval(()=>{let i=+slider.value+1;if(i<P.length)draw(i);if(i>=P.length-1)stop()},Math.max(23,16000/P.length))};init();
+</script></html>

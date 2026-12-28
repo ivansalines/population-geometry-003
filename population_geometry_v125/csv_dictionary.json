@@ -1,0 +1,189 @@
+{
+  "tables": {
+    "path": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "sign": "positive crest +1, negative trough -1, both 0",
+        "frame": "EF weight, external if outside [0,1]",
+        "position": "normalized arc",
+        "rank": "descending magnitude rank",
+        "count": "detected extrema of this sign",
+        "height": "signed displacement N",
+        "omega": "det(U,Us)",
+        "projection": "dot(U,D)",
+        "speed": "blended tangent norm",
+        "Nss": "partial second arc derivative",
+        "drift": "ds*/df",
+        "Hf": "moving height slope",
+        "Hff": "moving height second derivative",
+        "fixed": "partial Nff at fixed arc",
+        "motion": "Nsf times drift",
+        "stationarity": "absolute Ns",
+        "law_error": "absolute Hf minus omega P\u00b2/L",
+        "replay": "largest v124 discrepancy in s, N, omega, Nss, drift or Hff"
+      }
+    },
+    "events": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "frame"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "sign": "positive crest +1, negative trough -1, both 0",
+        "frame": "EF weight, external if outside [0,1]",
+        "position": "normalized arc",
+        "height": "signed displacement N",
+        "rank": "descending magnitude rank",
+        "omega": "det(U,Us)",
+        "Hf": "moving height slope",
+        "Hff": "moving height second derivative",
+        "Nss": "partial second arc derivative",
+        "drift": "ds*/df",
+        "fixed": "partial Nff at fixed arc",
+        "factorized": "-Nss drift\u00b2",
+        "geometric": "-(P(cb-ca)/speed)\u00b2 / Nss",
+        "abs_error": "absolute Hff minus factorized",
+        "geom_error": "absolute Hff minus geometric",
+        "projection": "dot(U,D)",
+        "tangent_det": "det(As,Bs)",
+        "codirected": "1 when dot(As,Bs)>0",
+        "kind": "signed height derivative crossing type",
+        "grid_delta": "absolute difference vs coarser event weight",
+        "height_gap": "rotation zero minus final independent height fit"
+      }
+    },
+    "predictions": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "predicted"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "sign": "positive crest +1, negative trough -1, both 0",
+        "predicted": "v124 weight or demo alignment",
+        "arc": "predicted arc",
+        "external": "1 for prediction outside unit interval",
+        "status": "matched, review, outside_scan, blocked or unmatched",
+        "observed": "unique refined event weight",
+        "gap": "observed minus predicted weight"
+      }
+    },
+    "guards": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "min_speed": "min over sampled arc and continuous weight range",
+        "frame": "EF weight, external if outside [0,1]",
+        "position": "normalized arc"
+      }
+    },
+    "checks": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "frame",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "sign": "positive crest +1, negative trough -1, both 0",
+        "frame": "EF weight, external if outside [0,1]",
+        "step": "five-point frame spacing",
+        "drift_fd": "position derivative by stencil",
+        "second_fd": "height second derivative by stencil",
+        "slope_fd": "height derivative by stencil",
+        "from_drift": "-Nss drift_fd\u00b2",
+        "drift_error": "absolute drift discrepancy",
+        "second_error": "absolute Hff discrepancy",
+        "height_frame": "single Newton correction from heights at refined center"
+      }
+    },
+    "height_turns": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "seed",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "sign": "positive crest +1, negative trough -1, both 0",
+        "seed": "frame of sampled height extremum",
+        "step": "five-point frame spacing",
+        "estimate": "Newton estimate using sampled heights only",
+        "kind": "signed height derivative crossing type",
+        "second_fd": "height second derivative by stencil"
+      }
+    },
+    "stops": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "sign",
+        "frame",
+        "reason"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "Simpson panels per trajectory",
+        "sign": "positive crest +1, negative trough -1, both 0",
+        "frame": "EF weight, external if outside [0,1]",
+        "reason": "guard or branch failure"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v125.py with v110 paths, v124 law and alignment or synthetic controls",
+  "units": "Dimensionless. Root displacement, normalized arc s and EF weight f. Derivatives per indicated coordinate.",
+  "filters": "Compare matched, co-directed roots with stable rank and decreasing grid deltas. Inspect all guards.",
+  "missing": "Empty outside v124 replay, at missing or ambiguous matches, unresolved grid pairs or negligible stencil denominator."
+}

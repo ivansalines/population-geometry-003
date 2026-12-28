@@ -1,0 +1,82 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Geometry 131 · The two widths</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f2f5f6;color:#152f43;font:15px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:28px 30px 50px}
+label,small,.tag{font:bold 11px/1.5 system-ui;text-transform:uppercase;letter-spacing:1.45px;color:#516c7c}.tag{color:#056958;background:#dcf2ea;padding:6px 12px;border-radius:22px}
+header,.row,.key,#controls,.cards{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(29px,4.2vw,47px);letter-spacing:-.05em;line-height:1.13;margin:14px 0 7px}h2{font-size:18px;margin:0;letter-spacing:-.02em}p{margin:4px 0 8px;color:#4e687a}
+article,#controls{margin-top:15px;border-radius:16px;background:white;padding:18px 22px;border:1px solid #dbe5e8}
+#controls{background:#173853;color:white;justify-content:start}#controls label{color:#b4d7e8}
+select,button{background:#fff;font:inherit;color:#153a51;border-radius:7px;border:0;padding:9px 13px;cursor:pointer;max-width:100%}button{background:#b4f1dc;color:#104938;width:83px}
+input{flex:1;min-width:110px;accent-color:#6fd9bb}output{font:15px monospace}
+.cards{margin:15px 0;gap:1px;background:#dce7eb;border-radius:14px;overflow:hidden;border:1px solid #dce7eb}
+.cards div{background:white;flex:1 1 152px;padding:13px 15px}.cards b{font:500 20px/1.5 monospace;display:block}
+.key{justify-content:start;font-size:13px;gap:20px;margin-top:10px}svg{display:block;width:100%;overflow:visible}
+#note,#read,#formula,footer{font-size:13px}#read{background:#eef6f8;border-radius:7px;padding:9px 12px;color:#1b5267}footer{margin-top:18px;color:#536c7d}
+@media(max-width:650px){main{padding:16px 10px}article,#controls{padding:14px 10px}#controls select{width:100%}.cards div{flex-basis:40%}.cards b{font-size:16px}label,small{font-size:10px}#controls label{display:none}.key{gap:10px}svg{min-width:585px}.plot{overflow:auto}}
+</style>
+<main><header><small>Population Geometry &nbsp; / &nbsp; 131</small><span class="tag">v130 preview</span></header>
+<h1>The two widths</h1><p id="subtitle"></p>
+<div id="controls"><label for="case">Trajectory</label><select id="case" aria-label="Trajectory"></select><button id="play">Play</button><input id="pos" aria-label="Sample index" type="range" min="0" step="1"><output id="sample"></output></div>
+<div class="cards" id="cards"></div>
+<article><div class="row"><h2>Recovery relative to half a window</h2><small>10⁶ (R − ½)</small></div>
+<div class="key"><b style="color:#007968">● Samples</b><b style="color:#3565b1">━ Quadratic prediction</b><b style="color:#bb5529" id="events"></b></div>
+<div class="plot"><svg id="chart" role="img" aria-label="Recovery offset versus width"></svg></div>
+<p id="read"></p><p id="note"></p></article>
+<article><div class="row"><h2>What the quadratic misses</h2><small>Residual in millionths</small></div>
+<div class="plot"><svg id="res" role="img" aria-label="Measured minus predicted offset"></svg></div>
+<p id="formula"></p></article>
+<footer id="scope"></footer></main>
+<script>
+const data=[{"x":14977,"y":16513,"model":"back","n":4096,"K":-0.01007475498917748,"Q":-0.1537994315866367,"rows":[{"width":0.007776635957469025,"delta":3.1622776601683795e-05,"ratio":0.4999123681171277},{"width":0.013828806044719366,"delta":0.0001,"ratio":0.49983103753953423},{"width":0.02459016535741243,"delta":0.00031622776601683794,"ratio":0.49965937236908803},{"width":0.04372086504762829,"delta":0.001,"ratio":0.49926610507073005},{"width":0.07770679634801836,"delta":0.0031622776601683794,"ratio":0.4982915315866735}]},{"x":14977,"y":16513,"model":"half_slope","n":4096,"K":-0.010064742947789754,"Q":-0.15401849301110926,"rows":[{"width":0.0077684020166337575,"delta":3.1622776601683795e-05,"ratio":0.49991268785690957},{"width":0.013814159738677834,"delta":0.0001,"ratio":0.49983162152153976},{"width":0.024564136108898627,"delta":0.00031622776601683794,"ratio":0.49965994929606766},{"width":0.0436745914749066,"delta":0.001,"ratio":0.499267180541911},{"width":0.07762458028596497,"delta":0.0031622776601683794,"ratio":0.49829376923270463}]},{"x":14977,"y":16513,"model":"reference","n":4096,"K":-0.010064852087436687,"Q":-0.15401786808072349,"rows":[{"width":0.007768421152527072,"delta":3.1622776601683795e-05,"ratio":0.49991263774706796},{"width":0.013814191443487056,"delta":0.0001,"ratio":0.49983165425554893},{"width":0.024564193011095137,"delta":0.00031622776601683794,"ratio":0.4996599514445734},{"width":0.0436746924903233,"delta":0.001,"ratio":0.4992671762394908},{"width":0.07762475974141392,"delta":0.0031622776601683794,"ratio":0.49829375749658983}]},{"x":14979,"y":16515,"model":"back","n":4096,"K":0.011553544034057665,"Q":-0.2337775086235186,"rows":[{"width":0.005670622502143896,"delta":3.1622776601683795e-05,"ratio":0.500058055968008},{"width":0.010083815139216745,"delta":0.0001,"ratio":0.5000927365787031},{"width":0.017931073458425484,"delta":0.00031622776601683794,"ratio":0.5001319246044053},{"width":0.03188214418356422,"delta":0.001,"ratio":0.5001302995822667},{"width":0.05667111842592831,"delta":0.0031622776601683794,"ratio":0.49990152529765197}]},{"x":14979,"y":16515,"model":"half_slope","n":4096,"K":0.011750788329897859,"Q":-0.23355445457536134,"rows":[{"width":0.005674074742240048,"delta":3.1622776601683795e-05,"ratio":0.5000591616430317},{"width":0.010089955533751305,"delta":0.0001,"ratio":0.5000944877171232},{"width":0.017941988677683623,"delta":0.00031622776601683794,"ratio":0.5001355720989095},{"width":0.03190155073675685,"delta":0.001,"ratio":0.5001367466654234},{"width":0.056705608239367294,"delta":0.0031622776601683794,"ratio":0.49991286965480836}]},{"x":14979,"y":16515,"model":"reference","n":4096,"K":0.011750047463802328,"Q":-0.23355518685125143,"rows":[{"width":0.005674061078473125,"delta":3.1622776601683795e-05,"ratio":0.5000591477362666},{"width":0.010089931653260886,"delta":0.0001,"ratio":0.5000943962455144},{"width":0.017941945492356587,"delta":0.00031622776601683794,"ratio":0.5001355439806955},{"width":0.03190147368654814,"delta":0.001,"ratio":0.5001367220579561},{"width":0.05670547129359976,"delta":0.0031622776601683794,"ratio":0.49991282745815707}]},{"x":16001,"y":17537,"model":"back","n":4096,"K":-0.004724323642257977,"Q":-0.285340282346227,"rows":[{"width":0.00871798771209803,"delta":0.0001,"ratio":0.4999371520084827},{"width":0.015502412664917253,"delta":0.00031622776601683794,"ratio":0.49985822153080994},{"width":0.027564215875159948,"delta":0.001,"ratio":0.49965309895965376},{"width":0.04899774248842065,"delta":0.0031622776601683794,"ratio":0.49908411193698166}]},{"x":16001,"y":17537,"model":"half_slope","n":4096,"K":-0.004689201607622343,"Q":-0.2853997814846578,"rows":[{"width":0.00871662275880039,"delta":0.0001,"ratio":0.4999374650158838},{"width":0.015499985306674818,"delta":0.00031622776601683794,"ratio":0.4998587865626796},{"width":0.02755990060077068,"delta":0.001,"ratio":0.49965411285840255},{"width":0.04899007368828115,"delta":0.0031622776601683794,"ratio":0.49908593663009265}]},{"x":16001,"y":17537,"model":"reference","n":4096,"K":-0.004689457143871301,"Q":-0.2853997447593919,"rows":[{"width":0.008716617639294183,"delta":0.0001,"ratio":0.4999374580703712},{"width":0.015499976209234462,"delta":0.00031622776601683794,"ratio":0.4998587765352127},{"width":0.027559884193967127,"delta":0.001,"ratio":0.499654106327113},{"width":0.04899004466197526,"delta":0.0031622776601683794,"ratio":0.4990859234309507}]}],mode='v130 preview',isOld=mode.includes('preview'),$=id=>document.getElementById(id);
+const teal='#007968',blue='#3565b1',rust='#bb5529',ink='#294961',ns='http://www.w3.org/2000/svg';
+let timer=null,sel=$('case'),pos=$('pos');
+const fixed=(t,n=6)=>t==null?'—':t.toFixed(n),sci=t=>t.toExponential(3);
+function element(g,kind,attrs,msg){
+ let el=document.createElementNS(ns,kind);for(let z in attrs)el.setAttribute(z,attrs[z]);if(msg!=null)el.textContent=msg;g.appendChild(el);return el
+}
+function plot(c,ix,second){
+ let g=$(second?'res':'chart');g.replaceChildren();let H=second?202:325;g.setAttribute('viewBox','0 0 960 '+H);
+ let rows=c.rows,calc=w=>1e6*w*(c.K+w*c.Q),val=r=>1e6*(r.ratio-.5)-(second?calc(r.width):0);
+ let xmax=Math.max(.065,rows.at(-1).width*1.04),xs=Array.from({length:301},(_,i)=>i*xmax/300);
+ let ys=[0,...rows.map(val),...(second?[]:xs.map(calc))],lo=Math.min(...ys),hi=Math.max(...ys);
+ let pad=Math.max((hi-lo)*.14,.001);lo-=pad;hi+=pad;
+ const X=w=>84+w*848/xmax,Y=t=>H-42-(t-lo)*(H-70)/(hi-lo);
+ function line(a,b,c,d,col,pattern='',size=1){element(g,'line',{x1:a,x2:c,y1:b,y2:d,stroke:col,'stroke-width':size,'stroke-dasharray':pattern})}
+ function txt(a,b,t,align='middle',col=ink){element(g,'text',{x:a,y:b,'text-anchor':align,fill:col,'font-size':13},t)}
+ let step=10**Math.floor(Math.log10((hi-lo)/4));for(let a of [1,2,2.5,5,10])if(a*step>=(hi-lo)/6){step*=a;break}
+ for(let i=Math.ceil(lo/step);i*step<=hi;i++){
+  let t=i*step;line(84,Y(t),932,Y(t),i===0?ink:'#dfebef');txt(75,Y(t)+4,Number(t.toPrecision(4)),'end')}
+ for(let i=0;i*.01<xmax;i++){let t=i*.01;line(X(t),28,X(t),H-42,'#e1eaf0');txt(X(t),H-22,t.toFixed(2))}
+ txt(508,H-3,'Window width w');
+ if(!second){
+ element(g,'polyline',{points:xs.map(t=>X(t)+','+Y(calc(t))).join(' '),fill:'none',stroke:blue,'stroke-width':2.3});
+ let p=isOld&&c.K>0?-c.K/(2*c.Q):c.peak_w,z=isOld&&c.K>0?-c.K/c.Q:c.cross_w;
+ if(p&&z)for(let [x,name] of [[p,'Peak'],[z,'Crossing']]){
+ line(X(x),23,X(x),H-42,rust,'5 4',1.5);txt(X(x),17,name+'  '+fixed(x,5),'middle',rust)}
+ }
+ let x=X(rows[ix].width);line(x,28,x,H-42,teal,'2 4');
+ rows.forEach((r,j)=>{let pt=element(g,'circle',{cx:X(r.width),cy:Y(val(r)),r:j===ix?6.6:4,fill:teal,stroke:'white','stroke-width':1.4,style:'cursor:pointer'});
+ element(pt,'title',{},'w '+fixed(r.width)+' · R '+fixed(r.ratio,9));pt.onclick=()=>{stop();pos.value=j;draw()}})
+}
+function draw(){
+ let c=data[+sel.value],i=+pos.value,r=c.rows[i],w=r.width,p=c.K>0?-c.K/(2*c.Q):null;
+ $('sample').textContent='w '+fixed(w,5);
+ $('subtitle').textContent=isOld?'Previous VM samples and the v130 local prediction. The v131 search has not been run in this preview.':'Peak width comes from local derivatives. Crossing width comes from signed area at half a window.';
+ let info=isOld?[['Predicted peak w',fixed(p)],['Predicted crossing w',fixed(p?2*p:null)],['Predicted ρ',p?'0.500000':'—']]:[['Peak w',fixed(c.peak_w)],['Crossing w',fixed(c.cross_w)],['Width ratio ρ',fixed(c.rho,7)]];
+ info.push(['Selected R',fixed(r.ratio,8)]);
+ $('cards').innerHTML=info.map(([k,a])=>'<div><small>'+k+'</small><b>'+a+'</b></div>').join('');
+ $('events').textContent=(isOld?p:c.paired)?(isOld?'┄ Predicted widths':'┄ Located widths'):'';
+ $('read').textContent='δ = '+sci(r.delta)+'   ·   offset '+fixed(1e6*(r.ratio-.5),4)+' millionths   ·   '+(r.ratio>.5?'later than half':r.ratio<.5?'earlier than half':'at half');
+ $('note').textContent=isOld?'The ½ ratio follows algebraically from the quadratic when a positive peak and crossing exist. The dots are selected v130 windows.':(c.paired?'ρ sensitivity range '+fixed(c.rho_min,7)+' to '+fixed(c.rho_max,7)+' across stencils and integration orders on this grid.':'Sampled peaks '+c.peaks+' · crossing brackets '+c.crossings+'.')+(c.review?'   REVIEW · inspect summary.csv':'');
+ $('formula').textContent='R − ½ ≈ K w + Q w²     ·     K = '+fixed(c.K,8)+'     ·     Q = '+fixed(c.Q,8)+'. Residual equals sample minus prediction.';
+ $('scope').textContent='R is the delay after exit divided by window width. The width ratio ρ compares the maximum of R with the positive crossing of R = ½. The frame coordinate is geometric. '+(isOld?'Preview shows 4096 panels and 0.005 ≤ w ≤ 0.083.':'The upper chart shows order 24 samples. The smooth curve is a prediction. Reported ranges describe numerical sensitivity, not confidence intervals.');
+ plot(c,i,false);plot(c,i,true)
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function init(){stop();let a=data[+sel.value].rows;pos.max=a.length-1;pos.value=a.reduce((j,r,i)=>Math.abs(r.width-.032)<Math.abs(a[j].width-.032)?i:j,0);draw()}
+data.forEach((c,j)=>sel.add(new Option(c.n?c.x+' → '+c.y+'   /   '+c.model+'   /   '+c.n:c.model+' control',j)));
+sel.value=Math.max(0,data.findIndex(c=>c.x===14979&&c.model==='reference'&&c.n===4096));sel.onchange=init;pos.oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(timer)return stop();pos.value=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{pos.value=+pos.value+1;draw();if(+pos.value>=+pos.max)stop()},590)};
+init()
+</script></html>

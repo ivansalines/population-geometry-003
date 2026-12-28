@@ -1,0 +1,55 @@
+V131 SCAN 14977 reference 1024
+V131 SCAN 14977 half_slope 1024
+V131 SCAN 14977 back 1024
+V131 SCAN 14979 reference 1024
+V131 DONE 14977 back 1024 events 0 0 rho None review 1
+V131 DONEV131 DONE 14977 half_slope 1024 events 0 0 rho None review 0
+ 14977 reference 1024 events 0 0 rho None review 0
+V131 SCAN 14977 back 2048
+V131 SCAN 14977 reference 2048
+V131 SCAN 14977 half_slope 2048
+V131 DONE 14977 reference 2048 events 0 0 rho None review 0
+V131 DONE 14977 half_slope 2048 events 0 0 rho None review 0
+V131 DONE 14977 back 2048 events 0 0 rho None review 0
+V131 SCAN 14977 reference 4096
+V131 SCAN 14977 half_slope 4096
+V131 SCAN 14977 back 4096
+V131 DONE 14979 reference 1024 events 1 1 rho 0.5002581291880017 review 0
+V131 SCAN 14979 reference 2048
+V131 DONE 14977 reference 4096 events 0 0 rho None review 0
+V131 DONE 14977 half_slope 4096 events 0 0 rho None review 0
+V131 SCAN 14979 half_slope 1024
+V131 DONE 14977 back 4096 events 0 0 rho None review 0
+V131 SCAN 14979 back 1024
+V131 SCAN 16001 reference 1024
+V131 DONE 16001 reference 1024 events 0 0 rho None review 0
+V131 SCAN 16001 reference 2048
+V131 DONE 16001 reference 2048 events 0 0 rho None review 0
+V131 SCAN 16001 reference 4096
+V131 DONE 14979 reference 2048 events 1 1 rho 0.5004207452206012 review 0
+V131 SCAN 14979 reference 4096
+V131 DONE 14979 half_slope 1024 events 1 1 rho 0.5003622788891483 review 0
+V131 SCAN 14979 half_slope 2048
+V131 DONE 14979 back 1024 events 1 1 rho 0.5003248552886999 review 0
+V131 SCAN 14979 back 2048
+V131 DONE 16001 reference 4096 events 0 0 rho None review 0
+V131 SCAN 16001 half_slope 1024
+V131 DONE 16001 half_slope 1024 events 0 0 rho None review 0
+V131 SCAN 16001 half_slope 2048
+V131 DONE 14979 reference 4096 events 1 1 rho 0.5003502965811386 review 0
+V131 SCAN 16001 back 1024
+V131 DONE 14979 half_slope 2048 events 1 1 rho 0.5003543765245634 review 1
+V131 DONE 14979 back 2048 events 1 1 rho 0.5003635524624875 review 0
+V131 SCAN 14979 half_slope 4096
+V131 DONE 16001 half_slope 2048 events 0 0 rho None review 0
+V131 SCAN 14979 back 4096
+V131 SCAN 16001 half_slope 4096
+V131 DONE 16001 back 1024 events 0 0 rho None review 0
+V131 SCAN 16001 back 2048
+V131 DONE 16001 half_slope 4096 events 0 0 rho None review 0
+V131 DONE 16001 back 2048 events 0 0 rho None review 0
+V131 SCAN 16001 back 4096
+V131 DONE 14979 half_slope 4096 events 1 1 rho 0.5003350340820495 review 0
+V131 DONE 14979 back 4096 events 1 1 rho 0.5003880982893532 review 0
+V131 DONE 16001 back 4096 events 0 0 rho None review 0
+V131 COMPLETE population_geometry_v131

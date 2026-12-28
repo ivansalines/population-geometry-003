@@ -1,0 +1,203 @@
+{
+  "tables": {
+    "scan.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "width": "requested width",
+        "entry": "entry weight",
+        "exit": "exit weight",
+        "drift": "signed observer drift",
+        "delta": "critical drift minus drift",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "edge": "largest absolute endpoint rate / width\u00b2",
+        "sign_errors": "wrong sign count on ten probes",
+        "ratio": "return delay in widths",
+        "offset": "ratio minus 0.5",
+        "cubic": "angular deficit in degrees / width\u00b3",
+        "residual": "absolute return area imbalance divided by deficit",
+        "return_f": "return weight",
+        "half_balance": "net angular area to half divided by positive deficit, negative for delayed return",
+        "linear": "K w",
+        "quadratic": "K w + Q w\u00b2",
+        "Q_eff": "(offset minus K w)/w\u00b2"
+      }
+    },
+    "peaks.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "event",
+        "step"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "event": "zero-based index in width order within event type",
+        "step": "five-point stencil spacing",
+        "width": "requested width",
+        "entry": "entry weight",
+        "exit": "exit weight",
+        "drift": "signed observer drift",
+        "delta": "critical drift minus drift",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "edge": "largest absolute endpoint rate / width\u00b2",
+        "sign_errors": "wrong sign count on ten probes",
+        "ratio": "return delay in widths",
+        "offset": "ratio minus 0.5",
+        "cubic": "angular deficit in degrees / width\u00b3",
+        "residual": "absolute return area imbalance divided by deficit",
+        "return_f": "return weight",
+        "half_balance": "net angular area to half divided by positive deficit, negative for delayed return",
+        "split_ratio": "split integral ratio at order 36",
+        "split_gap": "absolute split vs single integral ratio difference",
+        "split_residual": "relative absolute balance error of split integral",
+        "seed": "sampled maximum width",
+        "curvature": "local second derivative of ratio versus width",
+        "left_drop": "peak R minus R one step to the left",
+        "right_drop": "peak R minus R one step to the right"
+      }
+    },
+    "crossings.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "event": "zero-based index in width order within event type",
+        "width": "requested width",
+        "entry": "entry weight",
+        "exit": "exit weight",
+        "drift": "signed observer drift",
+        "delta": "critical drift minus drift",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "edge": "largest absolute endpoint rate / width\u00b2",
+        "sign_errors": "wrong sign count on ten probes",
+        "ratio": "return delay in widths",
+        "offset": "ratio minus 0.5",
+        "cubic": "angular deficit in degrees / width\u00b3",
+        "residual": "absolute return area imbalance divided by deficit",
+        "return_f": "return weight",
+        "half_balance": "net angular area to half divided by positive deficit, negative for delayed return",
+        "split_ratio": "split integral ratio at order 36",
+        "split_gap": "absolute split vs single integral ratio difference",
+        "split_residual": "relative absolute balance error of split integral",
+        "lower": "final lower width",
+        "upper": "final upper width",
+        "bal_lower": "signed half balance at lower",
+        "bal_upper": "signed half balance at upper",
+        "slope": "centered ratio derivative versus width at crossing"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "K": "first local coefficient",
+        "Q": "second local coefficient",
+        "peaks": "sampled interior maxima at order 24",
+        "crossings": "sampled half-balance crossing brackets at order 24",
+        "paired": "1 for one of each at both orders",
+        "peak_w": "primary maximum width",
+        "peak_delta": "drift excess at maximum",
+        "peak_R": "primary maximum ratio",
+        "curvature": "local second derivative of ratio versus width",
+        "cross_w": "primary crossing width",
+        "cross_delta": "drift excess at crossing",
+        "slope": "centered ratio derivative versus width at crossing",
+        "rho": "primary peak_w / cross_w",
+        "deviation": "rho minus 0.5",
+        "rho_min": "minimum across peak estimates and crossing bracket ends",
+        "rho_max": "maximum across peak estimates and crossing bracket ends",
+        "peak_span": "maximum minus minimum peak width",
+        "cross_span": "absolute difference between crossing midpoints",
+        "peak_pred": "quadratic predicted maximum width",
+        "cross_pred": "quadratic predicted positive crossing width",
+        "peak_gap": "peak_w minus peak_pred",
+        "cross_gap": "cross_w minus cross_pred",
+        "evaluations": "distinct width and order evaluations",
+        "max_residual": "largest relative area imbalance",
+        "max_edge": "largest edge/cubic",
+        "sign_errors": "total wrong signs across evaluated width-order pairs",
+        "order_gap": "largest sampled ratio change 12 vs 24",
+        "max_split": "largest event split gap",
+        "max_split_residual": "largest event split residual",
+        "review": "1 if consistency flag triggered"
+      }
+    },
+    "sensitivity.csv": {
+      "key": [
+        "x",
+        "y",
+        "model"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "grids": "grid count",
+        "rho_low": "minimum rho_min across grids",
+        "rho_high": "maximum rho_max across grids",
+        "status": "above, below, overlap, no_pair or review"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "solves": "paired solves including cache misses",
+        "max_prediction": "largest predictor deviation",
+        "max_stationarity": "largest absolute profile slope at crest",
+        "min_speed": "smallest arc speed",
+        "min_curvature": "smallest absolute crest curvature",
+        "max_law": "largest absolute v124 law residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v131.py using verified v110, v118, v128, v129 and v130 data or explicit controls",
+  "units": "Dimensionless EF weight f and widths. Drift per f. Angles in degrees. Curvature and slope in inverse powers of width.",
+  "filters": "All cases retained. Summary uses order 24, peak step 0.002. Events only where sampled.",
+  "missing": "Empty for absent event or prediction. No guard rows for controls. A flag is diagnostic."
+}

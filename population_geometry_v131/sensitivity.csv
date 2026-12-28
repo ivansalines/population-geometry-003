@@ -1,0 +1,10 @@
+x,y,model,grids,rho_low,rho_high,status
+14977,16513,reference,3,,,no_pair
+14977,16513,half_slope,3,,,no_pair
+14977,16513,back,3,,,review
+14979,16515,reference,3,0.5002576346480478,0.5007703569526024,above
+14979,16515,half_slope,3,0.5003308879879288,0.5013913577961915,review
+14979,16515,back,3,0.5000312932113943,0.5005299362588429,above
+16001,17537,reference,3,,,no_pair
+16001,17537,half_slope,3,,,no_pair
+16001,17537,back,3,,,no_pair

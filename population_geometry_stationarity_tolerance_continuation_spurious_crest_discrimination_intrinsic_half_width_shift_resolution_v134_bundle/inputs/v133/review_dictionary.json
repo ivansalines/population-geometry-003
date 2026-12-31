@@ -1,0 +1,35 @@
+{
+  "scope": "New review tables only. Original tables are documented in population_geometry_v133/csv_dictionary.json.",
+  "common": {
+    "x": "source mask", "y": "target mask", "model": "coefficient model, back is a model label independent of orientation",
+    "n": "Simpson arc panels", "order": "Gauss order", "side": "selected direction", "width": "geometric window width",
+    "cross": "positive crossing width of the selected return", "seed": "largest sampled return location"
+  },
+  "scan_check.csv": {
+    "key": ["x","y","model","n","order"],
+    "maxima": "count of local sampled maxima on the selected side",
+    "peak_widths": "all interior sampled local maximum locations, pipe separated",
+    "min_signed_odd": "minimum absolute odd component after checking fixed orientation",
+    "max_even": "largest E on this scan", "order32": "1 for the order displayed on the main board"
+  },
+  "influence.csv": {
+    "key": ["x","y","model","n","omitted"],
+    "method": "Order 32 cubic least squares with fixed fit window, seed and crossing. One omitted sample per row.",
+    "radius": "primary half-width of fit band", "omitted": "width removed from the local regression",
+    "original_return": "selected VM return at omitted width", "primary_rho": "VM primary P/C",
+    "peak_loo": "new maximum location after omitting the sample", "rho_loo": "new maximum location divided by original crossing",
+    "delta_rho": "rho_loo minus primary_rho", "full_fit_error": "recomputed peak minus primary VM peak before omission",
+    "most_influential": "1 for the largest absolute delta_rho in the group"
+  },
+  "tolerance_probe.csv": {
+    "key": ["x","y","model","n","order","tol","width"],
+    "tol": "requested absolute stopping threshold on the stationary crest derivative",
+    "backward": "local R−", "vm_backward": "archived VM R− at the measured baseline",
+    "forward": "local R+", "vm_forward": "archived VM R+",
+    "even": "local (R+ + R− − 1)/2", "vm_even": "archived VM E",
+    "back_error": "relative residual of backward area balance", "level_gap": "absolute endpoint drift difference",
+    "worst_stationarity": "maximum recomputed absolute stationary derivative over fresh crest evaluations for this row",
+    "solves": "number of newly evaluated pairs of crests for this row",
+    "missing": "forward and even columns are empty on 16001, which was probed only in the backward direction"
+  }
+}

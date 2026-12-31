@@ -1,0 +1,63 @@
+{
+  "widths": [
+    0.005,
+    0.0055,
+    0.006,
+    0.0065
+  ],
+  "note": "Truncated scan, no crossing estimate",
+  "stops": [
+    {
+      "x": 16001,
+      "y": 17537,
+      "model": "reference",
+      "n": 1024,
+      "tol": 2e-14,
+      "phase": "native",
+      "branch": -1,
+      "calls": 4492,
+      "target": 4492,
+      "stalled": 0,
+      "limit": 0,
+      "iterations": 8952,
+      "max_iterations": 2,
+      "worst": 1.8776430063538463e-14,
+      "worst_f": 0.24803477706082175,
+      "max_miss": 0.0
+    },
+    {
+      "x": 16001,
+      "y": 17537,
+      "model": "reference",
+      "n": 1024,
+      "tol": 2e-14,
+      "phase": "native",
+      "branch": 1,
+      "calls": 4492,
+      "target": 4492,
+      "stalled": 0,
+      "limit": 0,
+      "iterations": 8949,
+      "max_iterations": 3,
+      "worst": 1.9960161995458137e-14,
+      "worst_f": 0.24154883159183357,
+      "max_miss": 0.0
+    }
+  ],
+  "guards": [
+    {
+      "x": 16001,
+      "y": 17537,
+      "model": "reference",
+      "n": 1024,
+      "tol": 2e-14,
+      "phase": "native",
+      "solves": 4492,
+      "max_prediction": 1.968598617452244e-10,
+      "max_stationarity": 1.9960161995458137e-14,
+      "min_speed": 0.7510991111858224,
+      "min_curvature": 0.6607591650211044,
+      "max_law": 1.0047674226919961e-16
+    }
+  ]
+}

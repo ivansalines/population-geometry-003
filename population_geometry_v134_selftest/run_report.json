@@ -1,0 +1,28 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]",
+  "platform": "Linux-5.14.0-687.57.1.el9_8.x86_64-x86_64-with-glibc2.34",
+  "synthetic": true,
+  "workers": 1,
+  "rows": {
+    "paired": 1750,
+    "directions": 40,
+    "crossings": 16,
+    "vertices": 96,
+    "midpoint": 48,
+    "summary": 10,
+    "guards": 0,
+    "evaluations": 4048,
+    "stops": 0,
+    "features": 20,
+    "crests": 16,
+    "omissions": 127,
+    "resolution": 5,
+    "continuation": 0,
+    "bridges": 0
+  },
+  "reference": "inputs/v133",
+  "targets": [
+    2e-14
+  ],
+  "source_sha256": "b970047917094f2182d39e8a45dcbdcf42880699063bf0df24c809817574108c"
+}

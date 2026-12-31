@@ -1,0 +1,17 @@
+x,y,model,n,tol,phase,order,side,event,width,ratio
+1,2,central,0,2e-14,native,16,forward,0,0.025,0.5001501643519094
+1,2,central,0,2e-14,native,32,forward,0,0.025,0.5001501643519093
+1,2,central,0,2e-14,shifted,16,forward,0,0.0255,0.5001501070084763
+1,2,central,0,2e-14,shifted,32,forward,0,0.0255,0.5001501070084764
+1,2,mirror,0,2e-14,native,16,backward,0,0.025,0.5001501643519095
+1,2,mirror,0,2e-14,native,32,backward,0,0.025,0.5001501643519091
+1,2,mirror,0,2e-14,shifted,16,backward,0,0.0255,0.5001501070084765
+1,2,mirror,0,2e-14,shifted,32,backward,0,0.0255,0.5001501070084764
+1,2,narrow,0,2e-14,native,16,backward,0,0.0085,0.5001501070084766
+1,2,narrow,0,2e-14,native,32,backward,0,0.0085,0.5001501070084765
+1,2,narrow,0,2e-14,shifted,16,backward,0,0.00825,0.5001501479587558
+1,2,narrow,0,2e-14,shifted,32,backward,0,0.00825,0.5001501479587557
+1,2,flipped,0,2e-14,native,16,forward,0,0.025,0.5001508243705339
+1,2,flipped,0,2e-14,native,32,forward,0,0.025,0.5001508243705339
+1,2,flipped,0,2e-14,shifted,16,forward,0,0.0255,0.5001508074196266
+1,2,flipped,0,2e-14,shifted,32,forward,0,0.0255,0.5001508074196266

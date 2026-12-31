@@ -1,0 +1,475 @@
+{
+  "tables": {
+    "paired.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "width": "full window width",
+        "entry": "left root",
+        "exit": "right root",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "forward": "post-exit delay divided by w",
+        "backward": "pre-entry recovery distance divided by w",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "margin": "even plus absolute odd",
+        "forward_balance": "net forward area at half divided by deficit",
+        "backward_balance": "net backward area at half divided by deficit",
+        "max_error": "largest relative imbalance",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window"
+      }
+    },
+    "directions.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "brackets": "number of sign brackets including exact grid zeros",
+        "local_maxima": "strict left, weak right sample peaks",
+        "seed": "largest sampled ratio location",
+        "sample_high": "largest sampled R",
+        "sample_low": "smallest sampled R",
+        "interior": "1 if seed is interior"
+      }
+    },
+    "crossings.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "event": "zero-based index in width order",
+        "scan_lo": "coarse left width",
+        "scan_hi": "coarse right width",
+        "lower": "refined bracket start",
+        "upper": "refined bracket end",
+        "cross": "refined crossing width",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "bal_lower": "balance at lower bound",
+        "bal_upper": "balance at upper bound",
+        "balance": "signed relative area at R=1/2",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "cross_gap": "selected ratio minus half at crossing",
+        "other_gap": "opposite ratio minus half at crossing",
+        "cross_slope": "centered slope over ±0.0002 at crossing",
+        "prior_match": "same side within native v133 bracket at matching order"
+      }
+    },
+    "vertices.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "radius",
+        "degree"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "radius": "fit half range around seed",
+        "degree": "free polynomial degree",
+        "count": "fit points",
+        "seed": "largest sampled ratio location",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "midpoint_slope": "fit derivative at half crossing width",
+        "curvature": "local second derivative",
+        "fit_error": "maximum absolute R residual on fit band",
+        "cross": "refined crossing width",
+        "primary": "1 for order 32, middle radius and degree 3"
+      }
+    },
+    "midpoint.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "fraction"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "fraction": "step relative to crossing width",
+        "step": "five-point step in width",
+        "cross": "refined crossing width",
+        "slope": "five-point direct slope at half crossing width",
+        "curvature": "local second derivative",
+        "rho_newton": "ratio estimated by one Newton correction"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "side": "orientation tested or identified",
+        "cross": "refined crossing width",
+        "cross_span": "absolute width change across orders",
+        "peak": "vertex width",
+        "peak_R": "active return ratio directly evaluated at primary peak width",
+        "peak_span": "largest minus smallest fitted width",
+        "rho": "peak over crossing",
+        "shift": "rho minus half",
+        "rho_min": "smallest peak divided by largest crossing bracket end",
+        "rho_max": "largest peak divided by smallest crossing bracket start",
+        "slope_min": "minimum fitted midpoint slope",
+        "slope_max": "maximum fitted midpoint slope",
+        "direct_low": "minimum direct midpoint slope",
+        "direct_high": "maximum direct midpoint slope",
+        "leading_shift": "predicted leading shift from cubic term",
+        "quartic_peak": "oriented quartic peak width",
+        "quartic_cross": "oriented quartic crossing width",
+        "quartic_rho": "oriented quartic peak divided by crossing",
+        "prior_match": "same side within native v133 bracket at matching order",
+        "selected_min": "minimum signed orientation times odd",
+        "opposite_max": "largest inactive R minus 0.5",
+        "valid_fits": "interior concave fits covering the midpoint",
+        "order_gap": "largest sampled absolute ratio difference across orders and directions",
+        "max_error": "largest relative imbalance",
+        "max_edge": "largest normalized endpoint rate",
+        "bad_signs": "total sign errors over orientation and order evaluations",
+        "prior_gap": "max shared ratio difference from v133, baseline native only",
+        "evaluations": "distinct width/order/side calls",
+        "status": "v133 fit and midpoint status before v134 guards",
+        "review": "one or more flags, see reasons",
+        "reasons": "comma-separated flags",
+        "loo_attempts": "single deletions attempted",
+        "loo_valid": "single deletions retaining a usable fit",
+        "loo_min": "lowest valid single-deletion ratio",
+        "loo_max": "highest valid single-deletion ratio",
+        "influence_w": "width with largest absolute deletion effect",
+        "max_effect": "largest absolute single-deletion effect on rho",
+        "shift_status": "above, below, mixed or unresolved after checks at this aggregation level",
+        "misses": "total stalled plus limit exits",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none",
+        "positive": "number of positive direct midpoint slopes"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "solves": "paired stationary solves",
+        "max_prediction": "largest predictor deviation",
+        "max_stationarity": "largest absolute stationary residual",
+        "min_speed": "smallest arc speed",
+        "min_curvature": "smallest absolute crest curvature",
+        "max_law": "largest absolute v124 identity residual"
+      }
+    },
+    "evaluations.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "width": "full window width",
+        "ratio": "selected directional return",
+        "balance": "signed relative area at R=1/2",
+        "error": "achieved relative area error",
+        "edge_norm": "max absolute endpoint rate normalized by loss",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window",
+        "solved": "new individual crest refinements on this evaluation, including cache misses only",
+        "target": "count stopped on strict residual criterion",
+        "stalled": "count at identical next abscissa",
+        "limit": "count exhausting 44 iterations",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none"
+      }
+    },
+    "stops.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "branch"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "branch": "crest sign +1 or -1",
+        "calls": "individual crest refinements",
+        "target": "count stopped on strict residual criterion",
+        "stalled": "count at identical next abscissa",
+        "limit": "count exhausting 44 iterations",
+        "iterations": "total iterations",
+        "max_iterations": "largest loop count",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none",
+        "worst_f": "frame with first worst residual",
+        "max_miss": "largest returned residual among target misses or 0"
+      }
+    },
+    "features.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "probe": "16001 dip endpoint w, 0.006 or 0.007",
+        "dip_step": "backward change ending at probe, native only",
+        "min_step": "minimum successive backward step in common dip band",
+        "step_end": "width ending minimum step",
+        "even_edge": "E at 0.003",
+        "nonnegative_even": "number of E >= 0 samples",
+        "sign_mismatch": "number of directional samples whose ratio and area offsets have like nonzero sign",
+        "maxima": "active sampled local maximum count",
+        "seed": "largest sampled ratio location"
+      }
+    },
+    "crests.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "event": "zero-based index in width order",
+        "width": "full window width",
+        "ratio": "selected directional return"
+      }
+    },
+    "omissions.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "omitted"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native or half-step shifted width mesh",
+        "omitted": "omitted width in primary cubic band",
+        "rho_loo": "peak / C after a single omission",
+        "delta_rho": "rho_loo minus rho"
+      }
+    },
+    "resolution.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "side": "orientation tested or identified",
+        "cross": "refined crossing width",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "envelope_low": "lowest available fit or omission bound in comparison settings",
+        "envelope_high": "highest available fit or omission bound in comparison settings",
+        "phase_span": "max available difference of matched primary rho across phases at middle settings",
+        "tol_span": "max available difference of matched primary rho between middle tolerances",
+        "cross_range": "spread in primary C across all comparison settings if complete",
+        "shift_status": "above, below, mixed or unresolved after checks at this aggregation level",
+        "stress_status": "2e-15 stress result or missed_target",
+        "dip": "local dip assessment from both orders, phases and middle settings against native baseline",
+        "edge": "E at w=0.003 across comparison settings and orders",
+        "phase_cases": "number of comparison settings",
+        "review_cases": "flagged comparison settings",
+        "misses": "total stalled plus limit exits"
+      }
+    },
+    "continuation.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "phase",
+        "tol"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "phase": "native or half-step shifted width mesh",
+        "tol": "requested absolute stationary derivative threshold",
+        "previous": "prior requested tolerance",
+        "d_cross": "new C minus previous C",
+        "d_peak": "new P minus previous P",
+        "d_rho": "new ratio minus previous ratio",
+        "d_worst": "new max residual minus previous max",
+        "achieved": "1 if neither matched setting missed a target"
+      }
+    },
+    "bridges.csv": {
+      "key": [
+        "x",
+        "y"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "cases": "number of configurations",
+        "above": "count with verified positive shift",
+        "below": "count with verified negative shift",
+        "mixed": "count with conflicting shift diagnostics",
+        "unresolved": "count lacking usable sign verdict",
+        "shift_status": "above, below, mixed or unresolved after checks at this aggregation level",
+        "envelope_low": "lowest available fit or omission bound in comparison settings",
+        "envelope_high": "highest available fit or omission bound in comparison settings",
+        "dip_removed": "configurations with dip removed",
+        "dip_persistent": "configurations with dip persistent"
+      }
+    }
+  },
+  "units": "EF frame weight, dimensionless return ratios and widths, derivatives per width. Raw values in CSV.",
+  "source": "v134 solver using the archived v110 to v133 inputs or analytic controls",
+  "filters": "All cases retained. Summary uses order 32, middle-radius cubic. Resolution uses 2e-14 native as display estimate and the two middle targets on both meshes for comparisons.",
+  "missing": "Empty if not applicable or unavailable. For analytic controls the geometry stop and guard tables are empty and only the main tolerance is used. See README for the review rules."
+}

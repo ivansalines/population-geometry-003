@@ -1,0 +1,6 @@
+x,y,model,grids,resolved,side,rho_low,rho_high,status,review
+1,2,central,1,1,forward,0.5003034382227817,0.5003035284142545,above,0
+1,2,mirror,1,1,backward,0.5003034382237641,0.5003035284144183,above,0
+1,2,narrow,1,1,backward,0.5003031580197231,0.5003035146422712,above,0
+1,2,flipped,1,1,forward,0.49919590538143377,0.4991959932980122,below,0
+1,2,symmetric,1,0,unresolved,,,unresolved,1

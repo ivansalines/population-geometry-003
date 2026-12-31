@@ -1,0 +1,253 @@
+{
+  "tables": {
+    "paired.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "width": "full window width",
+        "entry": "left root",
+        "exit": "right root",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "forward": "post-exit delay divided by w",
+        "backward": "pre-entry recovery distance divided by w",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "margin": "even plus absolute odd",
+        "forward_balance": "net forward area at half divided by deficit",
+        "backward_balance": "net backward area at half divided by deficit",
+        "max_error": "largest relative imbalance",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window"
+      }
+    },
+    "directions.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "side"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "brackets": "number of sign brackets including exact grid zeros",
+        "local_maxima": "strict left, weak right sample peaks",
+        "seed": "largest sampled ratio location",
+        "sample_high": "largest sampled R",
+        "sample_low": "smallest sampled R",
+        "interior": "1 if seed is interior"
+      }
+    },
+    "crossings.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "side",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "event": "zero-based index in width order",
+        "scan_lo": "coarse left width",
+        "scan_hi": "coarse right width",
+        "lower": "refined bracket start",
+        "upper": "refined bracket end",
+        "cross": "refined crossing width",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "bal_lower": "balance at lower bound",
+        "bal_upper": "balance at upper bound",
+        "balance": "half balance at bracket midpoint",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "cross_gap": "selected ratio minus half at crossing",
+        "other_gap": "opposite ratio minus half at crossing",
+        "cross_slope": "centered slope over \u00b10.0002 at crossing",
+        "prior_match": "1 for v132 orientation and bracket agreement"
+      }
+    },
+    "vertices.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "side",
+        "radius",
+        "degree"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "radius": "fit half range around seed",
+        "degree": "free polynomial degree",
+        "count": "fit points",
+        "seed": "largest sampled ratio location",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "midpoint_slope": "fit derivative at half crossing width",
+        "curvature": "local second derivative",
+        "fit_error": "maximum absolute R residual on fit band",
+        "cross": "refined crossing width",
+        "primary": "1 for order 32, middle radius and degree 3"
+      }
+    },
+    "midpoint.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "order",
+        "side",
+        "fraction"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "fraction": "step relative to crossing width",
+        "step": "five-point step in width",
+        "cross": "refined crossing width",
+        "slope": "five-point direct slope at half crossing width",
+        "curvature": "local second derivative",
+        "rho_newton": "ratio estimated by one Newton correction"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "side": "orientation tested or identified",
+        "cross": "refined crossing width",
+        "cross_span": "absolute width change across orders",
+        "peak": "vertex width",
+        "peak_R": "active return ratio directly evaluated at primary peak width",
+        "peak_span": "largest minus smallest fitted width",
+        "rho": "peak over crossing",
+        "shift": "rho minus half",
+        "rho_min": "smallest peak divided by largest crossing bracket end",
+        "rho_max": "largest peak divided by smallest crossing bracket start",
+        "slope_min": "minimum fitted midpoint slope",
+        "slope_max": "maximum fitted midpoint slope",
+        "direct_low": "minimum direct midpoint slope",
+        "direct_high": "maximum direct midpoint slope",
+        "leading_shift": "predicted leading shift from cubic term",
+        "quartic_peak": "oriented quartic peak width",
+        "quartic_cross": "oriented quartic crossing width",
+        "quartic_rho": "oriented quartic peak divided by crossing",
+        "prior_match": "1 for v132 orientation and bracket agreement",
+        "selected_min": "minimum signed orientation times odd",
+        "opposite_max": "largest inactive R minus 0.5",
+        "valid_fits": "interior concave fits covering the midpoint",
+        "order_gap": "largest sampled absolute ratio difference across orders and directions",
+        "max_error": "largest relative imbalance",
+        "max_edge": "largest normalized endpoint rate",
+        "bad_signs": "total sign errors over orientation and order evaluations",
+        "prior_gap": "maximum ratio discrepancy versus v132 on shared samples",
+        "evaluations": "distinct width/order/side calls",
+        "status": "above, below, mixed or unresolved",
+        "review": "1 when diagnostic criteria triggered",
+        "reasons": "comma-separated review reasons"
+      }
+    },
+    "sensitivity.csv": {
+      "key": [
+        "x",
+        "y",
+        "model"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "grids": "grid count",
+        "resolved": "grids with a primary pair, including flagged cases",
+        "side": "orientation tested or identified",
+        "rho_low": "lowest empirical bound across grids",
+        "rho_high": "highest empirical bound across grids",
+        "status": "above, below, mixed or unresolved",
+        "review": "1 when diagnostic criteria triggered"
+      }
+    },
+    "comparison.csv": {
+      "key": [
+        "model"
+      ],
+      "columns": {
+        "model": "coefficient case",
+        "all_above": "1 if each bridge is above half",
+        "common_low": "largest lower bound among three bridges",
+        "common_high": "smallest upper bound among three bridges",
+        "overlap": "1 for nonempty intersection of empirical envelopes",
+        "max_departure": "largest absolute departure from half across envelopes"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "solves": "paired stationary solves",
+        "max_prediction": "largest predictor deviation",
+        "max_stationarity": "largest absolute stationary residual",
+        "min_speed": "smallest arc speed",
+        "min_curvature": "smallest absolute crest curvature",
+        "max_law": "largest absolute v124 identity residual"
+      }
+    }
+  },
+  "source": "scripts/inspect_population_geometry_v133.py using v110\u2013v132 inputs or analytic controls",
+  "units": "EF frame weight f. Dimensionless ratios and widths. Drift per f, derivatives per width.",
+  "filters": "All cases retained. Summary uses Gauss order 32, degree 3, middle radius. Comparisons require three bridges. Review criteria in README.",
+  "missing": "Empty for unavailable estimates, controls without historical data, out-of-range events or no review reason. No guard rows in controls."
+}

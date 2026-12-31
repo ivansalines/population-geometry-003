@@ -1,0 +1,55 @@
+V133 BOTH SIDES 14977 half_slope 1024
+V133 BOTH SIDES 14977 back 1024
+V133 BOTH SIDES 14977 reference 1024
+V133 BOTH SIDES 14979 reference 1024
+V133 DONE 14977 back 1024 backward rho 0.5003646092467531 above review 1
+V133 BOTH SIDES 14977 back 2048
+V133 DONE 14977 reference 1024 backward rho 0.5005611048824002 mixed review 0
+V133 BOTH SIDES 14977 reference 2048
+V133 DONE 14977 half_slope 1024 backward rho 0.5005594305552631 above review 0
+V133 BOTH SIDES 14977 half_slope 2048
+V133 DONE 14979 reference 1024 forward rho 0.5002551819748975 above review 0
+V133 BOTH SIDES 14979 reference 2048
+V133 DONE 14977 back 2048 backward rho 0.500316642472043 above review 1
+V133 BOTH SIDES 14977 back 4096
+V133 DONE 14977 reference 2048 backward rho 0.5005162048780791 mixed review 0
+V133 DONE 14977 half_slope 2048 backward rho 0.500555514384609 above review 0
+V133 BOTH SIDES 14977 reference 4096
+V133 BOTH SIDES 14977 half_slope 4096
+V133 DONE 14979 reference 2048 forward rho 0.5002707328728778 above review 0
+V133 BOTH SIDES 14979 reference 4096
+V133 DONE 14977 back 4096 backward rho 0.5002321364516148 above review 1
+V133 BOTH SIDES 14979 half_slope 1024
+V133 DONE 14977 reference 4096 backward rho 0.5004765385679859 mixed review 0
+V133 DONE 14977 half_slope 4096 backward rho 0.5005257475302726 mixed review 0
+V133 BOTH SIDES 14979 back 1024
+V133 BOTH SIDES 16001 reference 1024
+V133 DONE 14979 reference 4096 forward rho 0.5002687082054976 above review 0
+V133 BOTH SIDES 16001 half_slope 1024
+V133 DONE 14979 half_slope 1024 forward rho 0.5002327715323726 above review 0
+V133 BOTH SIDES 14979 half_slope 2048
+V133 DONE 14979 back 1024 forward rho 0.5003048141731535 above review 0
+V133 BOTH SIDES 14979 back 2048
+V133 DONE 16001 reference 1024 backward rho 0.5072381745298118 mixed review 1
+V133 BOTH SIDES 16001 reference 2048
+V133 DONE 16001 half_slope 1024 backward rho 0.5057144936047032 mixed review 1
+V133 BOTH SIDES 16001 half_slope 2048
+V133 DONE 14979 half_slope 2048 forward rho 0.5002254854022626 above review 0
+V133 DONE 14979 back 2048 forward rho 0.5003091298878366 above review 0
+V133 BOTH SIDES 14979 half_slope 4096
+V133 BOTH SIDES 14979 back 4096
+V133 DONE 16001 reference 2048 backward rho 0.5108144037266084 mixed review 1
+V133 BOTH SIDES 16001 reference 4096
+V133 DONE 16001 half_slope 2048 backward rho 0.5055897294325823 mixed review 1
+V133 BOTH SIDES 16001 half_slope 4096
+V133 DONE 14979 half_slope 4096 forward rho 0.5002286745666277 above review 0
+V133 DONE 14979 back 4096 forward rho 0.500305605294653 above review 0
+V133 BOTH SIDES 16001 back 1024
+V133 DONE 16001 reference 4096 backward rho 0.5102859492794419 mixed review 1
+V133 DONE 16001 half_slope 4096 backward rho 0.5076684388606593 mixed review 1
+V133 DONE 16001 back 1024 backward rho 0.5037273292963138 mixed review 1
+V133 BOTH SIDES 16001 back 2048
+V133 DONE 16001 back 2048 backward rho 0.49976575392628086 mixed review 1
+V133 BOTH SIDES 16001 back 4096
+V133 DONE 16001 back 4096 backward rho 0.501613079691285 mixed review 1
+V133 COMPLETE population_geometry_v133

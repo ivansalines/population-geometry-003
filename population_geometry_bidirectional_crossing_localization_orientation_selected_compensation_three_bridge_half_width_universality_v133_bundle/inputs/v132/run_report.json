@@ -1,0 +1,13 @@
+{
+  "python": "3.13.18 (main, Oct 26 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]",
+  "synthetic": false,
+  "rows": {
+    "paired": 1674,
+    "fits": 324,
+    "signs": 108,
+    "events": 54,
+    "compensation": 162,
+    "summary": 27,
+    "guards": 27
+  }
+}

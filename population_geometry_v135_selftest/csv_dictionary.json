@@ -1,0 +1,740 @@
+{
+  "tables": {
+    "paired.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "width": "full window width",
+        "entry": "left root",
+        "exit": "right root",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "forward": "post-exit delay divided by w",
+        "backward": "pre-entry recovery distance divided by w",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "margin": "even plus absolute odd",
+        "forward_balance": "net forward area at half divided by deficit",
+        "backward_balance": "net backward area at half divided by deficit",
+        "max_error": "largest relative imbalance",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window"
+      }
+    },
+    "directions.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "brackets": "number of sign brackets including exact grid zeros",
+        "local_maxima": "strict left, weak right sample peaks",
+        "seed": "largest sampled ratio location",
+        "sample_high": "largest sampled R",
+        "sample_low": "smallest sampled R",
+        "interior": "1 if seed is interior"
+      }
+    },
+    "crossings.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "event": "zero-based index in width order",
+        "scan_lo": "coarse left width",
+        "scan_hi": "coarse right width",
+        "lower": "refined bracket start",
+        "upper": "refined bracket end",
+        "cross": "refined crossing width",
+        "delta": "critical drift minus drift",
+        "drift": "signed observer drift",
+        "bal_lower": "balance at lower bound",
+        "bal_upper": "balance at upper bound",
+        "balance": "signed relative area at R=1/2",
+        "odd": "(forward minus backward) / 2",
+        "even": "(forward plus backward minus 1) / 2",
+        "cross_gap": "selected ratio minus half at crossing",
+        "other_gap": "opposite ratio minus half at crossing",
+        "cross_slope": "centered slope over ±0.0002 at crossing",
+        "prior_match": "same side within matching v134 native scan interval at this order and tolerance"
+      }
+    },
+    "vertices.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "radius",
+        "degree"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "radius": "physical half width of the regression window",
+        "degree": "free polynomial degree",
+        "count": "fit points",
+        "seed": "largest sampled ratio location",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "midpoint_slope": "fit derivative at half crossing width",
+        "curvature": "local second derivative",
+        "fit_error": "maximum absolute R residual on fit band",
+        "cross": "refined crossing width",
+        "primary": "1 for order 32, middle radius and degree 3"
+      }
+    },
+    "midpoint.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "fraction"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "fraction": "step relative to crossing width",
+        "step": "width increment",
+        "cross": "refined crossing width",
+        "slope": "five-point direct slope at half crossing width",
+        "curvature": "local second derivative",
+        "rho_newton": "ratio estimated by one Newton correction"
+      }
+    },
+    "summary.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "side": "orientation tested or identified",
+        "cross": "refined crossing width",
+        "cross_span": "absolute width change across orders",
+        "peak": "vertex width",
+        "peak_R": "active return ratio directly evaluated at primary peak width",
+        "peak_span": "largest minus smallest fitted width",
+        "rho": "peak over crossing",
+        "shift": "rho minus half",
+        "rho_min": "smallest peak divided by largest crossing bracket end",
+        "rho_max": "largest peak divided by smallest crossing bracket start",
+        "slope_min": "minimum fitted midpoint slope",
+        "slope_max": "maximum fitted midpoint slope",
+        "direct_low": "minimum direct midpoint slope",
+        "direct_high": "maximum direct midpoint slope",
+        "leading_shift": "predicted leading shift from cubic term",
+        "quartic_peak": "oriented quartic peak width",
+        "quartic_cross": "oriented quartic crossing width",
+        "quartic_rho": "oriented quartic peak divided by crossing",
+        "prior_match": "same side within matching v134 native scan interval at this order and tolerance",
+        "selected_min": "minimum signed orientation times odd",
+        "opposite_max": "largest inactive R minus 0.5",
+        "valid_fits": "interior concave fits covering the midpoint",
+        "order_gap": "largest sampled absolute ratio difference across orders and directions",
+        "max_error": "largest relative imbalance",
+        "max_edge": "largest normalized endpoint rate",
+        "bad_signs": "total sign errors over orientation and order evaluations",
+        "prior_gap": "maximum absolute replay difference over shared v134 samples for native or shifted",
+        "evaluations": "distinct width/order/side calls",
+        "status": "legacy moving-window ratio and midpoint classification",
+        "review": "one or more single-phase review flags",
+        "reasons": "comma-separated quality flags",
+        "loo_attempts": "single deletions attempted",
+        "loo_valid": "single deletions retaining a usable fit",
+        "loo_min": "lowest valid single-deletion ratio",
+        "loo_max": "highest valid single-deletion ratio",
+        "influence_w": "width with largest absolute deletion effect",
+        "max_effect": "largest absolute single-deletion effect on rho",
+        "shift_status": "above, below, mixed or unresolved at stated aggregation",
+        "misses": "total stalled plus limit exits",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none",
+        "positive": "number of positive direct midpoint slopes"
+      }
+    },
+    "guards.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "solves": "paired stationary solves",
+        "max_prediction": "largest predictor deviation",
+        "max_stationarity": "largest absolute stationary residual",
+        "min_speed": "smallest arc speed",
+        "min_curvature": "smallest absolute crest curvature",
+        "max_law": "largest absolute v124 identity residual"
+      }
+    },
+    "evaluations.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "width": "full window width",
+        "ratio": "directional return at this width",
+        "balance": "signed relative area at R=1/2",
+        "error": "achieved relative area error",
+        "edge_norm": "max absolute endpoint rate normalized by loss",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window",
+        "solved": "new individual crest refinements on this evaluation, including cache misses only",
+        "target": "count stopped on strict residual criterion",
+        "stalled": "count at identical next abscissa",
+        "limit": "count exhausting 44 iterations",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none"
+      }
+    },
+    "stops.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "branch"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "branch": "crest sign +1 or -1",
+        "calls": "individual crest refinements",
+        "target": "count stopped on strict residual criterion",
+        "stalled": "count at identical next abscissa",
+        "limit": "count exhausting 44 iterations",
+        "iterations": "total iterations",
+        "max_iterations": "largest loop count",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none",
+        "worst_f": "frame with first worst residual",
+        "max_miss": "largest returned residual among target misses or 0"
+      }
+    },
+    "features.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "probe": "16001 dip endpoint w, 0.006 or 0.007",
+        "dip_step": "backward change ending at probe, native only",
+        "min_step": "minimum successive backward step in common dip band",
+        "step_end": "width ending minimum step",
+        "even_edge": "E at 0.003",
+        "nonnegative_even": "number of E >= 0 samples",
+        "sign_mismatch": "number of directional samples whose ratio and area offsets have like nonzero sign",
+        "maxima": "active sampled local maximum count",
+        "seed": "largest sampled ratio location"
+      }
+    },
+    "crests.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "side",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "event": "zero-based index in width order",
+        "width": "full window width",
+        "ratio": "directional return at this width"
+      }
+    },
+    "omissions.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "omitted"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "omitted": "omitted width in primary cubic band",
+        "rho_loo": "peak / C after a single omission",
+        "delta_rho": "rho_loo minus rho"
+      }
+    },
+    "replay.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "order",
+        "width"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "order": "Gauss order",
+        "width": "full window width",
+        "d_forward": "forward return minus matching v134 VM return",
+        "d_backward": "backward return minus matching v134 VM return"
+      }
+    },
+    "shape.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "order"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "order": "Gauss order",
+        "side": "orientation tested or identified",
+        "maxima": "active sampled local maximum count",
+        "seed": "largest sampled ratio location",
+        "dip_step": "minimum increment among twelve adjacent intervals in the old dip band on 16001",
+        "notch_depth": "min R(0.00775,0.00825) minus R(0.008), 16001 only",
+        "fine_depth": "min R(0.007875,0.008125) minus R(0.008), 16001 only",
+        "near_peaks": "number of pooled sample peaks in [0.0075,0.0085], 16001 only"
+      }
+    },
+    "pooled_crests.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "order",
+        "event"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "order": "Gauss order",
+        "event": "zero-based index in width order",
+        "width": "full window width",
+        "ratio": "directional return at this width"
+      }
+    },
+    "matched.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "order",
+        "phase",
+        "radius",
+        "degree"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "order": "Gauss order",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "radius": "physical half width of the regression window",
+        "degree": "free polynomial degree",
+        "center": "Frozen window center, half the archived v134 primary crossing. Controls use the native half crossing.",
+        "cross": "refined crossing width",
+        "primary": "1 for order 32, middle radius and degree 3",
+        "count": "fit points",
+        "lo": "first sampled width in fit band",
+        "hi": "last sampled width in fit band",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "midpoint_slope": "fit derivative at half crossing width",
+        "curvature": "local second derivative",
+        "fit_error": "maximum absolute R residual on fit band",
+        "valid": "concave interior peak and midpoint covered"
+      }
+    },
+    "point_cuts.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "phase",
+        "omitted"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "omitted": "omitted width in primary cubic band",
+        "rho_loo": "fixed primary ratio after deletion, using common crossing"
+      }
+    },
+    "holdout.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "order",
+        "phase"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "order": "Gauss order",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "held": "interior withheld samples",
+        "count": "fit points",
+        "rho": "peak over crossing",
+        "rmse": "root mean square held-out prediction residual",
+        "max_error": "maximum absolute prediction error on the excluded phase"
+      }
+    },
+    "probes.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "order",
+        "origin",
+        "offset"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "order": "Gauss order",
+        "origin": "mid for C/2 or fit for the pooled primary peak",
+        "offset": "signed integer step from origin",
+        "phase": "native, quarter, shifted or three_quarter. Matched fits add even_pair, odd_pair and pooled. Probe solves use probe.",
+        "step": "width increment",
+        "side": "orientation tested or identified",
+        "width": "full window width",
+        "ratio": "directional return at this width",
+        "balance": "signed relative area at R=1/2",
+        "error": "achieved relative area error",
+        "edge_norm": "max absolute endpoint rate normalized by loss",
+        "level_gap": "absolute difference of endpoint drift levels",
+        "bad_sign": "sign probe errors at this window",
+        "solved": "new individual crest refinements on this evaluation, including cache misses only",
+        "target": "count stopped on strict residual criterion",
+        "stalled": "count at identical next abscissa",
+        "limit": "count exhausting 44 iterations",
+        "worst": "largest achieved absolute stationary residual for new solves, zero if none"
+      }
+    },
+    "flanks.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol",
+        "order",
+        "origin"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "order": "Gauss order",
+        "origin": "mid for C/2 or fit for the pooled primary peak",
+        "width": "full window width",
+        "step": "width increment",
+        "ratio": "directional return at this width",
+        "inner_drop": "center ratio minus higher immediate neighbor",
+        "outer_drop": "center ratio minus higher neighbor two steps away",
+        "gain": "direct R at fitted peak minus direct R at C/2, same order",
+        "slope": "direct five-point slope at this origin",
+        "curvature": "local second derivative",
+        "rho_newton": "Newton update from this origin divided by C for negative curvature"
+      }
+    },
+    "sensitivity.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n",
+        "tol"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "tol": "requested absolute stationary derivative threshold",
+        "side": "orientation tested or identified",
+        "center": "Frozen window center, half the archived v134 primary crossing. Controls use the native half crossing.",
+        "cross": "refined crossing width",
+        "lower": "smallest crossing bracket endpoint",
+        "upper": "largest crossing bracket endpoint",
+        "cross_span": "range of crossing estimates over phases and orders",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "rho_min": "minimum usable ratio with crossing, fit, single and whole-phase omission sensitivity",
+        "rho_max": "maximum usable ratio with crossing, fit, single and whole-phase omission sensitivity",
+        "peak_span": "largest minus smallest fitted width",
+        "valid_fits": "valid fixed fits of 84",
+        "native": "order-32 matched primary ratio on native",
+        "quarter": "order-32 matched primary ratio on quarter",
+        "shifted": "order-32 matched primary ratio on shifted",
+        "three_quarter": "order-32 matched primary ratio on three_quarter",
+        "even_pair": "order-32 matched primary ratio on even_pair",
+        "odd_pair": "order-32 matched primary ratio on odd_pair",
+        "phase_span": "range of the four fixed primary ratios, maximum over tolerances in resolution",
+        "pair_span": "absolute difference of interleaved two-phase primary ratios, maximum in resolution",
+        "moving_span": "range of the four moving-center peak widths divided by common C",
+        "phase_status": "side of half for four fixed primary ratios",
+        "pair_status": "side of half for two complementary pairs",
+        "moving_status": "side of half for moving-seed estimates using common C",
+        "fixed_vs_moving": "phase span divided by moving span",
+        "pair_vs_phase": "pair span divided by phase span",
+        "quartic_rho": "oriented quartic peak divided by crossing",
+        "relative_gap": "phase span divided by absolute quartic prediction shift",
+        "prior_gap": "maximum absolute replay difference over shared v134 samples for native or shifted",
+        "misses": "total stalled plus limit exits",
+        "direct_low": "minimum direct midpoint slope",
+        "direct_high": "maximum direct midpoint slope",
+        "fine_sign": "direct slope sign at C/2 on the fine stencils at both orders",
+        "shift_status": "above, below, mixed or unresolved at stated aggregation",
+        "fine_status": "additional corroboration grade from vertex gain, flanks, fine curvature and slope",
+        "reasons": "comma-separated quality flags"
+      }
+    },
+    "resolution.csv": {
+      "key": [
+        "x",
+        "y",
+        "model",
+        "n"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "n": "arc panels, 0 for controls",
+        "side": "orientation tested or identified",
+        "cross": "refined crossing width",
+        "center": "Frozen window center, half the archived v134 primary crossing. Controls use the native half crossing.",
+        "peak": "vertex width",
+        "rho": "peak over crossing",
+        "rho_min": "minimum usable ratio with crossing, fit, single and whole-phase omission sensitivity",
+        "rho_max": "maximum usable ratio with crossing, fit, single and whole-phase omission sensitivity",
+        "phase_span": "range of the four fixed primary ratios, maximum over tolerances in resolution",
+        "pair_span": "absolute difference of interleaved two-phase primary ratios, maximum in resolution",
+        "tol_span": "absolute change in primary pooled ratio between the two tolerances",
+        "dip_band": "sign of least pooled backward increment in the old dip band",
+        "old_notch": "sign of depth at 0.008 using neighbors at ±0.00025",
+        "new_notch": "sign of depth at 0.008 using neighbors at ±0.000125",
+        "shift_status": "above, below, mixed or unresolved at stated aggregation",
+        "fine_status": "additional corroboration grade from vertex gain, flanks, fine curvature and slope",
+        "prior_status": "v134 combined shift verdict for this configuration",
+        "misses": "total stalled plus limit exits"
+      }
+    },
+    "bridges.csv": {
+      "key": [
+        "x",
+        "y"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "cases": "number of configurations",
+        "above": "count with verified positive shift",
+        "below": "count with verified negative shift",
+        "mixed": "count with conflicting shift diagnostics",
+        "unresolved": "count lacking usable sign verdict",
+        "shift_status": "above, below, mixed or unresolved at stated aggregation",
+        "fine_status": "additional corroboration grade from vertex gain, flanks, fine curvature and slope",
+        "rho_min": "minimum usable ratio with crossing, fit, single and whole-phase omission sensitivity",
+        "rho_max": "maximum usable ratio with crossing, fit, single and whole-phase omission sensitivity",
+        "old_positive": "configurations with positive depth at coarse spacing",
+        "new_positive": "configurations with positive depth at fine spacing"
+      }
+    },
+    "persistence.csv": {
+      "key": [
+        "x",
+        "y",
+        "model"
+      ],
+      "columns": {
+        "x": "source mask",
+        "y": "target mask",
+        "model": "coefficient case",
+        "old_notch": "sign of depth at 0.008 using neighbors at ±0.00025. Ordered 1024 | 2048 | 4096.",
+        "new_notch": "sign of depth at 0.008 using neighbors at ±0.000125. Ordered 1024 | 2048 | 4096.",
+        "dip_band": "sign of least pooled backward increment in the old dip band. Ordered 1024 | 2048 | 4096.",
+        "notch": "persistence at both spacings on all arc grids under both orders and tolerances"
+      }
+    }
+  },
+  "units": "EF frame weight, dimensionless recovery ratios and widths. Slopes per width.",
+  "source": "v135 VM or analytic controls. Original inputs from v110 through v134.",
+  "filters": "All cases retained. Summary contains moving-window diagnostics. Sensitivity uses fixed windows, order 32 and middle cubic for display. See README.",
+  "missing": "Empty if unavailable, not applicable or division by zero. No real geometry and historical checks in controls. Missing estimates never count as a signed pass."
+}

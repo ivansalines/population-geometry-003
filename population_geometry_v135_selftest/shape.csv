@@ -1,0 +1,9 @@
+x,y,model,n,tol,order,side,maxima,seed,dip_step,notch_depth,fine_depth,near_peaks
+1,2,central,0,2e-14,16,forward,1,0.025,,,,
+1,2,central,0,2e-14,32,forward,1,0.025,,,,
+1,2,mirror,0,2e-14,16,backward,1,0.025,,,,
+1,2,mirror,0,2e-14,32,backward,1,0.025,,,,
+1,2,narrow,0,2e-14,16,backward,1,0.008375,,,,
+1,2,narrow,0,2e-14,32,backward,1,0.008375,,,,
+1,2,flipped,0,2e-14,16,forward,1,0.02525,,,,
+1,2,flipped,0,2e-14,32,forward,1,0.02525,,,,

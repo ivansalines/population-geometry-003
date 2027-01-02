@@ -1,0 +1,4 @@
+x,y,cases,above,below,mixed,unresolved,shift_status,fine_status,rho_min,rho_max,old_positive,new_positive
+14977,16513,9,2,0,0,7,unresolved,unresolved,0.5001789168614967,0.5006240168350246,,
+14979,16515,9,9,0,0,0,above,unresolved,0.5003162480531277,0.500440124684371,,
+16001,17537,9,0,0,0,9,unresolved,unresolved,0.4960332017427935,0.5050882747262809,1,1

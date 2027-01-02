@@ -1,0 +1,109 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Geometry v134 · Resolving the small crest</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#16344a;background:#f2f6f7;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1120px;padding:27px 24px 48px;margin:auto}header,.row,.key,.tools,.cards{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+small,label{font:bold 11px/1.5 system-ui;letter-spacing:1.55px;color:#516c7c;text-transform:uppercase}#badge{background:#d9f1e8;color:#006654;padding:7px 12px;border-radius:20px}
+h1{font-size:clamp(28px,4.2vw,48px);line-height:1.14;letter-spacing:-.048em;margin:15px 0 7px}h2{font-size:19px;letter-spacing:-.022em;margin:0}p{margin:6px 0;color:#4a6779}
+article{background:white;border:1px solid #d5e2e8;border-radius:16px;padding:18px 22px;margin-top:18px}.key{justify-content:start;gap:20px;font-size:13px;margin:10px 0}
+.tools{background:#163951;padding:15px 18px;border-radius:13px;justify-content:start;color:white;margin-top:15px}.tools label{color:#c3dce6}
+select,button{font:inherit;background:white;color:#193c52;border:0;padding:9px 13px;border-radius:7px;max-width:100%;cursor:pointer}button{background:#b4eddf;color:#11463b;min-width:78px}input{flex:1;min-width:92px;accent-color:#83e5cd}output{font-family:monospace}
+.cards{background:#dce7eb;gap:1px;border-radius:10px;overflow:hidden;border:1px solid #dce7eb;margin-top:14px}.cards div{background:#f8fbfc;padding:10px 14px;flex:1 1 152px}.cards b{display:block;font:500 19px/1.55 monospace}
+svg{display:block;width:100%}.plot{overflow:auto}#probe{border-top:3px solid #55ac9e}.read{background:#eef6f7;padding:9px 12px;border-radius:7px;color:#214f61;font-size:14px}.tiny,footer{font-size:13px;color:#526b7a}footer{margin-top:15px}
+#counts{font-size:14px;color:#35566e}.key button{font-weight:bold;font-size:13px;min-width:0;background:#f4f7f8;padding:5px 10px;border:1px solid #c5d8e0}.key button[aria-pressed=false]{opacity:.53;text-decoration:line-through}
+[hidden]{display:none!important}.focus{color:#077669}.warn{color:#b24a1f}#matrix{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:13px}th,td{text-align:right;border-bottom:1px solid #dbe5e8;padding:8px 10px}th:first-child,td:first-child{text-align:left}th{color:#4d6978}tr.current{background:#e8f6f4}
+@media(max-width:680px){main{padding:16px 10px}article{padding:13px 10px}select{width:100%}.tools{padding:12px}.cards div{flex-basis:40%;min-width:0;padding:9px}.cards b{font-size:15px}.key{gap:9px}.plot svg{min-width:655px}#badge{font-size:10px}label,small{font-size:10px}}
+</style>
+<main><header><small>Population Geometry &nbsp; / &nbsp; 134</small><small id="badge"></small></header>
+<h1>Resolving the small crest</h1><p id="intro"></p>
+<article id="probe"><div class="row"><h2>One sample changes the slope</h2><small>Local preflight · 16001 → 17537</small></div>
+<p>Reference · 1024 arc panels · order 32 · backward return. Toggle the requested thresholds and select a point. Open circles are halfway between the original widths.</p>
+<div class="key"><button id="b0" style="color:#b44b20" aria-pressed="true">2 × 10⁻¹³</button><button id="b1" style="color:#087564" aria-pressed="true">2 × 10⁻¹⁴</button><button id="b2" style="color:#6354af" aria-pressed="true">2 × 10⁻¹⁵</button><span>Vertical axis · (R− − ½) × 10⁶</span></div>
+<div class="plot"><svg id="detail" viewBox="0 0 960 284" role="img" aria-label="Five matched local samples at three stationary derivative thresholds"></svg></div>
+<p id="datum" class="read"></p><p id="counts"></p>
+<p class="tiny">This fixed local check combines samples from both phases. The finest requested threshold was missed on some solves. The thin segments only guide the eye.</p></article>
+<article><div class="row"><h2>Both orientations</h2><small id="origin"></small></div>
+<div class="tools"><label for="case">Selection</label><select id="case"></select><button id="play">Play</button><input id="pos" type="range" min="0" step="1" aria-label="Width index"><output id="sample"></output></div>
+<div class="cards" id="cards"></div>
+<div class="key"><b style="color:#21539a">● Forward</b><b style="color:#bd5121">● Backward</b><span>P · fitted peak &nbsp; C · crossing &nbsp; | &nbsp; Signed asinh scale · millionths</span></div>
+<div class="plot"><svg id="chart" viewBox="0 0 960 317" role="img" aria-label="Directional excess over half against frame width"></svg></div>
+<p id="note" class="read"></p><p class="tiny" id="status"></p></article>
+<article><div class="row"><h2 id="compareTitle"></h2><small id="label"></small></div><p id="guide"></p><div id="matrix"></div><p class="tiny" id="foot"></p></article>
+<footer>Width is measured in the geometric EF frame coordinate. ρ compares the peak width to the positive crossing width. The measured directions use the same drift. The two orientations do not test physical time reversal.</footer></main>
+<script>
+const payload=@PAYLOAD@;
+const $=id=>document.getElementById(id),cases=payload.cases,sel=$('case'),pos=$('pos'),pr=payload.preview,ct=payload.controls;
+const ink='#294961',grid='#d9e6eb',colors=['#b44b20','#087564','#6354af'],fmt=(x,n=6)=>x==null?'—':x.toFixed(n),sci=x=>x==null?'—':x.toExponential(2),ppm=x=>(x-.5)*1e6;
+function el(g,k,attrs,text){let a=document.createElementNS('http://www.w3.org/2000/svg',k);for(let t in attrs)a.setAttribute(t,attrs[t]);if(text!=null)a.textContent=text;g.appendChild(a);return a}
+function line(g,x1,y1,x2,y2,stroke,w=1,dash=''){el(g,'line',{x1,y1,x2,y2,stroke,'stroke-width':w,'stroke-dasharray':dash})}
+function lab(g,x,y,t,align='middle',fill=ink){el(g,'text',{x,y,fill,'font-size':13,'text-anchor':align},t)}
+const visible=[true,true,true],thresholds=[2e-13,2e-14,2e-15];
+let selected=2,timer=null;
+function probe(){
+ let g=$('detail'),p=payload.probe;g.replaceChildren();if(!p.length)return;
+ let X=w=>96+790*(w-.0055)/.001,Y=t=>229-103*(t-16.65);
+ for(let t of [16.75,17,17.25,17.5,17.75,18,18.25,18.5]){
+   let y=Y(t);line(g,84,y,910,y,grid);lab(g,73,y+4,fmt(t,2),'end')
+ }
+ for(let w of [.0055,.00575,.006,.00625,.0065])lab(g,X(w),250,fmt(w,5));
+ lab(g,490,277,'Window width w');
+ let d=p[selected];line(g,X(d[1]),22,X(d[1]),234,ink,1,'4 4');
+ thresholds.forEach((tol,k)=>{
+  let b=$('b'+k);b.setAttribute('aria-pressed',String(visible[k]));
+  b.onclick=()=>{if(visible[k]&&visible.filter(Boolean).length===1)return;visible[k]=!visible[k];if(!visible[thresholds.indexOf(d[0])])selected=p.findIndex(q=>visible[thresholds.indexOf(q[0])]&&q[1]===d[1]);probe()};
+  if(!visible[k])return;
+  let last=null;
+  p.forEach((q,i)=>{
+   if(q[0]!==tol)return;
+   let x=X(q[1]),y=Y(ppm(q[2])),color=colors[k];
+   if(last)line(g,last[0],last[1],x,y,color,2,k===2?'5 4':'');
+   last=[x,y];
+   let pt=el(g,'circle',{cx:x,cy:y,r:5.8-k*1.1,stroke:color,fill:i%5%2?'white':color,'stroke-width':1.5,style:'cursor:pointer'});
+   el(pt,'title',{},'w '+fmt(q[1],5)+' · R− '+fmt(q[2],10)+' · '+sci(tol));pt.onclick=()=>{selected=i;probe()};
+  })
+ });
+ el(g,'circle',{cx:X(d[1]),cy:Y(ppm(d[2])),r:10,fill:'none',stroke:ink,'stroke-width':1.3,'pointer-events':'none'});
+ $('datum').textContent='w '+fmt(d[1],5)+'   ·   target '+sci(d[0])+'   ·   R− '+fmt(d[2],10)+'   ·   worst residual '+sci(d[5])+'   ·   missed '+d[3]+' / '+d[4];
+ $('counts').textContent='Misses across all five widths   ·   '+thresholds.map((t,i)=>{let r=p.filter(q=>q[0]===t);return sci(t)+'   '+r.reduce((s,q)=>s+q[3],0)+' / '+r.reduce((s,q)=>s+q[4],0)}).join('     ·     ')
+}
+function compare(c){
+ let rows=cases.filter(q=>pr?(q.n===c.n&&q.model===c.model):ct?(q.model===c.model):(q.x===c.x&&q.model===c.model&&q.n===c.n));
+ rows.sort((a,b)=>pr?a.x-b.x:b.tol-a.tol || a.phase.localeCompare(b.phase));
+ $('compareTitle').textContent=pr?'Archived results for all three bridges':'Matched tolerance and mesh settings';
+ $('label').textContent=c.model+(ct?'':' · '+c.n+' panels');
+ $('guide').textContent=pr?'The historical estimates below use v133 settings. The local preflight above does not replace these estimates.':'The highlighted row follows the selected scan. Both meshes share their endpoints. The shifted mesh samples the midpoint of each original interval.';
+ let heads=pr?['Source','Direction','Peak P','Crossing C','ρ','Fit status']:['Target','Mesh','Peak P','Crossing C','ρ','Slope +','Misses','Shift test'];
+ $('matrix').innerHTML='<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(q=>{
+ let f=[...(pr?[q.x,q.side]:[sci(q.tol),q.phase]),fmt(q.peak,8),fmt(q.cross,8),fmt(q.rho,8),...(pr?[]:[q.positive,ct?'—':q.misses]),q.shift_status];
+ return '<tr class="'+(c===q?'current':'')+'">'+f.map(a=>'<td>'+a+'</td>').join('')+'</tr>'}).join('')+'</tbody></table>';
+ $('foot').textContent=pr?'The full v134 test runs separately on the VM.':ct?'Analytic controls bypass the crest solver.':'Slope + counts positive direct midpoint slopes, up to six. Use resolution.csv for the combined decision across settings.'
+}
+function draw(){
+ let c=cases[+sel.value],i=+pos.value,r=c.rows[i],w=r[0],g=$('chart');g.replaceChildren();
+ $('sample').textContent='w '+fmt(w,5);
+ $('cards').innerHTML=[['Forward R',fmt(r[1],9)],['Backward R',fmt(r[2],9)],['Selected side',c.side],['Primary ρ',fmt(c.rho,8)]].map(([k,v])=>'<div><small>'+k+'</small><b>'+v+'</b></div>').join('');
+ const X=t=>88+829*t/.075,Y=t=>117-21*Math.asinh(t/5);
+ for(let t of [-1500,-300,-50,-10,0,10,50,150]){let y=Y(t);line(g,88,y,917,y,t?grid:ink);lab(g,78,y+4,String(t),'end')}
+ for(let a=0;a<=7;a++)lab(g,X(a*.01),287,fmt(a*.01,2));lab(g,502,310,'Window width w');
+ for(let [x,k] of [[c.peak,'P'],[c.cross,'C']])if(x){line(g,X(x),16,X(x),268,colors[1],1.3,'4 4');lab(g,X(x),12,k,'middle',colors[1])}
+ line(g,X(w),12,X(w),268,ink,1,'2 4');
+ for(let s of [1,2]){
+ let col=s===1?'#21539a':'#bd5121',last=null;
+ c.rows.forEach((q,j)=>{
+ let x=X(q[0]),y=Y(ppm(q[s]));
+ if(last)line(g,last[0],last[1],x,y,col,1.6);last=[x,y];
+ let a=el(g,'circle',{cx:x,cy:y,r:j===i?5.8:2.9,fill:col,stroke:'white','stroke-width':.6,style:'cursor:pointer'});
+ el(a,'title',{},'w '+fmt(q[0],5)+' · R '+fmt(q[s],10));a.onclick=()=>{stop();pos.value=j;draw()};
+ }) }
+ $('note').textContent='P '+fmt(c.peak,8)+'   ·   C '+fmt(c.cross,8)+'   ·   '+c.shift_status+'   ·   E '+sci((r[1]+r[2]-1)/2)+'   ·   O '+sci((r[1]-r[2])/2);
+ $('status').textContent=(pr||ct?'':'Worst residual '+sci(c.worst)+'   ·   misses '+c.misses+'   ·   ')+(c.reasons?'Review · '+c.reasons:'No review flags');
+}
+function stop(){clearInterval(timer);timer=null;$('play').textContent='Play'}
+function init(){stop();let c=cases[+sel.value],a=c.rows;pos.max=a.length-1;let w=c.peak||.013;pos.value=a.reduce((j,r,i)=>Math.abs(r[0]-w)<Math.abs(a[j][0]-w)?i:j,0);draw();compare(c)}
+$('badge').textContent=payload.mode;$('probe').hidden=ct;
+$('intro').textContent=pr?'A five-width check on bridge 16001, followed by the archived v133 scan. The full continuation awaits the VM.':ct?'Polynomial controls with exact antiderivatives. No VM measurements are shown.':'Compare the achieved stationarity, the direction of recovery and the location of the fitted maximum.';
+$('origin').textContent=pr?'v133 · order 32':ct?'Analytic controls':'VM · order 32';
+cases.forEach((c,j)=>sel.add(new Option((ct?c.model:c.x+' → '+c.y+' / '+c.model+' / '+c.n)+(pr?'':' / '+sci(c.tol)+' / '+c.phase),j)));
+sel.value=Math.max(0,cases.findIndex(c=>c.x===16001&&c.model==='reference'&&c.n===1024&&(pr||c.tol===2e-14&&c.phase==='native')));sel.onchange=init;pos.oninput=()=>{stop();draw()};
+$('play').onclick=()=>{if(timer)return stop();pos.value=0;draw();$('play').textContent='Pause';timer=setInterval(()=>{pos.value=+pos.value+1;draw();if(+pos.value>=+pos.max)stop()},350)};
+probe();init()
+</script></html>

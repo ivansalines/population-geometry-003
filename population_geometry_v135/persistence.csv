@@ -1,0 +1,4 @@
+x,y,model,old_notch,new_notch,dip_band,notch
+16001,17537,back,negative|negative|negative,negative|negative|negative,negative|positive|positive,not_persistent
+16001,17537,half_slope,positive|negative|negative,mixed|negative|positive,mixed|negative|positive,not_persistent
+16001,17537,reference,negative|negative|negative,mixed|negative|negative,positive|positive|positive,not_persistent

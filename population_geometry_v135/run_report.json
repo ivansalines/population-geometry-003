@@ -1,0 +1,41 @@
+{
+  "title": "Population Geometry v135 — Interleaved Crest Resolution, Matched-Window Phase Sensitivity & Sub-Grid Peak Localization Audit",
+  "protocol": "135.1",
+  "synthetic": false,
+  "workers": 4,
+  "python": "3.13.18 (main, Oct 26 2026, 00:00:00) [GCC 11.5.0 20240719 (Red Hat 11.5.0-14)]",
+  "platform": "Linux-5.14.0-741.38.1.el9_9.x86_64-x86_64-with-glibc2.34",
+  "reference": "inputs/v134",
+  "source_sha256": "89576f41a0be16346006ef731a468ad75ac0781b7a95d8bcf2fe38fc9407ec6c",
+  "v134_sha256": "d77bd941afd2f24eb59b195b1e826cba562bc0e07def647082432decda40a18e",
+  "targets": [
+    2e-14,
+    5e-14
+  ],
+  "rows": {
+    "paired": 37908,
+    "directions": 864,
+    "crossings": 432,
+    "vertices": 2592,
+    "midpoint": 1296,
+    "summary": 216,
+    "guards": 270,
+    "evaluations": 90576,
+    "stops": 540,
+    "features": 432,
+    "crests": 432,
+    "omissions": 3432,
+    "replay": 18900,
+    "shape": 108,
+    "pooled_crests": 227,
+    "matched": 4536,
+    "point_cuts": 9738,
+    "holdout": 432,
+    "probes": 1080,
+    "flanks": 216,
+    "sensitivity": 54,
+    "resolution": 27,
+    "bridges": 3,
+    "persistence": 3
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "common": {
+    "x": "Source index",
+    "y": "Partner index",
+    "model": "Coefficient model, independent of orientation",
+    "n": "Panel count for the arc representation",
+    "tol": "Requested stationarity tolerance"
+  },
+  "interleaved.csv": {
+    "rows": "216 paired meshes, one row per common key and quadrature order",
+    "order": "Gauss–Legendre order",
+    "maxima": "Count of interior samples with left value strictly lower and right value no greater than the central value on the selected return",
+    "peaks_w": "Widths at those maxima, separated by |",
+    "largest_w": "Width at the largest sampled selected return, taking the first in case of a tie",
+    "band_min": "Smallest successive increase of the backward return in the predeclared seven-point pooled dip band on 16001, empty elsewhere",
+    "notch_depth": "Smaller of the selected returns at 0.00775 and 0.00825 minus that at 0.008 on 16001, empty elsewhere. Positive means a local decrease followed by an increase"
+  },
+  "phase_contrast.csv": {
+    "rows": "108 matched pairs at Gauss order 32. Crossed refits and their diagnostics are restricted to the two middle tolerances",
+    "side": "Direction of the selected crossing at a return of one half",
+    "cross": "Crossing width C from bisection, common to this pair",
+    "seed_native": "Native sampled maximum width",
+    "seed_shifted": "Shifted sampled maximum width",
+    "radius": "Primary cubic fit half-window in width units",
+    "rho_native": "Original VM fitted peak width divided by C on the native mesh",
+    "rho_shifted": "Original VM fitted peak width divided by C on the shifted mesh",
+    "change": "rho_shifted minus rho_native",
+    "flip": "1 for strictly opposite signs of rho minus one half, 0 otherwise",
+    "quartic_rho": "Inherited quartic prediction of the ratio used as a scale reference",
+    "relative_gap": "Absolute change divided by absolute difference between quartic_rho and one half",
+    "native_other_center": "Cubic ratio on the native mesh with center seed_shifted",
+    "shifted_other_center": "Cubic ratio on the shifted mesh with center seed_native",
+    "native_half_center": "Cubic ratio on the native mesh with center C/2",
+    "shifted_half_center": "Cubic ratio on the shifted mesh with center C/2",
+    "grid_effect": "Signed change from resampling, averaged over both seed centers",
+    "window_effect": "Signed change from moving the center, averaged over both meshes",
+    "refit_discrepancy": "Larger absolute difference between the two own-center refits and the corresponding VM ratios"
+  }
+}

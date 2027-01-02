@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Population Geometry v135 · Interleaved crest resolution</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f6;color:#153247;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1120px,100%);margin:auto;padding:28px 28px 60px}h1,h2,p{margin:0}h1{font-size:clamp(29px,4.2vw,47px);font-weight:620;letter-spacing:-.043em;line-height:1.16;margin:16px 0 9px}h2{font-size:22px;letter-spacing:-.03em;line-height:1.25}p{color:#486075;max-width:90ch}.row,.tools,.keys,.stats,header,.meter{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.row,header{justify-content:space-between}small,.cap,label{font-size:11px;letter-spacing:.085em;text-transform:uppercase;font-weight:700;color:#4e6a7e}.badge{background:#e2eeef;color:#006e6e;padding:6px 11px;border-radius:6px}
+.tools{background:#102f45;border-radius:14px;padding:15px 19px;margin:21px 0 14px;gap:12px}.tools label{display:flex;flex-direction:column;gap:5px;color:#bfdee6;flex-grow:1}.tools label select{width:100%}select,button{border:1px solid #d6e1e7;border-radius:7px;line-height:1.4;background:white;padding:8px 11px;color:#1b3c53;font:500 14px system-ui;cursor:pointer}button{background:#f6fafb}button:hover,select:hover{border-color:#00867f}button:focus-visible,select:focus-visible{outline:2px solid #00a999}.stats{gap:1px;border-radius:12px;background:#d6e5ec;border:1px solid #d6e5ec;overflow:hidden}.stats div{padding:10px 16px;flex:1 1 155px;background:white}.stats b,output,.numeral{display:block;font:500 19px/1.55 ui-monospace,monospace;letter-spacing:-.035em;font-variant-numeric:tabular-nums}article{padding:21px 24px 18px;background:white;border-radius:15px;margin-top:16px;border:1px solid #dce5eb}article p{font-size:14px;margin:9px 0}.note{font-size:13px;color:#4f6473}.keys{gap:16px;margin:13px 0;font-size:13px;color:#456076}.keys b{font-weight:600}.keys i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}.plot{overflow:auto}svg{display:block;width:100%;font-family:system-ui,sans-serif}.read{padding:10px 14px;margin:9px 0 0;background:#eaf5f3;color:#0c5659;border-radius:8px;font-size:14px}.meter input{flex:1;min-width:110px;accent-color:#00817d}.meter output{font-size:14px;color:#234661}.warn{background:#fff3dc;color:#804b0d}.hide{display:none!important}.sub{color:#637b8d;font-size:13px}#probeSection{border-top:3px solid #be6333}footer{margin:22px 4px}svg text{font-size:12px;fill:#3a596e}svg [tabindex]{cursor:pointer}
+@media(max-width:720px){main{padding:15px 10px 35px}article{padding:16px 12px}.tools{padding:11px}.tools label{flex:1 1 42%;min-width:0}.stats div{flex:1 1 45%;padding:8px 11px}.stats b{font-size:16px}.keys{gap:10px}.plot svg{min-width:760px}h2{font-size:19px}}
+</style></head>
+<body><main><header><small>Population Geometry &nbsp; / &nbsp; 135</small><small class="badge" id="mode"></small></header>
+<h1>How far does the crest move?</h1>
+<p id="intro"></p>
+<div class="tools">
+<label>Bridge<select id="bridge"></select></label><label>Model<select id="model"></select></label><label>Arc panels<select id="panels"></select></label><label>Stationarity<select id="tol"></select></label><label>Gauss order · curves<select id="order"><option>32</option><option>16</option></select></label></div>
+<div class="stats"><div><small>Direction</small><b id="side"></b></div><div><small>Crossing C · 32</small><b id="cross"></b></div><div><small>Frozen center</small><b id="center"></b></div><div><small id="ratioLabel">Pooled P/C · 32</small><b id="rho"></b></div></div>
+<article><div class="row"><h2>Which side of halfway?</h2><small>Order 32 · cubic · 10⁶ (P/C − ½)</small></div>
+<p id="scope"></p><div class="keys"><b style="color:#00786f">● Fixed center</b><b style="color:#85582b">◇ Moving center</b><span>Vertical line at P = C/2</span></div>
+<div class="plot"><svg id="shift" viewBox="0 0 970 302" role="img" aria-label="Fixed and moving peak deviations by phase"></svg></div>
+<div class="read" id="grade"></div>
+<p class="note" id="flags"></p></article>
+<article><div class="row"><h2>Return by sampled width</h2><div class="row"><select id="range" aria-label="Horizontal range"><option value="top">Crest detail</option><option value="window">Fixed window</option><option value="dip">Earlier dip</option><option value="all">Full domain</option></select><select id="direction" aria-label="Direction"><option value="active">Selected return</option><option value="forward">Forward</option><option value="backward">Backward</option></select></div></div>
+<p id="gridnote"></p>
+<div id="legend" class="keys"></div><div class="plot"><svg id="profile" viewBox="0 0 970 341" role="img" aria-label="Sampled returns by interleaved width"></svg></div>
+<div class="meter"><button id="prev" aria-label="Previous point">←</button><input id="pos" type="range" min="0" max="1" value="0" aria-label="Inspect sample"><button id="next" aria-label="Next point">→</button><output id="where"></output></div><div id="reading" class="read"></div>
+<p class="note">Select a point or step through the displayed widths. Lines connect sampled observations. The vertical scale adjusts to the view. A single interpolated curve would hide which mesh supplied each point.</p></article>
+<article id="probeSection"><div class="row"><h2 id="ptitle"></h2><small id="ptag"></small></div><p id="pnarr"></p><div class="keys" id="pkeys"></div>
+<div class="plot"><svg id="probe" viewBox="0 0 970 293" role="img" aria-label="Independent local probes"></svg></div><div id="pnote" class="read warn"></div></article>
+<footer><p class="note">C is the width where the selected return crosses ½. P is a fitted peak position. Forward and backward returns share a drift. Width is a geometric coordinate. Phase comparisons reuse geometry and do not supply independent replicates or confidence bounds.</p></footer>
+</main><script>
+'use strict';
+const payload=@DATA@;
+const $=id=>document.getElementById(id),pre=payload.mode==='preview',ctrl=payload.mode==='controls',cases=payload.cases;
+const colors=['#067c74','#c35426','#6551b5','#3466a4'],names=['Native','Quarter','Half-step','Three-quarter'],ink='#143a53',muted='#7995a7';
+const fmt=(x,n=7)=>x==null?'—':Number(x).toFixed(n),signed=(x,n=2)=>x==null?'—':(x>0?'+':'')+fmt(x,n),put=(k,v)=>$(k).textContent=v;
+const options=(id,v,f=x=>x)=>{const a=$(id);a.replaceChildren();for(const z of [...new Set(v)])a.add(new Option(f(z),z))};
+const val=id=>$(id).value;
+const svg=(p,type,a={},s)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',type);for(const [k,v] of Object.entries(a))e.setAttribute(k,v);if(s!==undefined)e.textContent=s;p.appendChild(e);return e};
+function txt(g,x,y,s,end='middle',c){let z=svg(g,'text',{x,y,'text-anchor':end},s);if(c)z.style.fill=c;return z}
+function line(g,x,y,X,Y,c='#deeaef',w=1,dash=''){return svg(g,'line',{x1:x,y1:y,x2:X,y2:Y,stroke:c,'stroke-width':w,'stroke-dasharray':dash})}
+function points(g,a,stroke,width=1.6,dash=''){svg(g,'polyline',{points:a.map(p=>p.join(',')).join(' '),fill:'none',stroke,'stroke-width':width,'stroke-dasharray':dash})}
+function dot(g,x,y,color,r=4,open=false){return svg(g,'circle',{cx:x,cy:y,r,fill:open?'white':color,stroke:color,'stroke-width':1.7})}
+const key=(name,color)=>'<b style="color:'+color+'"><i style="background:'+color+'"></i>'+name+'</b>';
+put('mode',pre?'v134 VM data + local probe':ctrl?'Analytic controls only':'v135 · VM measurements');
+put('intro',pre?'Compare two measured v134 meshes under one fixed window. The separate nine-width probe below explores the two new phases locally. The v135 VM run is still pending.':ctrl?'These solvable polynomial cases check detection of direction, scale, sign and an absent crossing.':'Compare four meshes, two complementary pairs and their union. The window stays fixed when the largest sampled point moves.');
+put('scope',pre?'The fixed and moving fits use the same measured returns. Unmeasured v135 rows are left empty. The two-phase estimate uses the original and half-step grids together.':'The numerator is fitted separately for each row. C is held common to compare phases. Each pair combines two interleaved phases.');
+put('ratioLabel',pre?'Two-phase P/C · 32':'Pooled P/C · 32');
+options('bridge',cases.map(q=>q.x).sort((a,b)=>a-b),x=>x+' → '+cases.find(q=>q.x===x).y);
+options('model',cases.map(q=>q.model));options('panels',cases.map(q=>q.n).sort((a,b)=>a-b));
+options('tol',cases.map(q=>q.tol).sort((a,b)=>a-b),t=>Number(t).toExponential(0).replace('-','−'));
+if(!ctrl){$('bridge').value='16001';$('model').value='reference';$('panels').value='1024'}
+let q,vis=[],active,scene;
+function shift(){
+ const g=$('shift');g.replaceChildren();
+ const a=[q.native,q.quarter,q.shifted,q.three_quarter,q.even_pair,q.odd_pair,pre?null:q.rho],b=q.moving;
+ const labels=[...names,'Native + half','Quarter + ¾','All four'];
+ const limit=Math.max(.5,...[...a,...b].filter(x=>x!=null).map(x=>Math.abs(x-.5)*1e6))*1.13;
+ const X=d=>456+294*d/limit;
+ for(let j=-2;j<=2;j++){let v=limit*j/2,x=X(v);line(g,x,32,x,289,j===0?'#31556e':'#dce7ec',j===0?1.6:1);txt(g,x,18,signed(v,limit>30?0:2))}
+ txt(g,816,18,'Fixed ρ');txt(g,920,18,'Moving ρ');
+ a.forEach((v,i)=>{const y=53+35*i,w=b[i];if(i===4||i===6)line(g,0,y-18,960,y-18);
+ txt(g,5,y+4,labels[i],'start',i<4?colors[i]:ink);
+ const x=v==null?null:X((v-.5)*1e6),z=w==null?null:X((w-.5)*1e6);
+ if(x!==null&&z!==null)line(g,x,y-3,z,y+3,'#9bafa9',1.8);
+ if(z!==null){let t=y+3;svg(g,'polygon',{points:[[z,t-5],[z+5,t],[z,t+5],[z-5,t]].map(a=>a.join(',')).join(' '),stroke:'#a06b2e','stroke-width':1.8,fill:'white'})}
+ if(x!==null)dot(g,x,y-3,colors[0],4.7);
+ txt(g,816,y+4,fmt(v),'middle',colors[0]);txt(g,920,y+4,fmt(w),'middle','#8e5a29')
+ });
+ put('grade',(pre?'v134 combined verdict · ':'v135 matched verdict at this tolerance · ')+q.shift_status+(pre?'':'     /     Fine check · '+q.fine_status)+'     /     '+(pre?'Two':'Four')+'-phase spread · '+(q.phase_span==null?'—':(q.phase_span*1e6).toFixed(3)+' ppm of C'));
+ put('flags',pre?'The historical verdict includes v134 checks at both comparison tolerances. The fixed-center estimates shown here are exploratory.':(q.reasons?'Review flags · '+q.reasons.split(',').join(' · '):'No matched-window veto at this tolerance.')+' See resolution.csv for the combined decision.');
+}
+function axes(g,pts,bottom,nx=6){
+ g.replaceChildren();let xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),a=Math.min(...xs),b=Math.max(...xs),l=Math.min(...ys),h=Math.max(...ys);
+ if(a===b){a-=.0001;b+=.0001}
+ const pad=Math.max(1e-8,(h-l)*.11);l-=pad;h+=pad;
+ const X=x=>92+842*(x-a)/(b-a),Y=y=>35+(bottom-35)*(h-y)/(h-l);
+ for(let j=0;j<=4;j++){let y=l+(h-l)*j/4;line(g,82,Y(y),944,Y(y));txt(g,74,Y(y)+4,fmt(y,h-l>80?1:h-l>.1?3:6),'end')}
+ if(l<=0&&h>=0)line(g,82,Y(0),944,Y(0),'#829dab',1.2);
+ for(let j=0;j<=nx;j++){let x=a+(b-a)*j/nx;txt(g,X(x),bottom+21,fmt(x,b-a<.004?6:5))}
+ txt(g,514,bottom+44,'Window width w');txt(g,8,15,'10⁶ (R − ½)','start');return {X,Y,a,b,bottom}
+}
+function marker(g,sc,x,label,c,y=15){if(x==null||x<sc.a||x>sc.b)return;const u=sc.X(x);line(g,u,33,u,sc.bottom,c,1.3,'4 4');txt(g,u,y,label,'middle',c)}
+function profile(){
+ const g=$('profile'),series=q.series[val('order')],center=q.center??.025;
+ active=val('direction')==='active'?(q.side==='unresolved'?'forward':q.side):val('direction');
+ const index=active==='forward'?2:3;
+ let span=val('range'),cx=center,r=q.radius;
+ if(span==='top'){cx=q.x===16001 ? .008125 : center;r=center<.015 ? .001125 : .0025}
+ if(span==='dip'){cx=q.model==='back' ? .007 : .006;r=.001}
+ vis=series.filter(p=>span==='all'||Math.abs(p[0]-cx)<=r+1e-12).map(p=>[p[0],(p[index]-.5)*1e6,p[1],p[2],p[3]]);
+ if(!vis.length){vis=series.map(p=>[p[0],(p[index]-.5)*1e6,p[1],p[2],p[3]])}
+ scene=axes(g,vis,284);
+ const {X,Y}=scene;
+ if(q.cross){marker(g,scene,q.cross/2,'C/2',ink);if(q.rho&&active===q.side&&val('order')==='32')marker(g,scene,q.rho*q.cross,'P','#ad4c23',29);if(span==='all')marker(g,scene,q.cross,'C',ink)}
+ points(g,vis.map(p=>[X(p[0]),Y(p[1])]),'#a4b7c3',1.5);
+ $('legend').innerHTML=names.map((n,i)=>vis.some(p=>p[2]===i)?key(n,colors[i]):'').join('');
+ put('gridnote',(pre?'Two v134 phases':'Four v135 phases')+' · '+vis.length+' displayed widths · '+active+' · Gauss '+val('order')+'. Markers use order 32.');
+ $('pos').max=vis.length-1;
+ vis.forEach((p,i)=>{const el=dot(g,X(p[0]),Y(p[1]),colors[p[2]],vis.length>120?2.3:4);el.style.cursor='pointer';el.onclick=()=>move(i);svg(el,'title',{},names[p[2]]+' · '+fmt(p[0],6)+' · '+fmt(p[1],6))});
+ move(vis.reduce((k,p,i)=>Math.abs(p[0]-cx)<Math.abs(vis[k][0]-cx)?i:k,0))
+}
+function move(i){
+ i=Math.min(vis.length-1,Math.max(0,i));$('pos').value=i;const p=vis[i];$('pin')?.remove();const pin=dot($('profile'),scene.X(p[0]),scene.Y(p[1]),ink,7.5);pin.id='pin';pin.setAttribute('fill','none');pin.style.pointerEvents='none';
+ put('where',(i+1)+' / '+vis.length);put('reading',names[p[2]]+'   ·   w = '+fmt(p[0],6)+'   ·   R+ = '+fmt(p[3],11)+'   ·   R− = '+fmt(p[4],11)+'   ·   selected excess × 10⁶ = '+signed(p[1],6));
+}
+function probe(){
+ const g=$('probe'),order=+val('order');let A,B;
+ if(pre){
+    put('ptitle','A closer look at w = 0.008');put('ptag','Fixed case · Gauss '+order);
+    put('pnarr','16001 → 17537 · half_slope · 1,024 panels · 2e−14 · backward. Only the order control affects this panel. Every local point was recalculated. Historical markers come from the v134 VM.');
+    A=payload.pre.filter(t=>t[1]===order).map(t=>[t[0],(t[2]-.5)*1e6]);
+    B=payload.pre.filter(t=>t[1]===order&&t[3]!=null).map(t=>[t[0],(t[3]-.5)*1e6]);
+    $('pkeys').innerHTML=key('Local v135 probe · 9 widths',colors[0])+key('v134 VM · 5 shared widths',colors[1]);
+    const depth=(z,h)=>{let r=x=>z.find(t=>Math.abs(t[0]-x)<1e-10)[1];return Math.min(r(.008-h),r(.008+h))-r(.008)};
+    put('pnote','Depth in millionths with neighbors at ±0.00025   ·   VM '+signed(depth(B,.00025),5)+'   /   local '+signed(depth(A,.00025),5)+'   /   local at ±0.000125 '+signed(depth(A,.000125),5)+'. Positive means a lower center. Execution differences and phase effects must be checked separately.');
+ }else{
+    $('probeSection').classList.toggle('hide',!q.probes.length);if(!q.probes.length)return;
+    put('ptitle','Direct checks on either side');put('ptag','Gauss '+order);
+    put('pnarr','Additional evaluations around C/2 and the pooled fitted peak P of the selected return. The fit excludes these additional evaluations.');
+    const trace=k=>q.probes.filter(t=>t[0]===order&&t[1]===k).map(t=>[t[3],(t[4]-.5)*1e6]);
+    A=trace('mid');B=trace('fit');$('pkeys').innerHTML=key('Around C/2',colors[0])+key('Around P',colors[1]);
+    put('pnote','Direct gain in millionths   ·   '+signed(B[2][1]-A[2][1],6)+'     /     Drop to higher immediate neighbor at P   ·   '+signed(B[2][1]-Math.max(B[1][1],B[3][1]),6)+'. See flanks.csv for the five-point checks.');
+ }
+ const {X,Y}=axes(g,A.concat(B),238,4);
+ [A,B].forEach((a,i)=>{points(g,a.map(p=>[X(p[0]),Y(p[1])]),colors[i],1.9,i?'5 4':'');a.forEach(p=>{let e=dot(g,X(p[0]),Y(p[1]),colors[i],4.7,i);svg(e,'title',{},fmt(p[0],9)+' · '+fmt(p[1],7))})})
+}
+function refresh(){
+ q=cases.find(r=>r.x==val('bridge')&&r.n==val('panels')&&r.model===val('model')&&r.tol==val('tol'));
+ put('side',q.side);put('cross',fmt(q.cross,9));put('center',fmt(q.center,9));put('rho',fmt(q.rho,9));shift();profile();probe()
+}
+for(const id of ['bridge','model','panels','tol','order','range','direction'])$(id).onchange=refresh;
+$('pos').oninput=e=>move(+e.target.value);$('prev').onclick=()=>move(+$('pos').value-1);$('next').onclick=()=>move(+$('pos').value+1);refresh();
+</script></body></html>
